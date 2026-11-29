@@ -8,3 +8,16 @@ EDS 222 Final Project: A Statistical Analysis between the GDP growth and Green E
  Data access details: where the data come from and how someone else can get them to run your code
  Authors or contributors
  References and/or acknowledgements, including your data sources
+
+
+
+ ```
+ rev-green-energy
+├── _quarto.yml
+├── data
+├── docs
+├── outputs
+├── README.md
+└── reports
+    └── blog-post.qmd
+ ```
