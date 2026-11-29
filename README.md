@@ -19,10 +19,9 @@ Top public companies aquired billions in revenue and are seeking solutions to mi
 
 
  # Repository structure
- A concise description of the contents, including the repository structure (try tree)
- Data access details: where the data come from and how someone else can get them to run your code
- Authors or contributors
- References and/or acknowledgements, including your data sources
+
+
+The following is the structure for this repository:
 
  ```
  rev-green-energy
@@ -35,10 +34,18 @@ Top public companies aquired billions in revenue and are seeking solutions to mi
     └── blog-post.qmd
  ```
 
+The `blog-post.qmd` hosts the entirety of the analysis
 
  # Data
 
+ The data is not included, but can be found here....
 
+Data access details: where the data come from and how someone else can get them to run your code
 
+# Author and Contributers
+
+Instructor: Max Czapanskiy
+
+Teaching Assistant: Sloane Stephenson
 
  # References
