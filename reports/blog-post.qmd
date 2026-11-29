@@ -117,7 +117,10 @@ Public companies in the U.S experience a higher growth of revenue when transitio
 ## Statistical Model
 
 
-After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not.
+After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.
+
+
+
 
 
 ....

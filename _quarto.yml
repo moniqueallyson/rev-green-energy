@@ -3,19 +3,17 @@ project:
   execute-dir: project
   render:
     - reports/blog-post.qmd
-website:
-  title: "Monique Allyson"
-  navbar:
-    background: "#B46A72"
-    foreground: "#5C1A0E"
-    left:
-      - href: https://moniqueallyson.github.io/
-        text: Home
-      - href: https://moniqueallyson.github.io/posts.html
-        text: Blog Posts
-    right:
-      - icon: github
-        href: https://github.com/moniqueallyson
 format:
   html:
     theme: styles.scss
+    include-before-body:
+      text: |
+        <nav class="site-navbar">
+          <a class="site-brand" href="https://moniqueallyson.github.io/">
+            Monique Allyson
+          </a>
+          <div class="site-links">
+            <a href="https://moniqueallyson.github.io/posts.html">Blog Posts</a>
+            <a href="https://github.com/moniqueallyson">GitHub</a>
+          </div>
+        </nav>

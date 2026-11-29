@@ -24,3 +24,47 @@ $link-color: $matcha-green; // hyperlinks
 // Inline code
 $code-bg: $vanilla-cream; // inline code background color
 $code-color: $blood; // inline code text color
+
+
+/*-- scss:rules --*/
+
+.site-navbar {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 2rem;
+  background-color: $navbar-bg;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  color: $navbar-fg;
+  text-decoration: none;
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-links a {
+  color: $navbar-fg;
+  text-decoration: none;
+}
+
+.site-links a:hover {
+  color: $navbar-hl;
+}
