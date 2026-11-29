@@ -1,0 +1,5 @@
+
+"U.S. publicly traded companies whose share of renewable energy reaches at least 50% experience higher annual revenue growth in the three years after crossing that threshold than comparable companies below 50%."
+
+H₀: Reaching a 50% renewable energy share has no effect on annual revenue growth.
+H₁: Reaching a 50% renewable energy share is associated with higher annual revenue growth.
