@@ -1,8 +1,19 @@
-format:
-  html:
-    theme: styles.scss
 project:
   output-dir: docs
   execute-dir: project
   render:
     - reports/blog-post.qmd
+website:
+  title: "Monique Allyson"
+  navbar:
+    left:
+      - text: Home
+        href: https://moniqueallyson.github.io/
+      - text: Blog Posts
+        href: https://moniqueallyson.github.io/posts.html
+    right:
+      - icon: github
+        href: https://github.com/moniqueallyson
+format:
+  html:
+    theme: styles.scss

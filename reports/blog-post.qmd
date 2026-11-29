@@ -19,15 +19,18 @@ format:
     other-links:
       - text: EDS 222 Course Website
         href: https://bren.ucsb.edu/courses/eds-222
+        icon: mortarboard
       - text: Source Code
         href: https://github.com/moniqueallyson/rev-green-energy
+        icon: github
 execute:
   message: false
   warning: false
 ---
 
-![](images/mountain_solar.jpeg)
-
+<p align="center">
+  <img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="600">
+</p>
 
 Question and data (15%)
  The blog post provides context and background for the question
