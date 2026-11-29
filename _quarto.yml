@@ -3,6 +3,19 @@ project:
   execute-dir: project
   render:
     - reports/blog-post.qmd
+website:
+  title: "Monique Allyson"
+  navbar:
+    background: "#B46A72"
+    foreground: "#5C1A0E"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: posts.qmd
+        text: Blog Posts
+    right:
+      - icon: github
+        href: https://github.com/moniqueallyson
 format:
   html:
     theme: styles.scss

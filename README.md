@@ -6,7 +6,7 @@
 </p>
 
 
-[Blog Post Link](https://moniqueallyson.github.io/rev-green-energy/reports/blog-post.html)
+Link to access the [blog post](https://moniqueallyson.github.io/rev-green-energy/reports/blog-post.html).
 
 # Purpose of repository
 
@@ -44,8 +44,10 @@ Data access details: where the data come from and how someone else can get them 
 
 # Author and Contributers
 
-Instructor: Max Czapanskiy
+**Author:** Monique Hernandez
 
-Teaching Assistant: Sloane Stephenson
+**Instructor:** Max Czapanskiy
+
+**Teaching Assistant:** Sloane Stephenson
 
  # References
