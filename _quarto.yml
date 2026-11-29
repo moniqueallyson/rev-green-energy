@@ -1,3 +1,6 @@
+format:
+  html:
+    theme: styles.scss
 project:
   output-dir: docs
   execute-dir: project
