@@ -29,20 +29,21 @@ execute:
 ---
 
 <p align="center">
-  <img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="600">
+  <img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="700">
 </p>
 
-Question and data (15%)
- The blog post provides context and background for the question
- The data are explained using text and figures
- The theorized causal relationships are described with a DAG
+# Background 
 
-## Import libraries
-```{r}
-library(tidyverse)
-library(plotly)
-theme_set(theme_bw())
-```
+Top public companies aquired billions in revenue and are seeking solutions to minimize their carbon emissions in order to adhere to environmental policies and continue making profit. In comparision, an average individual's emissions are minimal. Company ransitions may vary when transitiong from non-renewable energy to renewable energy depending on local coordination with energy providers and policymakers. The analysis for this is to find a positive correlation between companies in the U.S. increasing revenue growth with green energy adoption of 50% shares or more. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been emerging leaders in the adoption of green energy.
+
+<p align="center">
+  <img src="../images/scopes_explained.png" alt="GHG Scopes Defined" width="800">
+</p>
+
+
+
+# Question
+
 
 
 ### DAG
@@ -68,6 +69,19 @@ flowchart LR
   x6 --> x1
 ```
 
+# Data
+
+## Import libraries
+```{r}
+library(tidyverse)
+library(plotly)
+theme_set(theme_bw())
+```
+
+
+# Inference
+
+
 
 
 Statistical model (35%)
@@ -85,20 +99,48 @@ Professionalism (15%)
  The project repository is well-organized and appropriately documented
 Tip
 
-In your proposal, you identified the type of your response variable (prompt 3.2). Now that we've covered generalized linear models, revisit that answer when you choose and justify your model.
 
-4. Questions for feedback
 At the end of your blog post, add a short section titled "Questions for feedback." What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You'll remove this section before the final draft.
 
-5. Submit
-In this homework repo, create a file named project-link.md containing two links:
-
-Your project repository on GitHub
-Your published blog post on GitHub Pages
-Before you submit, open the GitHub Pages link in a private browser window to make sure it works and shows your latest draft.
 
 
-U.S. publicly traded companies whose share of renewable energy reaches at least 50% experience higher annual revenue growth in the three years after crossing that threshold than comparable companies below 50%."
+The hypothesis is as stated:
 
-H₀: Reaching a 50% renewable energy share has no effect on annual revenue growth.
-H₁: Reaching a 50% renewable energy share is associated with higher annual revenue growth.
+H0: Companies obtaining a 50% renewable energy share has no effect on annual revenue growth.
+HA: Companies obtaining a 50% renewable energy share with higher annual revenue growth.
+
+Public companies in the U.S experience a higher growth of revenue when transitioning from
+
+
+
+
+## Statistical Model
+
+
+After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not.
+
+
+....
+
+# Future Direction
+
+Companies can invest in retraining employees in the energy sector to transfer their skills from fossil fuel to green energy avoiding the estimated job loss that would occur when renewable energy becomes the primary energy source.
+
+.....
+
+....
+
+
+....
+
+
+# Questions for feedback
+
+
+
+
+
+
+# References
+
+

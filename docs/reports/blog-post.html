@@ -93,26 +93,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#import-libraries" id="toc-import-libraries" class="nav-link active" data-scroll-target="#import-libraries">Import libraries</a>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#question" id="toc-question" class="nav-link" data-scroll-target="#question">Question</a>
   <ul class="collapse">
   <li><a href="#dag" id="toc-dag" class="nav-link" data-scroll-target="#dag">DAG</a></li>
   </ul></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#import-libraries" id="toc-import-libraries" class="nav-link" data-scroll-target="#import-libraries">Import libraries</a></li>
+  </ul></li>
+  <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a>
+  <ul class="collapse">
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model</a></li>
+  </ul></li>
+  <li><a href="#future-direction" id="toc-future-direction" class="nav-link" data-scroll-target="#future-direction">Future Direction</a></li>
+  <li><a href="#questions-for-feedback" id="toc-questions-for-feedback" class="nav-link" data-scroll-target="#questions-for-feedback">Questions for feedback</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://bren.ucsb.edu/courses/eds-222"><i class="bi bi-mortarboard"></i>EDS 222 Course Website</a></li><li><a href="https://github.com/moniqueallyson/rev-green-energy"><i class="bi bi-github"></i>Source Code</a></li></ul></div></nav>
 </div>
 <main class="content" id="quarto-document-content">
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="https://github.io">Monique Allyson</a>
-    <div class="navbar-nav me-auto">
-      <a class="nav-link" href="https://github.io">Home</a>
-      <a class="nav-link" href="https://github.ioposts.html">Blog Posts</a>
-    </div>
-    <div class="navbar-nav ms-auto">
-      <a class="nav-link" href="https://github.com">GitHub</a>
-    </div>
-  </div>
-</nav>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -163,19 +163,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p align="center">
-<img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="600">
+<img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="700">
 </p>
-<p>Question and data (15%) The blog post provides context and background for the question The data are explained using text and figures The theorized causal relationships are described with a DAG</p>
-<section id="import-libraries" class="level2">
-<h2 class="anchored" data-anchor-id="import-libraries">Import libraries</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<section id="background" class="level1">
+<h1>Background</h1>
+<p>Top public companies aquired billions in revenue and are seeking solutions to minimize their carbon emissions in order to adhere to environmental policies and continue making profit. In comparision, an average individual’s emissions are minimal. Company ransitions may vary when transitiong from non-renewable energy to renewable energy depending on local coordination with energy providers and policymakers. The analysis for this is to find a positive correlation between companies in the U.S. increasing revenue growth with green energy adoption of 50% shares or more. As of 2026, large public companies like FAANG (Facebook or <em>Meta</em>, Apple, Amazon, and Google) have been emerging leaders in the adoption of green energy.</p>
+<p align="center">
+<img src="../images/scopes_explained.png" alt="GHG Scopes Defined" width="800">
+</p>
+</section>
+<section id="question" class="level1">
+<h1>Question</h1>
 <section id="dag" class="level3">
 <h3 class="anchored" data-anchor-id="dag">DAG</h3>
 <div class="cell" data-layout-align="default">
@@ -208,17 +206,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+</section>
+</section>
+<section id="data" class="level1">
+<h1>Data</h1>
+<section id="import-libraries" class="level2">
+<h2 class="anchored" data-anchor-id="import-libraries">Import libraries</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="inference" class="level1">
+<h1>Inference</h1>
 <p>Statistical model (35%) The statistical model is explained conceptually and using formal statistical notation The choice of model is justified based on the characteristics of the data and model assumptions Potential limitations of the model and data are considered</p>
 <p>Inference (35%) Hypotheses are stated in plain language and with visualizations Model estimates are presented with appropriate uncertainty A hypothesis is tested and the evidence is interpreted Professionalism (15%) The overall appearance of the blog post (e.g., figures, code outputs) is portfolio-quality The writing is comprehensible to a technical audience The project repository is well-organized and appropriately documented Tip</p>
-<p>In your proposal, you identified the type of your response variable (prompt 3.2). Now that we’ve covered generalized linear models, revisit that answer when you choose and justify your model.</p>
-<ol start="4" type="1">
-<li><p>Questions for feedback At the end of your blog post, add a short section titled “Questions for feedback.” What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You’ll remove this section before the final draft.</p></li>
-<li><p>Submit In this homework repo, create a file named project-link.md containing two links:</p></li>
-</ol>
-<p>Your project repository on GitHub Your published blog post on GitHub Pages Before you submit, open the GitHub Pages link in a private browser window to make sure it works and shows your latest draft.</p>
-<p>U.S. publicly traded companies whose share of renewable energy reaches at least 50% experience higher annual revenue growth in the three years after crossing that threshold than comparable companies below 50%.”</p>
-<p>H₀: Reaching a 50% renewable energy share has no effect on annual revenue growth. H₁: Reaching a 50% renewable energy share is associated with higher annual revenue growth.</p>
+<p>At the end of your blog post, add a short section titled “Questions for feedback.” What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You’ll remove this section before the final draft.</p>
+<p>The hypothesis is as stated:</p>
+<p>H0: Companies obtaining a 50% renewable energy share has no effect on annual revenue growth. HA: Companies obtaining a 50% renewable energy share with higher annual revenue growth.</p>
+<p>Public companies in the U.S experience a higher growth of revenue when transitioning from</p>
+<section id="statistical-model" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-model">Statistical Model</h2>
+<p>After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not.</p>
+<p>….</p>
 </section>
+</section>
+<section id="future-direction" class="level1">
+<h1>Future Direction</h1>
+<p>Companies can invest in retraining employees in the energy sector to transfer their skills from fossil fuel to green energy avoiding the estimated job loss that would occur when renewable energy becomes the primary energy source.</p>
+<p>…..</p>
+<p>….</p>
+<p>….</p>
+</section>
+<section id="questions-for-feedback" class="level1">
+<h1>Questions for feedback</h1>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
 </section>
 
 </main>
