@@ -1,5 +1,9 @@
-# Top U.S Companies adoption of Green Energy and it's effect on GDP
-EDS 222 Final Project: A Statistical Analysis between the GDP growth and Green Energy Adoption
+# Green Energy Adoption and Revenue Growth for Top U.S Public Companies
+## EDS 222 Final Project: A Statistical Analysis on revenue growth and Green Energy Adoption
+
+<p align="center">
+  <img src="images/Morocco_Noor_solarplant.avif" alt="solar energy in Morocco" width="600">
+</p>
 
 
  A short, descriptive title (not just the repository name)
