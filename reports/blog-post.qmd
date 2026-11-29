@@ -1,5 +1,101 @@
+---
+title: "Green Energy and Revenue Growth"
+description: "A statistical analysis on top U.S. public companies"
+author: 
+    name: "Monique Hernandez"
+    email: mahernandez@ucsb.edu
+    affiliation: 
+    - University of California, Santa Barbara
+    - Masters of Environmental Data Science at the Bren School
+    affiliation-url: https://bren.ucsb.edu/masters-programs/master-environmental-data-science
+date: "November 30, 2026"
+image: images/windy.avif
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show code"
+    other-links:
+      - text: EDS 222 Course Website
+        href: https://bren.ucsb.edu/courses/eds-222
+      - text: Source Code
+        href: https://github.com/moniqueallyson/rev-green-energy
+execute:
+  message: false
+  warning: false
+---
 
-"U.S. publicly traded companies whose share of renewable energy reaches at least 50% experience higher annual revenue growth in the three years after crossing that threshold than comparable companies below 50%."
+![](images/mountain_solar.jpeg)
+
+
+Question and data (15%)
+ The blog post provides context and background for the question
+ The data are explained using text and figures
+ The theorized causal relationships are described with a DAG
+
+## Import libraries
+```{r}
+library(tidyverse)
+library(plotly)
+theme_set(theme_bw())
+```
+
+
+### DAG
+```{mermaid}
+flowchart LR
+
+  x1[Green Energy Adoption >50%]
+  y[Revenue Growth %]
+  x2[Industry Sector]
+  x3[Company Size]
+  x4[Tax Credits]
+  x5[Consumer Opinion]
+  x6[Prior Revenue Growth]
+  
+  x1 --> y
+  x2 --> x1
+  x2 --> y
+  x3 --> y
+  x3 --> x1
+  x4 -->x1
+  x1 --> x5
+  y --> x5
+  x6 --> x1
+```
+
+
+
+Statistical model (35%)
+ The statistical model is explained conceptually and using formal statistical notation
+ The choice of model is justified based on the characteristics of the data and model assumptions
+ Potential limitations of the model and data are considered
+
+Inference (35%)
+ Hypotheses are stated in plain language and with visualizations
+ Model estimates are presented with appropriate uncertainty
+ A hypothesis is tested and the evidence is interpreted
+Professionalism (15%)
+ The overall appearance of the blog post (e.g., figures, code outputs) is portfolio-quality
+ The writing is comprehensible to a technical audience
+ The project repository is well-organized and appropriately documented
+Tip
+
+In your proposal, you identified the type of your response variable (prompt 3.2). Now that we've covered generalized linear models, revisit that answer when you choose and justify your model.
+
+4. Questions for feedback
+At the end of your blog post, add a short section titled "Questions for feedback." What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You'll remove this section before the final draft.
+
+5. Submit
+In this homework repo, create a file named project-link.md containing two links:
+
+Your project repository on GitHub
+Your published blog post on GitHub Pages
+Before you submit, open the GitHub Pages link in a private browser window to make sure it works and shows your latest draft.
+
+
+U.S. publicly traded companies whose share of renewable energy reaches at least 50% experience higher annual revenue growth in the three years after crossing that threshold than comparable companies below 50%."
 
 H₀: Reaching a 50% renewable energy share has no effect on annual revenue growth.
 H₁: Reaching a 50% renewable energy share is associated with higher annual revenue growth.
