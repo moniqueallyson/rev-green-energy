@@ -2,7 +2,7 @@
 ## EDS 222 Final Project: A Statistical Analysis on revenue growth and Green Energy Adoption
 
 <p align="center">
-  <img src="images/Morocco_Noor_solarplant.avif" alt="solar energy in Morocco" width="600">
+  <img src="images/windy.avif" alt="solar energy in Morocco" width="600">
 </p>
 
 
@@ -27,20 +27,29 @@ The following is the structure for this repository:
  rev-green-energy
 ├── _quarto.yml
 ├── data
+|── images
 ├── docs
 ├── outputs
+├── scratch
+│   ├── eda.qmd
+│   ├── proposal.qmd
+│   └── scratch.qmd
 ├── README.md
 └── reports
-    └── blog-post.qmd
+|    └── blog-post.qmd
+└── styles.scss
  ```
 
-The `blog-post.qmd` hosts the entirety of the analysis
+The `blog-post.qmd` hosts the entirety of the analysis. The `scratch` folder hosts the two ungraded final project check-points called `eda.qmd` and `proposal.qmd`, as well as a `scratch.qmd`. 
 
  # Data
 
- The data is not included, but can be found here....
+ The data is not included, but can be found [here](https://docs.google.com/spreadsheets/d/15gJIm1T7x-wzhQlHjp4cBOVwXJJOORfB6DpMnTWYvTs/edit?usp=sharing). The data was compiled from different websites.
 
-Data access details: where the data come from and how someone else can get them to run your code
+ For the green energy, it was recieved from EPA's Green Power Partnership National Top 100 accessed [here](https://www.epa.gov/greenpower/green-power-partnership-national-top-100).
+
+ For the company size (number of employees) the data was retrieved [here](https://www.financecharts.com/screener/biggest-private-employers-country-us).
+
 
 # Author and Contributers
 
@@ -51,3 +60,7 @@ Data access details: where the data come from and how someone else can get them 
 **Teaching Assistant:** Sloane Stephenson
 
  # References
+
+Biggest employers in the US for oct 2026. (2026). Financecharts.Com; FinanceCharts. https://www.financecharts.com/screener/biggest-private-employers-country-us
+
+US EPA, O. (2016, February 22). Green Power Partnership National Top 100. Www.Epa.Gov. https://www.epa.gov/greenpower/green-power-partnership-national-top-100
