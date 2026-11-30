@@ -1,0 +1,77 @@
+```{r}
+# Load libraries
+library(tidyverse)
+library(plotly)
+library(janitor)
+theme_set(theme_bw())
+
+# Read in csv files
+gdp <- read.csv("data/revenue_data_gdp.csv")
+
+emissions <- read.csv("data/ghg_emissions.csv")
+green <- read.csv("data/green.csv")
+employees <- read.csv("data/employees.csv")
+
+green_clean <- clean_names(green)
+gdp_clean <- clean_names(gdp)
+emissions_clean <- clean_names(emissions)
+employees_clean <- clean_names(employees)
+```
+
+```{r}
+# Join green energy df with employees
+company_joined <- left_join(green_clean, employees_clean, join_by(company))
+
+company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
+
+all_company <- left_join(company_joined, company_combined, join_by(company)) 
+```
+
+
+```{r}
+company_billions <- all_company |> 
+    mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
+    ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+    labs(
+        title = "Scope 1: Direct Carbon Emissions",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+company_billions
+```
+
+```{r}
+company_billions_2 <- all_company |> 
+    mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
+    ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
+    labs(
+        title = "Scope 2: Inirect Carbon Emissions",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+company_billions_2
+```
+
+```{r}
+company_employees <- all_company |> 
+    ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
+    labs(
+        title = "Employeees",
+        x = "employees",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+company_employees
+```
+
+
+```{r}
+all_company <- all_company |> 
+    mutate(
+        green_count = str_count(
+            green_power_resources, ","
+        ) + 1
+    )
+```

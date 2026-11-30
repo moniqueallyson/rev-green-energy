@@ -1,0 +1,206 @@
+---
+title: "EDS 222 HW1"
+subtitle: "Final Project Proposal"
+author: "Monique Hernandez"
+---
+
+## 1. Your question and data
+
+1. State your question in one sentence. If it changed since your exploratory analysis, briefly explain how and why.
+
+Is there a a change in annual revenue for public companies in California when switching from fossil fuels to 100% renewable energy?
+
+2. In one paragraph, give the context for your question: why it matters, to whom, and what is already known about it. Cite at least **two sources** (these can be scientific literature, news articles, government reports, or any other reputable source).
+
+The question matters since companies are seeking ways to minimize their carbon footprint, adhere to environmental policies, and continue to make profit. This is also important to an individual's carbon footprint being minimal in comparasion to massive companies, such as google or apple or any recognizable brand. Policy makers and business owners would have different takes on the answer, such as expanding on incentives for companies and drafting new energy-usage plans.
+
+[GHG source](https://yorkeengr.com/services/air-quality/ghg-inventories-footprints-and-plans?gad_source=1&gad_campaignid=18286126296&gbraid=0AAAAADjeRZOFW-9MbFwpco0WrXoyVD8L7&gclid=CjwKCAjwi-zWBhAdEiwAqlRf-N79OkPP_RikTIDDIV2bMwKoImwP_D19TC04knHFDLLrnhqViudUKxoCrKcQAvD_BwE)
+
+[Scope source](https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance)
+
+
+3. Describe your data in a few sentences: the source, who collected it and how, what one row represents, and the response variable you're most interested in.
+
+One row pertains to one of the top 100 public companies in California from 2026 or 2024. The response variable of most interest is DGP or Revenues in Billions, since this is the encouraging factor for companies on what influences the decisions.
+
+4. Include the one figure from your exploratory analysis (or create a new one) that best shows the relationship between your response and explanatory variables.
+```{r}
+# Library
+library(tidyverse)
+library(plotly)
+theme_set(theme_bw())
+# Read in csv files
+gdp <- read.csv("data/revenue_data_gdp.csv")
+
+emissions <- read.csv("/home/mahernandez/data222/ghg_emissions.csv")
+
+# Join on company name and year 
+company_join <-  inner_join(gdp, emissions, join_by(Company, Year))
+```
+
+```{r}
+# Top 15 companies
+top_15 <- company_join |> 
+    filter(Rank <= 15)
+
+# Emissions for direct
+top_15_graph_direct <- top_15 |>
+    mutate(scope_1_small = Scope_1_Direct_Emissions_mtCO2e / 1000
+    ) |> 
+ggplot(aes(
+        x = scope_1_small,
+        y = Revenue_Billions_USD
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Scope 1: Direct Carbon Emissions from top 15 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+top_15_graph_direct
+
+# Emissions for indirect
+
+top_15_graph_indirect <- top_15 |>
+    mutate(
+    scope_2_small = Scope_2_Indirect_Emissions_mtCO2e / 1000
+    ) |> 
+ggplot(aes(
+        x = scope_2_small,
+        y = Revenue_Billions_USD
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Scope 2:Indirect Carbon Emissions from top 15 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+top_15_graph_indirect
+```
+
+
+## 2. Causal relationships
+
+1. Draw a directed acyclic graph (DAG) of the causal relationships you think connect your explanatory variable to your response. Include at least one other variable that affects your response, and at least one potential **confounder** (a variable that affects both your explanatory and response variables). You may draw it by hand and include a photo, or use a tool like `mermaid` (see below).
+
+Explanatory Variable:Type of Energy
+Confounder1: Industry Type; Confounder2: Company Size (employees)
+Rerponse Variable: Revenue in Billions
+
+2. Explain each arrow in your DAG in one sentence. Why do you think that causal relationship exists?
+Depending on Industry, there could be a change in both energy type and annual revenue. 
+
+3. Which variables in your DAG are in your data? Which are not? How might the missing variables bias your results?
+
+> [!TIP]
+> Recall the Simpson's paradox example from this homework: the relationship between distance to the freeway and soil lead changed substantially once we accounted for area. A DAG is how you anticipate problems like that _before_ fitting your model.
+
+
+```
+flowchart LR
+  x1[Energy Type] --> y[Revenue in Billions]
+  x2[Industry] --> x1[Energy Type]
+  x2[Industry] --> y[Revenue in Billions]
+  x2[Industry] --> x3[Company Size]
+  x3[Company Size] --> y[Revenue in Billions]
+  x3[Company Size] --> x1[Energy Type]
+```
+
+> [!TIP]
+> [Mermaid](https://quarto.org/docs/authoring/diagrams.html) is a tool for making diagrams that you can use in Quarto to make DAGs. Here's an example of a DAG where $x_1$ and $x_2$ have causal effects on $y$, and $x_2$ has an effect on $x_1$. In this example, $x_2$ is a _confounder_ of the relationship between $x_1$ and $y$.
+
+
+```{mermaid}
+flowchart LR
+  x1[Green Energy Adoption] --> y[Revenue Growth %]
+  x2[Industry Sector] --> x1[Green Energy Adoption]
+  x2[Industry Sector] --> y[Revenue Growth %]
+  x3[Company Size] --> y[Revenue Growth %]
+  x3[Company Size] --> x1[Green Eneregy Adoption]
+  x4[Tax Credit] -->y[Revenue Growth %]
+  x1[Green Energy Adoption] --> x4[Tax Credit]
+  x1[Green Energy Adoption] --> x5[Consumer Opinion]
+  y[Revenue Growth %] --> x5[Consumer Opinion]
+```
+
+
+
+
+
+
+```{r}
+wide_industry <- company_join |> 
+  select(Year, Rank, Company, Industry, Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e) |> 
+  pivot_longer(
+    cols = c(Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e),
+    names_to = "Scope",
+    values_to = "Emissions_CO2e")
+```
+
+```{r}
+
+industry_energy <- wide_industry|>
+    mutate(Emissions_CO2e = Emissions_CO2e/1000) |> 
+    filter(Emissions_CO2e >= 200) |> 
+ggplot(aes(
+        x = Industry,
+        y = Emissions_CO2e,
+        fill = Scope
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Top 10 Direct and Indirect CO2 Emissions by Industry",
+        x = "Industry Type",
+        y = "CO2 Emissions (thousands Mega tonnes)"
+    ) +
+        geom_col() +
+        theme(axis.text.x = element_text(angle = 45, hjust = 1))
+industry_energy
+```
+
+```{r}
+
+industry_energy <- wide_industry|>
+    mutate(Emissions_CO2e = Emissions_CO2e/1000) |> 
+    filter(Emissions_CO2e >= 200) |> 
+ggplot(aes(
+        x = Industry,
+        y = Emissions_CO2e,
+        fill = Scope
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Top 10 Direct and Indirect CO2 Emissions by Industry",
+        x = "Industry Type",
+        y = "CO2 Emissions (thousands Mega tonnes)"
+    ) +
+        geom_col() +
+        theme(axis.text.x = element_text(angle = 45, hjust = 1))
+industry_energy
+```
+
+
+## 3. Modeling considerations
+
+1. Describe which variables you intend to include as predictors, and explain why you will use them in your model. Use your DAG to justify which variables you include and which you leave out.
+
+I'll include industry type and energy source/type since those are at the center of my question, though company size could be important for as a confounder.
+
+2. What is the _type_ of your response variable? Is it continuous or discrete? If it's continuous, is it bounded on the lower or upper end, like a strictly positive variable (0, Inf) or a proportion (0, 1)? If it's discrete, is it counts or categories? The _type_ of your response variable will guide your modeling choices later, after we cover generalized linear models.
+
+The type of response variable (Annual Revenue in Billions USD) is continous with a lower bound of $0 to an infinite amount (surpassing billions).
+
+3. State your _scientific_ hypothesis in plain language. Then state the _statistical_ null and alternative hypotheses in terms of a specific predictor variable's coefficient in your model.
+
+Public companies in California gain a higher annual revenue when switching to 100% renewable energy from fossil fuels.
+
+H0: There is no change in annual revenue for public companies in California with 100% renewable energy.
+HA: There is a positve change in annual revenue for public companies in California with 100% renewable energy.
+
+## 4. Questions for feedback
+
+What part of your analysis are you least sure about? What specific feedback would help you most?
+
+Feedback on gathering data that pertains to renewable energy.

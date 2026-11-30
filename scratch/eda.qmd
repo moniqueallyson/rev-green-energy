@@ -1,0 +1,392 @@
+---
+title: "EDS 222 HW1"
+subtitle: "Exploratory Data Analysis"
+author: "Monique Hernandez"
+---
+
+```{r}
+library(tidyverse)
+library(plotly)
+theme_set(theme_bw())
+```
+
+```{r}
+# read in csv files
+gdp <- read.csv("data/revenue_data_gdp.csv")
+
+emissions <- read.csv("data/ghg_emissions.csv")
+# join on company name and year 
+company_join <-  inner_join(gdp, emissions, join_by(Company, Year))
+```
+
+```{r}
+colnames(company_join)
+```
+
+```{r}
+# yay visuals
+scope_2_emission_26 <- company_join |> 
+    filter(Year == "2026") |>
+    mutate(scope_2_small = Scope_2_Indirect_Emissions_mtCO2e / 1000) |> 
+ggplot(aes(
+        x = scope_2_small,
+        y = Revenue_Billions_USD
+    )) +
+    labs(
+        title = "Scope 2: Indirect Carbon Emissions from top 100 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+scope_2_emission_26
+```
+
+
+```{r}
+scope_1_emission_26 <- company_join |> 
+    filter(Year == "2026") |>
+    mutate(scope_1_small = Scope_1_Direct_Emissions_mtCO2e / 1000) |> 
+ggplot(aes(
+        x = scope_1_small,
+        y = Revenue_Billions_USD
+    )) +
+    labs(
+        title = "Scope 1: Direct Carbon Emissions from top 100 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+scope_1_emission_26
+```
+
+
+## 1. Your question
+
+1. What environmental question are you curious about? State it in one sentence.
+Question:
+
+Is there a difference in profit and consumer-likeability between companies who switched from fossil fuel to green/renewable energy and do they meet environmental policies?
+
+2. Why does this question matter, and to whom? Who would make a different decision depending on the answer?
+
+The question matters since companies are seeking ways to minimize their carbon footprint, adhere to environmental policies, and continue to make profit. This is also important to an individual's carbon footprint being minimal in comparasion to massive companies, such as google or apple or any recognizable brand. Policy makers and business owners would have different takes on the answer, such as expanding on incentives for companies and drafting new energy-usage plans.
+
+3. What do you already know about this topic? Name at least one source (e.g., a paper, report, or news article) that gives context for your question.
+
+Just from researching, I only know that there are concerns for greenwashing and the environmental justice side of this. There's an article about renewable energy outperforming fossil fules. https://funds-europe.com/renewable-energy-outperforms-fossil-fuels-over-last-decade/
+
+A podcast that was interesting: https://www.npr.org/2025/03/02/nx-s1-5312031/oil-companies-double-down-on-fossil-fuels-after-years-touting-their-shift-to-green-energy
+
+This seems like a good path, but I can tell I need to hone in on the energy side of this as well as the financial matters when it comes to return of investments or profits, since those can differ, for companies that have switched from fossil fuels to any type of renewable energy. This is just a draft question, of course, though I believe focusing on the companies profit may seem more accesible if data was made public.
+
+4. What is your **response** variable? What is the main **explanatory** variable you think influences it?
+
+The explanatory variable would be the energy type and the responce variable would be the return of investments or change in profits either decrese or increase, any financial gauge.
+
+The **GDP in billions** is the response and the **predictor** would be the fossil fuel usage.
+
+## 2. Your data
+
+1. What dataset(s) will you use to answer your question? Provide the source and a link.
+
+
+[source1](https://yorkeengr.com/services/air-quality/ghg-inventories-footprints-and-plans?gad_source=1&gad_campaignid=18286126296&gbraid=0AAAAADjeRZOFW-9MbFwpco0WrXoyVD8L7&gclid=CjwKCAjwi-zWBhAdEiwAqlRf-N79OkPP_RikTIDDIV2bMwKoImwP_D19TC04knHFDLLrnhqViudUKxoCrKcQAvD_BwE)
+
+[Scope source](https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance)
+
+[source2](https://connect.stxgroup.com/scope-2-proposals?utm_term=ghg%20protocol%20scope%202&utm_campaign=U.S.-STRIVE-FY27-GHG-Protocol-Scope-2-Website-traffic-Search-360-GAds&utm_source=adwords&utm_medium=ppc&hsa_acc=2689775847&hsa_cam=23880087525&hsa_grp=195627757183&hsa_ad=810560971886&hsa_src=g&hsa_tgt=kwd-539966573215&hsa_kw=ghg%20protocol%20scope%202&hsa_mt=b&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=23880087525&gbraid=0AAAAAplAI44vBDCk8D4fBmKwKxx6XDBtD&gclid=CjwKCAjwi-zWBhAdEiwAqlRf-ELL24EYMBfGAOSalVD6pJ43xSxymG5DO2lN8eh1OIrYxCsUwYYCjBoC4vIQAvD_BwE)
+
+
+2. Who collected these data, how, and why? How might the way the data were collected affect what you can learn from them?
+
+
+3. What does one row in your data represent (e.g., one site, one year, one sample)? How many rows are there?
+
+One row pertains to one of the top 100 public companies in California from 2026 or 2024.
+
+4. Download the data and read it into R. Include the code for cleaning your data, or joining it if you have multiple sources.
+
+## 3. Numerical summaries
+
+1. Summarize your response and explanatory variables numerically (e.g., mean, median, standard deviation, range, counts per category).
+
+```{r}
+# Find the mean for GDP and CO2 emissions by year
+ghg_mean <- company_join |> 
+    group_by(Year) |> 
+    mutate(scope_1 = Scope_1_Direct_Emissions_mtCO2e/ 1000,
+    scope_2 = Scope_2_Indirect_Emissions_mtCO2e / 1000) |>
+    summarise(
+        ghg_mean_1 = mean(scope_1),
+        ghg_mean_2 = mean(scope_2),
+        gdp_mean = mean(Revenue_Billions_USD)
+        )
+
+```
+
+```{r}
+
+mean_longer <- ghg_mean |>
+    pivot_longer(
+        cols = c(ghg_mean_1, ghg_mean_2),
+        names_to = "scopes",
+        values_to = "emissions")
+```
+
+```{r}
+ggplot(mean_longer, aes(
+    x = gdp_mean,
+    y = emissions,
+    fill = factor(Year)
+)) +
+    geom_col() +
+    facet_wrap(~ scopes, labeller = as_labeller(c("ghg_mean_1" = "Direct GHG mean",
+  "ghg_mean_2" = "Indirect GHG mean"))) +
+    labs(
+        title = "Top 100 Public Companies in California: Direct and Indirect CO2 Emissions",
+        x = "Revenue (Billions USD)",
+        y = "CO2 emissions (thousands Mt)",
+        fill = "Year"
+    ) +
+    theme_minimal()
+```
+
+```{r}
+ggplot(mean_longer, aes(
+    x = gdp_mean,
+    y = emissions, fill = interaction(Year, scopes))) +
+        geom_col(position="stack") +
+        labs(
+            title = "Top 100 Public Companies in California Direct and Indirect CO2 emissions for 2024 and 2026",
+        x = "Revenue (Billions USD)",
+        y = "CO2 emissions (thousands Mt)",
+            fill = "Scope and Year",
+        ) + scale_fill_discrete(labels = c("2024 scope 1", "2026 scope 1", "2024 scope 2", "2026 scope 2")) +
+            theme_minimal()
+```
+
+
+
+```{r}
+
+# ggplot(mean_longer, aes(
+#     x = gdp_mean,
+#     y = emissions, fill = factor(scopes))) +
+#         geom_col(position="stack") +
+#         labs(
+#             title = "Top 100 Public Companies in California Direct and Indirect CO2 emissions for 2024 and 2026",
+#         x = "Revenue (Billions USD)",
+#         y = "CO2 emissions (thousands Mt)",
+#             fill = "Scope and Year",
+#         )
+
+```
+
+
+```{r}
+
+ggplot(mean_longer, aes(
+    x = gdp_mean,
+    y = emissions, fill = interaction(Year, scopes))) +
+        geom_col(position="dodge") +
+        labs(
+            title = "Top 100 Public Companies in California Direct and Indirect CO2 emissions for 2024 and 2026",
+        x = "Revenue (Billions USD)",
+        y = "CO2 emissions (thousands Mt)",
+            fill = "Scope and Year",
+        ) + scale_fill_discrete(labels = c("2024 scope 1", "2026 scope 1", "2024 scope 2", "2026 scope 2")) +
+            theme_minimal()
+
+
+```
+
+```{r}
+# ggplot(mean_longer, aes(
+#   x = gdp_mean,
+#   y = emissions,
+#   fill = factor(scopes)
+# )) +
+#   geom_col(position = "stack") +
+#   facet_wrap(~ Year) +
+#   labs(
+#     title = "Top 100 Public Companies in California: CO2 Emissions",
+#     x = "Revenue (Billions USD)",
+#     y = "CO2 emissions (thousands Mt)",
+#     fill = "Scope"
+#   )
+```
+
+
+2. How much data is missing? Is the missingness concentrated in particular places, times, or groups? What might cause it?
+
+
+3. Are there any values that seem implausible or surprising?
+
+
+## 4. Graphical summaries
+
+1. Visualize the **distribution** of your response variable. Describe its shape (e.g., symmetric, skewed, bounded by zero).
+
+
+```{r}
+ggplot(company_join,
+    aes(x = Revenue_Billions_USD)) +
+  geom_histogram()
+```
+
+
+2. Visualize the **relationship** between your response and explanatory variables. Describe what you see.
+
+
+
+
+
+3. Make at least one more figure that shows something about your data you think is important (e.g., variation over space or time, differences between groups, a potential confounding variable).
+
+
+
+
+
+
+Every figure should have informative axis labels with units and a caption explaining what it shows.
+
+
+
+
+```{r}
+
+
+top_15 <- company_join |> 
+    filter(Rank <= 15)
+```
+
+```{r}
+
+# Emissions for direct
+top_15_graph_direct <- top_15 |>
+    mutate(scope_1_small = Scope_1_Direct_Emissions_mtCO2e / 1000
+    ) |> 
+ggplot(aes(
+        x = scope_1_small,
+        y = Revenue_Billions_USD
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Scope 1: Direct Carbon Emissions from top 15 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+top_15_graph_direct
+
+
+# Emissions for indirect
+
+top_15_graph_indirect <- top_15 |>
+    mutate(
+    scope_2_small = Scope_2_Indirect_Emissions_mtCO2e / 1000
+    ) |> 
+ggplot(aes(
+        x = scope_2_small,
+        y = Revenue_Billions_USD
+    )) + 
+    facet_wrap(~ Year) +
+    labs(
+        title = "Scope 2:Indirect Carbon Emissions from top 15 public companies",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+top_15_graph_indirect
+
+```
+
+```{r}
+unique(company_join$Industry)
+```
+
+
+
+```{r}
+
+wide_rank <- company_join |> 
+  select(Year, Rank, Company) |> 
+  pivot_wider(names_from = Year, values_from = Rank, names_prefix = "rank_") |> 
+  mutate(
+    rank_change = rank_2026 - rank_2024 # negative means rank improved (moved up)
+  )
+```
+
+```{r}
+# boxplot for scope 1 and scope 2
+ 
+ scope_26 <- company_join |> 
+    select(Company, Year, Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e) |>
+    mutate(Scope_1_Direct_Emissions_mtCO2e = Scope_1_Direct_Emissions_mtCO2e / 1000, Scope_2_Indirect_Emissions_mtCO2e = Scope_2_Indirect_Emissions_mtCO2e / 1000,
+    ) |> 
+    pivot_longer(
+        cols = c(Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e),
+        names_to = "Scope",
+        values_to = "Emissions_CO2e") |>
+    filter(Year == 2026) |> 
+ggplot(aes(
+        x = Scope,
+        y = Emissions_CO2e
+    )) + 
+    labs(
+        title = "Comparision of Indirect or Direct Emissions for 2026",
+        x = "Scope",
+        y = "CO2 Emissions (thousands Mega tonnes)"
+    ) +
+        geom_boxplot()
+
+scope_26
+```
+
+```{r}
+# boxplot for scope 1 and scope 2
+ 
+ scope_24 <- company_join |> 
+    select(Company, Year, Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e) |>
+    mutate(Scope_1_Direct_Emissions_mtCO2e = Scope_1_Direct_Emissions_mtCO2e / 1000, Scope_2_Indirect_Emissions_mtCO2e = Scope_2_Indirect_Emissions_mtCO2e / 1000,
+    ) |> 
+    pivot_longer(
+        cols = c(Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e),
+        names_to = "Scope",
+        values_to = "Emissions_CO2e") |>
+    filter(Year == 2024) |> 
+ggplot(aes(
+        x = Scope,
+        y = Emissions_CO2e
+    )) + 
+    labs(
+        title = "Comparision of Indirect or Direct Emissions for 2024",
+        x = "Scope",
+        y = "CO2 Emissions (thousands Mega tonnes)"
+    ) +
+        geom_boxplot()
+
+scope_24
+```
+
+
+
+```{r}
+
+
+pivot_long <- company_join |>
+    pivot_longer(
+        cols = c(Scope_1_Direct_Emissions_mtCO2e, Scope_2_Indirect_Emissions_mtCO2e),
+        names_to = "Scope",
+        values_to = "Emissions_CO2e") |> 
+        mutate(Emissions_CO2e = Emissions_CO2e/1000)
+```
+
+```{r}
+    industry_mean <- pivot_long |> 
+    summarize(Emissions_CO2e = mean(Emissions_CO2e), Revenue_Billions_USD = mean(Revenue_Billions_USD), .by = Industry) |> 
+    arrange(desc(Revenue_Billions_USD))
+
+
+
+```

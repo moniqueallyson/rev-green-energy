@@ -82,6 +82,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="blog-post_files/libs/quarto-diagram/mermaid-init.js"></script>
 <link href="blog-post_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -93,15 +122,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-scope" id="toc-what-is-a-scope" class="nav-link" data-scroll-target="#what-is-a-scope">What is a Scope?</a></li>
+  </ul></li>
   <li><a href="#question" id="toc-question" class="nav-link" data-scroll-target="#question">Question</a>
   <ul class="collapse">
   <li><a href="#dag" id="toc-dag" class="nav-link" data-scroll-target="#dag">DAG</a></li>
   </ul></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
-  <ul class="collapse">
-  <li><a href="#import-libraries" id="toc-import-libraries" class="nav-link" data-scroll-target="#import-libraries">Import libraries</a></li>
-  </ul></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
   <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a>
   <ul class="collapse">
   <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model</a></li>
@@ -176,15 +205,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </p>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>Top public companies aquired billions in revenue and are seeking solutions to minimize their carbon emissions in order to adhere to environmental policies and continue making profit. In comparision, an average individual’s emissions are minimal. Company ransitions may vary when transitiong from non-renewable energy to renewable energy depending on local coordination with energy providers and policymakers. The analysis for this is to find a positive correlation between companies in the U.S. increasing revenue growth with green energy adoption of 50% shares or more. As of 2026, large public companies like FAANG (Facebook or <em>Meta</em>, Apple, Amazon, and Google) have been emerging leaders in the adoption of green energy.</p>
+<p>Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions to adhere to environmental policies and social pressure stemming from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.</p>
+<p>The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or <em>Meta</em>, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).</p>
+<section id="what-is-a-scope" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-a-scope">What is a Scope?</h2>
+<p>There are three defined scope levels standardized by the Greenhouse Gas Protocols to organize how companies measure and report greenhouse gas emissions (EPA 2020). The scopes are the following:</p>
+<ol type="1">
+<li><strong>Scope 1:</strong> Direct emissions from origin sources from companies or organizations such as owned and operated facilities or vehicles.</li>
+<li><strong>Scope 2:</strong> These are indirect emissions from the energy purchased utilized in a company’s facilities.</li>
+<li><strong>Scope 3:</strong> Everything outside that includes business traveling, product transportation, capitral good, production waste, and more.</li>
+</ol>
 <p align="center">
-<img src="../images/scopes_explained.png" alt="GHG Scopes Defined" width="800">
+<a href="https://www.terrascope.com/blog/all-about-ghg-scope-categories"> <img src="../images/scope.webp" alt="GHG Scopes Defined" width="700"> </a>
 </p>
+<p>The image is a visual representation of a company and their indirect and direct emissions grouped into the three scopes.</p>
+</section>
 </section>
 <section id="question" class="level1">
 <h1>Question</h1>
 <section id="dag" class="level3">
 <h3 class="anchored" data-anchor-id="dag">DAG</h3>
+<p>A Directed Acyclic Graph (DAG) has been produced using <code>mermaid</code> to view potential casual effects. A few variables include response, predictor, collider, and confounder.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -192,13 +233,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <pre class="mermaid mermaid-js">flowchart LR
 
-  x1[Green Energy Adoption &gt;50%]
-  y[Revenue Growth %]
-  x2[Industry Sector]
-  x3[Company Size]
-  x4[Tax Credits]
-  x5[Consumer Opinion]
-  x6[Prior Revenue Growth]
+  x1((Green Energy Adoption &gt;50%))
+  y((Revenue Growth %))
+  x2([Industry])
+  x3([Company Size by Employees])
+  x4([Tax Credit])
+  x5&gt;Consumer Opinion]
+%%   x6[Prior Revenue Growth]
   
   x1 --&gt; y
   x2 --&gt; x1
@@ -206,57 +247,235 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   x3 --&gt; y
   x3 --&gt; x1
   x4 --&gt;x1
+  x4 --&gt;y
   x1 --&gt; x5
   y --&gt; x5
-  x6 --&gt; x1
+%%   x6 --&gt; x1
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
 </div>
 </div>
+<p><strong>Confounder:</strong></p>
+<p>Including the confounders these will return the coefficients within an unbiased estimate of its causal effect between the predictor and the response.</p>
+<ol type="1">
+<li><strong>Company size</strong>: Larger companies, defined by the number of employees, may afford investing in new renewable energy infrastructure more so than smaller companies. These larger companies then have higher market value and financial abilities capable of generating larger revenue.</li>
+<li><strong>Industry</strong>: Comparing companies from different industries are likely to afford the green energy transition and these can be considered more viable industries that are profitable within the current market condition, like the age of technology or entertainment.</li>
+<li><strong>Tax credit</strong>: Those who can afford tax credit may have higher revenue?</li>
+</ol>
+<p><strong>Collider:</strong></p>
+<p>Only one collider has been identified with the included vairables, where both the response and the predictor point into it.</p>
+<ol type="1">
+<li><strong>Consumer opinion</strong>: and including this can open a backdoor path.</li>
+</ol>
 </section>
 </section>
 <section id="data" class="level1">
 <h1>Data</h1>
-<section id="import-libraries" class="level2">
-<h2 class="anchored" data-anchor-id="import-libraries">Import libraries</h2>
+<p>Before the analysis can be conducted, the libraries must be loaded along with th necessary data cleaned and combined through <code>left_join()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in csv files</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>gdp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/revenue_data_gdp.csv"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>emissions <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/ghg_emissions.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>green <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/green.csv"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>employees <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/employees.csv"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean names</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>green_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(green)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>gdp_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(gdp)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>emissions_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(emissions)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>employees_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(employees)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Join green energy df with employees</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>company_joined <span class="ot">&lt;-</span> <span class="fu">left_join</span>(green_clean, employees_clean, <span class="fu">join_by</span>(company))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>company_combined <span class="ot">&lt;-</span> <span class="fu">left_join</span>(gdp_clean, emissions_clean, <span class="fu">join_by</span>(company, year))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>all_company <span class="ot">&lt;-</span> <span class="fu">left_join</span>(company_joined, company_combined, <span class="fu">join_by</span>(company))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># filter by year</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>company_26 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">==</span> <span class="st">"2026"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>company_24 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">==</span> <span class="st">"2024"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
+<p>Preliminary visuals of scope 1 and scope 2 with company’s revenue.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>company_billions <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">scope_1_small =</span> scope_1_direct_emissions_mt_co2e <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, scope_1_small, <span class="at">color =</span> year)) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Scope 1: Direct Carbon Emissions"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"CO2 Emissions (thousands Mega tonnes)"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Revenue in billions USD"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>company_billions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>company_billions_2 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">scope_2_small =</span> scope_2_indirect_emissions_mt_co2e <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, scope_2_small, <span class="at">color =</span> year)) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Scope 2: Inirect Carbon Emissions"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"CO2 Emissions (thousands Mega tonnes)"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Revenue in billions USD"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>company_billions_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>company_employees <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, employees, <span class="at">color =</span> industry.x)) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Employees per Revenue in Billions"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"evenue in billions USD"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"REmployee count in thousands"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Industry"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>company_employees</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="inference" class="level1">
 <h1>Inference</h1>
-<p>Statistical model (35%) The statistical model is explained conceptually and using formal statistical notation The choice of model is justified based on the characteristics of the data and model assumptions Potential limitations of the model and data are considered</p>
-<p>Inference (35%) Hypotheses are stated in plain language and with visualizations Model estimates are presented with appropriate uncertainty A hypothesis is tested and the evidence is interpreted Professionalism (15%) The overall appearance of the blog post (e.g., figures, code outputs) is portfolio-quality The writing is comprehensible to a technical audience The project repository is well-organized and appropriately documented Tip</p>
-<p>At the end of your blog post, add a short section titled “Questions for feedback.” What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You’ll remove this section before the final draft.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>all_clean <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">employees =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, employees)),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">annual_green_power_usage_k_wh =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, annual_green_power_usage_k_wh)),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">revenue_billions_usd =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, revenue_billions_usd))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a> company_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue_billions_usd <span class="sc">~</span> employees <span class="sc">+</span> annual_green_power_usage_k_wh, all_clean)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">summary</span>(company_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = revenue_billions_usd ~ employees + annual_green_power_usage_k_wh, 
+    data = all_clean)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-17.007  -8.526  -2.123   5.912  27.372 
+
+Coefficients:
+                                Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)                    1.186e+01  3.487e+00   3.402  0.00225 ** 
+employees                      3.934e-04  4.911e-05   8.010  2.3e-08 ***
+annual_green_power_usage_k_wh -3.446e-09  3.450e-09  -0.999  0.32742    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 12.54 on 25 degrees of freedom
+  (1 observation deleted due to missingness)
+Multiple R-squared:  0.7287,    Adjusted R-squared:  0.707 
+F-statistic: 33.57 on 2 and 25 DF,  p-value: 8.297e-08</code></pre>
+</div>
+</div>
+<p>At the moment, utilizing the data at hand and interpreting the summary of the linear model.</p>
+<p>Ho: No relationship between company size and revenue growth in billions when holding annual green power usage. Ha: There is a relationship with company size and revenue growth in billions when holding others constant.</p>
+<p>The coeficient returned 3.93^4 which translates to a .0000394 increase in revenue growth in billions USD per 1 employee.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_clean, <span class="fu">aes</span>(<span class="at">x =</span> annual_green_power_usage_k_wh, <span class="at">y =</span> revenue_billions_usd)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"green"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"money"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">'lm'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 <p>The hypothesis is as stated:</p>
 <p>H0: Companies obtaining a 50% renewable energy share has no effect on annual revenue growth. HA: Companies obtaining a 50% renewable energy share with higher annual revenue growth.</p>
 <p>Public companies in the U.S experience a higher growth of revenue when transitioning from</p>
 <section id="statistical-model" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-model">Statistical Model</h2>
 <p>After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.</p>
-<p>….</p>
+<p>Here’s the model equation.</p>
+<p><span class="math display">\[\begin{aligned}
+\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{size} + \beta_2 \text{sector} + \beta_3 \text{credit} + \varepsilon
+\end{aligned}\]</span></p>
 </section>
 </section>
 <section id="future-direction" class="level1">
 <h1>Future Direction</h1>
 <p>Companies can invest in retraining employees in the energy sector to transfer their skills from fossil fuel to green energy avoiding the estimated job loss that would occur when renewable energy becomes the primary energy source.</p>
-<p>…..</p>
-<p>….</p>
-<p>….</p>
+<p>A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry.</p>
 </section>
 <section id="questions-for-feedback" class="level1">
 <h1>Questions for feedback</h1>
+<p>Where should I look for relevant data if I can’t access certain ones that require an API key?</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
+<p>Apple Newsroom. (2020, July 21). Apple commits to be 100 percent carbon neutral for its supply chain and products By 2030. Apple Newsroom. https://www.apple.com/newsroom/2020/07/apple-commits-to-be-100-percent-carbon-neutral-for-its-supply-chain-and-products-by-2030/</p>
+<p>Biggest employers in the US for oct 2026. (2026). Financecharts.Com; FinanceCharts. https://www.financecharts.com/screener/biggest-private-employers-country-us</p>
+<p>EPA. (2020). Scope 1 and scope 2 inventory guidance. US EPA. https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance</p>
+<p>REI. (2025, April 2). Corporate sustainability &amp; renewable energy: How businesses are transitioning to a greener future. The Renewable Energy Institute. https://www.renewableinstitute.org/corporate-sustainability-renewable-energy-how-businesses-are-transitioning-to-a-greener-future/</p>
+<p>US EPA, O. (2016, February 22). Green Power Partnership National Top 100. Www.Epa.Gov. https://www.epa.gov/greenpower/green-power-partnership-national-top-100</p>
 </section>
 
 </main>

@@ -9,7 +9,6 @@ author:
     - Masters of Environmental Data Science at the Bren School
     affiliation-url: https://bren.ucsb.edu/masters-programs/master-environmental-data-science
 date: "November 30, 2026"
-image: images/windy.avif
 format:
   html:
     toc: true
@@ -34,29 +33,45 @@ execute:
 
 # Background 
 
-Top public companies aquired billions in revenue and are seeking solutions to minimize their carbon emissions in order to adhere to environmental policies and continue making profit. In comparision, an average individual's emissions are minimal. Company ransitions may vary when transitiong from non-renewable energy to renewable energy depending on local coordination with energy providers and policymakers. The analysis for this is to find a positive correlation between companies in the U.S. increasing revenue growth with green energy adoption of 50% shares or more. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been emerging leaders in the adoption of green energy.
+Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions to adhere to environmental policies and social pressure stemming from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.
+
+The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and  an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
+
+## What is a Scope?
+
+There are three defined scope levels standardized by the Greenhouse Gas Protocols to organize how companies measure and report greenhouse gas emissions (EPA 2020). The scopes are the following:
+
+1. **Scope 1:** Direct emissions from origin sources from companies or organizations such as owned and operated facilities or vehicles.
+2. **Scope 2:** These are indirect emissions from the energy purchased utilized in a company's facilities. 
+3. **Scope 3:** Everything outside that includes business traveling, product transportation, capitral good, production waste, and more.
+
 
 <p align="center">
-  <img src="../images/scopes_explained.png" alt="GHG Scopes Defined" width="800">
+  <a href="https://www.terrascope.com/blog/all-about-ghg-scope-categories">
+    <img src="../images/scope.webp" alt="GHG Scopes Defined" width="700">
+  </a>
 </p>
 
-
+The image is a visual representation of a company and their indirect and direct emissions grouped into the three scopes.
 
 # Question
 
 
 
 ### DAG
+
+A Directed Acyclic Graph (DAG) has been produced using `mermaid` to view potential casual effects. A few variables include response, predictor, collider, and confounder.
+
 ```{mermaid}
 flowchart LR
 
-  x1[Green Energy Adoption >50%]
-  y[Revenue Growth %]
-  x2[Industry Sector]
-  x3[Company Size]
-  x4[Tax Credits]
-  x5[Consumer Opinion]
-  x6[Prior Revenue Growth]
+  x1((Green Energy Adoption >50%))
+  y((Revenue Growth %))
+  x2([Industry])
+  x3([Company Size by Employees])
+  x4([Tax Credit])
+  x5>Consumer Opinion]
+%%   x6[Prior Revenue Growth]
   
   x1 --> y
   x2 --> x1
@@ -64,44 +79,144 @@ flowchart LR
   x3 --> y
   x3 --> x1
   x4 -->x1
+  x4 -->y
   x1 --> x5
   y --> x5
-  x6 --> x1
+%%   x6 --> x1
 ```
+
+**Confounder:**
+
+Including the confounders these will return the coefficients within an unbiased estimate of its causal effect between the predictor and the response.
+
+1. **Company size**: Larger companies, defined by the number of employees, may afford investing in new renewable energy infrastructure more so than smaller companies. These larger companies then have higher market value and financial abilities capable of generating larger revenue.
+2. **Industry**: Comparing companies from different industries are likely to afford the green energy transition and these can be considered more viable industries that are profitable within the current market condition, like the age of technology or entertainment.
+3. **Tax credit**: Those who can afford tax credit may have higher revenue?
+
+**Collider:**
+
+Only one collider has been identified with the included vairables, where both the response and the predictor point into it.
+
+1. **Consumer opinion**: and including this can open a backdoor path.
+
 
 # Data
 
-## Import libraries
+Before the analysis can be conducted, the libraries must be loaded along with th necessary data cleaned and combined through `left_join()`.
 ```{r}
+# Load libraries
 library(tidyverse)
 library(plotly)
+library(janitor)
 theme_set(theme_bw())
+
+# Read in csv files
+gdp <- read.csv("data/revenue_data_gdp.csv")
+
+emissions <- read.csv("data/ghg_emissions.csv")
+
+green <- read.csv("data/green.csv")
+
+employees <- read.csv("data/employees.csv")
+
+# Clean names
+green_clean <- clean_names(green)
+
+gdp_clean <- clean_names(gdp)
+
+emissions_clean <- clean_names(emissions)
+
+employees_clean <- clean_names(employees)
+
+# Join green energy df with employees
+company_joined <- left_join(green_clean, employees_clean, join_by(company))
+
+company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
+
+all_company <- left_join(company_joined, company_combined, join_by(company))
+
+# filter by year
+company_26 <- all_company |> 
+    filter(year == "2026")
+
+company_24 <- all_company |> 
+    filter(year == "2024")
 ```
 
+Preliminary visuals of scope 1 and scope 2 with company's revenue.
+```{r}
+company_billions <- all_company |> 
+    mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
+    ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+    labs(
+        title = "Scope 1: Direct Carbon Emissions",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+company_billions
+```
+
+```{r}
+company_billions_2 <- all_company |> 
+    mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
+    ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
+    labs(
+        title = "Scope 2: Inirect Carbon Emissions",
+        x = "CO2 Emissions (thousands Mega tonnes)",
+        y = "Revenue in billions USD"
+    ) +
+        geom_point()
+company_billions_2
+```
+
+```{r}
+company_employees <- all_company |> 
+    ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
+        labs(
+        title = "Employees per Revenue in Billions",
+        x = "evenue in billions USD",
+        y = "REmployee count in thousands",
+        color = "Industry"
+    ) +
+        geom_point()
+company_employees
+```
 
 # Inference
 
 
+```{r}
+all_clean <- all_company |> 
+    mutate(
+        employees = as.numeric(gsub(",", "", employees)),
+        annual_green_power_usage_k_wh = as.numeric(gsub(",", "", annual_green_power_usage_k_wh)),
+        revenue_billions_usd = as.numeric(gsub(",", "", revenue_billions_usd))
+    )
+```
+
+```{r}
+ company_lm <- lm(revenue_billions_usd ~ employees + annual_green_power_usage_k_wh, all_clean)
+ summary(company_lm)
+```
+
+At the moment, utilizing the data at hand and interpreting the summary of the linear model.
+
+Ho: No relationship between company size and revenue growth in billions when holding annual green power usage.
+Ha: There is a relationship with company size and revenue growth in billions when holding others constant.
+
+The coeficient returned 3.93^4 which translates to a .0000394 increase in revenue growth in billions USD per 1 employee.
 
 
-Statistical model (35%)
- The statistical model is explained conceptually and using formal statistical notation
- The choice of model is justified based on the characteristics of the data and model assumptions
- Potential limitations of the model and data are considered
+```{r}
 
-Inference (35%)
- Hypotheses are stated in plain language and with visualizations
- Model estimates are presented with appropriate uncertainty
- A hypothesis is tested and the evidence is interpreted
-Professionalism (15%)
- The overall appearance of the blog post (e.g., figures, code outputs) is portfolio-quality
- The writing is comprehensible to a technical audience
- The project repository is well-organized and appropriately documented
-Tip
-
-
-At the end of your blog post, add a short section titled "Questions for feedback." What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You'll remove this section before the final draft.
-
+ggplot(all_clean, aes(x = annual_green_power_usage_k_wh, y = revenue_billions_usd)) +
+  labs(
+    x = "green",
+    y = "money",
+  ) +
+    geom_smooth(method = 'lm')
+```
 
 
 The hypothesis is as stated:
@@ -112,38 +227,39 @@ HA: Companies obtaining a 50% renewable energy share with higher annual revenue 
 Public companies in the U.S experience a higher growth of revenue when transitioning from
 
 
-
-
 ## Statistical Model
 
 
 After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.
 
+Here's the model equation.
 
-
-
-
-....
+$$\begin{aligned}
+\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{size} + \beta_2 \text{sector} + \beta_3 \text{credit} + \varepsilon
+\end{aligned}$$
 
 # Future Direction
 
 Companies can invest in retraining employees in the energy sector to transfer their skills from fossil fuel to green energy avoiding the estimated job loss that would occur when renewable energy becomes the primary energy source.
 
-.....
-
-....
-
-
-....
-
+A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry.
 
 # Questions for feedback
 
 
-
-
+Where should I look for relevant data if I can't access certain ones that require an API key?
 
 
 # References
+
+Apple Newsroom. (2020, July 21). Apple commits to be 100 percent carbon neutral for its supply chain and products By 2030. Apple Newsroom. https://www.apple.com/newsroom/2020/07/apple-commits-to-be-100-percent-carbon-neutral-for-its-supply-chain-and-products-by-2030/
+
+Biggest employers in the US for oct 2026. (2026). Financecharts.Com; FinanceCharts. https://www.financecharts.com/screener/biggest-private-employers-country-us
+
+EPA. (2020). Scope 1 and scope 2 inventory guidance. US EPA. https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance
+
+REI. (2025, April 2). Corporate sustainability & renewable energy: How businesses are transitioning to a greener future. The Renewable Energy Institute. https://www.renewableinstitute.org/corporate-sustainability-renewable-energy-how-businesses-are-transitioning-to-a-greener-future/
+
+US EPA, O. (2016, February 22). Green Power Partnership National Top 100. Www.Epa.Gov. https://www.epa.gov/greenpower/green-power-partnership-national-top-100
 
 
