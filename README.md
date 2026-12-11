@@ -29,7 +29,14 @@ The following is the structure for this repository:
 ├── data
 |── images
 ├── docs
+├── R
+│   └── names.R
 ├── outputs
+│   ├── employees_26.csv
+│   ├── ghg20_22.csv
+│   ├── green_rev20_24.csv
+│   ├── green20_24.csv
+│   └── revenue15_26.csv
 ├── scratch
 │   ├── eda.qmd
 │   ├── proposal.qmd
@@ -37,6 +44,8 @@ The following is the structure for this repository:
 ├── README.md
 └── reports
 |    └── blog-post.qmd
+├── scripts
+│   └── 1_clean_data.R
 └── styles.scss
  ```
 
