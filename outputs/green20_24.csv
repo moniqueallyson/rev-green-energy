@@ -1,0 +1,393 @@
+year,Rank,company,green_power,gp_pct,industry,gp_resources
+2020,1,Google LLC (Alphabet),"7,492,567,647",106%,Technology & Telecom,"Solar, Wind"
+2020,2,Microsoft Corporation,"5,982,112,000",100%,Technology & Telecom,"Small-hydro, Solar, Wind"
+2020,3,Intel Corporation,"4,256,664,960",101%,Technology & Telecom,Various
+2020,4,Walmart Inc.,"2,718,227,534",14%,Retail,Various
+2020,5,Apple Inc.,"2,094,103,551",101%,Technology & Telecom,Various
+2020,6,Bank of America,"1,855,505,589",109%,Banking & Fin. Srvcs.,Various
+2020,7,Wells Fargo,"1,843,545,975",105%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,8,Starbucks (company-owned cafe retail stores),"1,119,392,000",101%,Restaurants & Cafes,"Solar, Wind"
+2020,9,"Cisco Systems, Inc.","1,089,027,261",100%,Technology & Telecom,"Solar, Wind"
+2020,10,"General Motors, LLC","1,082,348,571",31%,Automotive,"Biogas, Solar, Wind"
+2020,11,Kimberly-Clark Corporation,"961,376,000",38%,Consumer Products,Wind
+2020,12,Procter & Gamble,"956,291,318",40%,Consumer Products,Various
+2020,13,Citi,"500,213,507",77%,Banking & Fin. Srvcs.,Wind
+2020,14,Johnson & Johnson,"430,970,386",69%,Health Care,"Solar, Wind"
+2020,15,Target Corporation,"417,071,366",10%,Retail,"Solar, Wind"
+2020,16,General Mills,"346,934,000",36%,Food & Beverage,Wind
+2020,17,The Boeing Company,"346,402,639",16%,Industrial Goods & Srvcs.,"Biomass, Small-hydro, Solar, Wind"
+2020,18,Best Buy,"326,517,000",43%,Retail,Various
+2020,19,Lockheed Martin,"321,941,241",21%,Industrial Goods & Srvcs.,"Biomass, Solar, Wind"
+2020,20,Capital One,"303,349,804",98%,Banking & Fin. Srvcs.,Various
+2020,21,Dell Inc. (Dell Technologies),"276,851,497",40%,Technology & Telecom,"Solar, Wind"
+2020,22,"Goldman Sachs Group, Inc.","276,545,983",100%,Banking & Fin. Srvcs.,Wind
+2020,23,BNY Mellon,"268,000,000",113%,Banking & Fin. Srvcs.,Wind
+2020,24,"Cummins, Inc.","238,075,233",43%,Industrial Goods & Srvcs.,"Solar, Wind"
+2020,25,Colgate-Palmolive Company,"230,002,802",90%,Consumer Products,Wind
+2020,26,salesforce.com,"218,250,985",53%,Technology & Telecom,Wind
+2020,27,TD Bank,"210,209,954",101%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,28,JPMorgan Chase & Co.,"209,816,470",14%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,29,HP Inc.,"200,750,426",100%,Technology & Telecom,Various
+2020,30,American Express,"181,466,390",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,31,"Netflix, Inc.","172,538,000",325%,Technology & Telecom,"Biomass, Solar, Wind"
+2020,32,State Street Corporation,"164,995,406",106%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,33,Fifth Third Bank,"149,408,000",97%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,34,BD,"132,354,911",23%,Health Care,Various
+2020,35,Baxter International Inc.,"117,337,000",30%,Health Care,Wind
+2020,36,"Applied Materials, Inc.","105,218,896",39%,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind"
+2020,37,MetLife,"103,603,225",100%,Insurance,Wind
+2020,38,Biogen,"101,839,000",100%,Health Care,Various
+2020,39,"PayPal, Inc.","101,545,758",66%,Banking & Fin. Srvcs.,"Solar, Wind"
+2020,40,Kohl's Department Stores,"81,824,763",8%,Retail,"Solar, Wind"
+2020,41,The Estee Lauder Companies Inc.,"75,197,928",104%,Consumer Products,"Solar, Wind"
+2020,42,The Hartford Financial Services Group Inc.,"68,835,000",106%,Insurance,"Solar, Wind"
+2020,43,American Airlines Group,"53,272,000",100%,Transportation,Wind
+2020,44,IBM Cloud,"46,235,956",100%,Technology & Telecom,Wind
+2020,45,Wynn Las Vegas,"45,171,070",25%,Hotels & Lodging,Solar
+2020,46,Voya Financial,"40,000,000",120%,Banking & Fin. Srvcs.,Wind
+2020,47,United Services Automobile Association (USAA),"35,280,469",21%,Insurance,"Solar, Wind"
+2020,48,Whirlpool Corporation,"31,458,668",8%,Consumer Products,Wind
+2020,49,Quest Diagnostics,"30,175,697",8%,Health Care,Various
+2020,50,Southwest Airlines Co.,"25,244,000",38%,Transportation,Wind
+2020,51,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC","23,700,000",15%,Transportation,Wind
+2020,52,"Ulta Beauty, Inc.","22,640,000",7%,Retail,Wind
+2020,53,Post Consumer Brands,"20,020,000",8%,Food & Beverage,Wind
+2020,54,Levi Strauss & Co.,"14,090,000",22%,Clothing & Textile,Various
+2020,55,Dow,"12,610,000",30%,Chemical,Biogas
+2020,56,General Dynamics Land Systems,"10,833,000",100%,Industrial Goods & Srvcs.,Wind
+2020,57,"Albertsons Companies, Inc.","10,527,456",13%,Retail,"Biomass, Solar, Wind"
+2020,58,"Office Depot, Inc.","10,271,120",100%,Retail,Wind
+2020,59,Altria,"8,400,960",55%,Consumer Products,Various
+2020,60,"AT&T Services, Inc.","7,500,000",27%,Technology & Telecom,Wind
+2020,61,Oracle Corporation,"6,208,000",10%,Technology & Telecom,Wind
+2020,62,General Dynamics Land Systems,"5,189,268",100%,Industrial Goods & Srvcs.,Various
+2020,63,Performance Foodservice,"4,050,000",100%,Food & Beverage,Wind
+2020,64,3M,"3,600,000",46%,Consumer Products,Wind
+2020,65,Zimmer Biomet,"2,315,520",100%,Health Care,Wind
+2020,66,"Macy's, Inc.","2,288,364",17%,Retail,Solar
+2020,67,Spectrum,"1,800,000",36%,Media & Publishing,Wind
+2020,68,Hertz Corporation,"1,349,700",27%,Automotive,Solar
+2020,69,FedEx Express,"1,066,824",11%,Shipping,Solar
+2020,70,United Parcel Service (UPS),"244,918",48%,Shipping,Solar
+2021,1,Google LLC (Alphabet),"7,914,747,101",93%,Technology & Telecom,"Solar, Wind"
+2021,2,Microsoft Corporation,"6,684,879,000",100%,Technology & Telecom,"Small-hydro, Solar, Wind"
+2021,3,Intel Corporation,"5,022,773,872",100%,Technology & Telecom,Various
+2021,4,Walmart Inc.,"2,718,227,534",14%,Retail,Various
+2021,5,Procter & Gamble,"2,530,523,507",100%,Consumer Products,Various
+2021,6,"Equinix, Inc.","2,484,616,951",106%,Technology & Telecom,"Biomass, Geothermal, Small-hydro, Solar, Wind"
+2021,7,AT&T,"2,360,337,220",18%,Technology & Telecom,Wind
+2021,8,Apple Inc.,"2,202,581,271",101%,Technology & Telecom,"Biogas, Biomass, Small-hydro, Solar, Wind"
+2021,9,Bank of America,"1,773,446,499",109%,Banking & Fin. Srvcs.,Various
+2021,10,PepsiCo,"1,711,233,504",100%,Food & Beverage,"Solar, Wind"
+2021,11,Wells Fargo,"1,611,074,372",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,12,"General Motors, LLC","1,224,190,836",41%,Automotive,"Biogas, Solar, Wind"
+2021,13,"Cisco Systems, Inc.","1,063,237,505",100%,Technology & Telecom,"Solar, Wind"
+2021,14,Starbucks (company-owned cafe retail stores),"1,046,506,760",100%,Restaurants & Cafes,Various
+2021,15,Kimberly-Clark Corporation,"1,034,937,000",33%,Consumer Products,Wind
+2021,16,Owens Corning,"990,682,581",59%,Industrial Goods & Srvcs.,"Solar, Wind"
+2021,17,General Mills,"956,000,000",100%,Food & Beverage,Wind
+2021,18,Target Corporation,"740,318,514",19%,Retail,"Solar, Wind"
+2021,19,Citi,"593,536,085",100%,Banking & Fin. Srvcs.,Wind
+2021,20,Johnson & Johnson,"430,970,386",69%,Health Care,"Solar, Wind"
+2021,21,BD,"410,132,911",70%,Health Care,Various
+2021,22,Dell Inc. (Dell Technologies),"404,054,000",61%,Technology & Telecom,"Solar, Wind"
+2021,23,"Crown Holdings, Inc.","402,800,000",100%,Industrial Goods & Srvcs.,Wind
+2021,24,salesforce.com,"397,799,050",60%,Technology & Telecom,"Solar, Wind"
+2021,25,The Boeing Company,"376,610,554",18%,Industrial Goods & Srvcs.,"Small-hydro, Solar, Wind"
+2021,26,Best Buy,"374,264,000",56%,Retail,"Solar, Wind"
+2021,27,The Clorox Company,"371,787,000",100%,Consumer Products,"Solar, Wind"
+2021,28,Lockheed Martin,"322,000,000",22%,Industrial Goods & Srvcs.,"Biomass, Solar, Wind"
+2021,29,Capital One,"316,333,986",100%,Banking & Fin. Srvcs.,Wind
+2021,30,eBay Inc.,"275,608,040",82%,Technology & Telecom,"Solar, Wind"
+2021,31,"Goldman Sachs Group, Inc.","269,581,929",100%,Banking & Fin. Srvcs.,Wind
+2021,32,"Cummins, Inc.","231,336,076",48%,Industrial Goods & Srvcs.,"Solar, Wind"
+2021,33,BNY Mellon,"230,000,000",101%,Banking & Fin. Srvcs.,Wind
+2021,34,Colgate-Palmolive Company,"215,379,000",82%,Consumer Products,Wind
+2021,35,JPMorgan Chase & Co.,"213,953,094",14%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,36,Textron Aviation,"211,992,000",79%,Industrial Goods & Srvcs.,Wind
+2021,37,"PayPal, Inc.","193,987,840",98%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,38,HP Inc.,"182,033,624",100%,Technology & Telecom,Various
+2021,39,IBM Cloud,"174,191,810",12%,Technology & Telecom,"Solar, Wind"
+2021,40,American Express,"167,364,195",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,41,State Street Corporation,"158,991,503",104%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,42,Fifth Third Bank,"153,164,000",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2021,43,Baxter International Inc.,"117,337,000",30%,Health Care,Small-hydro
+2021,44,"Applied Materials, Inc.","113,897,687",41%,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind"
+2021,45,Biogen,"109,038,515",100%,Health Care,"Biomass, Small-hydro, Wind"
+2021,46,MetLife,"103,603,225",100%,Insurance,Wind
+2021,47,The Estee Lauder Companies Inc.,"91,843,084",139%,Consumer Products,"Solar, Wind"
+2021,48,Kohl's Department Stores,"73,787,358",8%,Retail,"Solar, Wind"
+2021,49,The Hartford Financial Services Group Inc.,"68,835,000",106%,Insurance,"Solar, Wind"
+2021,50,"Netflix, Inc.","65,639,739",100%,Media & Publishing,"Biomass, Geothermal, Small-hydro, Solar, Wind"
+2021,51,Adobe Inc.,"56,716,715",53%,Technology & Telecom,Various
+2021,52,American Airlines Group,"53,351,000",100%,Transportation,Wind
+2021,53,Voya Financial,"40,000,000",197%,Banking & Fin. Srvcs.,Wind
+2021,54,Quest Diagnostics,"35,342,131",12%,Health Care,Various
+2021,55,United Services Automobile Association (USAA),"34,438,069",22%,Insurance,"Solar, Wind"
+2021,56,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC","29,200,000",19%,Transportation,Wind
+2021,57,Whirlpool Corporation,"28,030,114",7%,Consumer Products,Wind
+2021,58,"Ulta Beauty, Inc.","22,640,000",8%,Retail,Wind
+2021,59,Post Consumer Brands,"19,020,000",7%,Food & Beverage,Wind
+2021,60,"Hasbro, Inc.","16,082,000",115%,Consumer Products,Various
+2021,61,Dow,"12,010,400",36%,Chemical,Biogas
+2021,62,General Dynamics Land Systems,"8,892,520",100%,Industrial Goods & Srvcs.,Wind
+2021,63,"Albertsons Companies, Inc.","8,661,840",13%,Retail,"Solar, Wind"
+2021,64,Altria,"8,400,000",55%,Consumer Products,Various
+2021,65,General Dynamics Land Systems,"6,973,184",100%,Industrial Goods & Srvcs.,Various
+2021,66,"Office Depot, Inc.","6,680,200",100%,Retail,Wind
+2021,67,Oracle Corporation,"6,208,000",10%,Technology & Telecom,Wind
+2021,68,Performance Foodservice,"4,050,000",100%,Food & Beverage,Wind
+2021,69,3M,"3,600,000",46%,Consumer Products,Wind
+2021,70,Zimmer Biomet,"1,895,617",100%,Health Care,Wind
+2021,71,"Macy's, Inc.","1,870,679",25%,Retail,Solar
+2021,72,FedEx Express,"1,034,772",10%,Shipping,Solar
+2021,73,United Parcel Service (UPS),"243,713",68%,Shipping,Solar
+2022,1,Microsoft Corporation,"8,324,914,969",100%,Technology & Telecom,Various
+2022,2,Google LLC (Alphabet),"7,914,747,101",93%,Technology & Telecom,"Solar, Wind"
+2022,3,T-Mobile,"7,806,076,868",100%,Technology & Telecom,Various
+2022,4,Intel Corporation,"5,022,773,872",100%,Technology & Telecom,Various
+2022,5,Procter & Gamble,"2,594,266,946",100%,Consumer Products,Various
+2022,6,Walmart Inc.,"2,494,817,935",13%,Retail,Various
+2022,7,"Equinix, Inc.","2,458,915,894",100%,Technology & Telecom,Various
+2022,8,AT&T,"2,360,337,220",18%,Technology & Telecom,Wind
+2022,9,Apple Inc.,"2,202,581,271",101%,Technology & Telecom,"Biogas, Biomass, Small-hydro, Solar, Wind"
+2022,10,Bank of America,"1,773,446,499",109%,Banking & Fin. Srvcs.,Various
+2022,11,PepsiCo,"1,711,233,504",100%,Food & Beverage,"Solar, Wind"
+2022,12,Kimberly-Clark Corporation,"1,645,259,000",55%,Consumer Products,"Solar, Wind"
+2022,13,Wells Fargo,"1,611,074,372",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,14,Target Corporation,"1,280,653,824",33%,Retail,"Solar, Wind"
+2022,15,"General Motors, LLC","1,207,062,040",38%,Automotive,"Biogas, Solar, Wind"
+2022,16,Starbucks (company-owned cafe retail stores),"1,093,527,095",100%,Restaurants & Cafes,Various
+2022,17,Owens Corning,"1,083,288,025",62%,Industrial Goods & Srvcs.,"Solar, Wind"
+2022,18,"Cisco Systems, Inc.","1,063,237,505",100%,Technology & Telecom,"Solar, Wind"
+2022,19,General Mills,"1,010,000,000",107%,Food & Beverage,Wind
+2022,20,Citi,"593,536,085",100%,Banking & Fin. Srvcs.,Wind
+2022,21,salesforce.com,"543,792,117",73%,Technology & Telecom,"Solar, Wind"
+2022,22,Johnson & Johnson,"456,736,383",77%,Health Care,"Solar, Wind"
+2022,23,BD,"410,132,911",70%,Health Care,Various
+2022,24,Dell Inc. (Dell Technologies),"404,054,000",61%,Technology & Telecom,"Solar, Wind"
+2022,25,"Crown Holdings, Inc.","399,660,000",97%,Industrial Goods & Srvcs.,Wind
+2022,26,The Boeing Company,"391,087,669",20%,Industrial Goods & Srvcs.,"Biomass, Small-hydro, Solar, Wind"
+2022,27,Best Buy,"374,264,000",56%,Retail,"Solar, Wind"
+2022,28,The Clorox Company,"371,787,000",100%,Consumer Products,"Solar, Wind"
+2022,29,Lockheed Martin,"322,000,000",22%,Industrial Goods & Srvcs.,"Biomass, Solar, Wind"
+2022,30,Capital One,"316,333,986",100%,Banking & Fin. Srvcs.,Wind
+2022,31,eBay Inc.,"275,608,040",82%,Technology & Telecom,"Solar, Wind"
+2022,32,"Goldman Sachs Group, Inc.","269,581,929",100%,Banking & Fin. Srvcs.,Wind
+2022,33,Lowe's Companies Inc.,"266,000,000",9%,Retail,Wind
+2022,34,"Cummins, Inc.","231,336,076",48%,Industrial Goods & Srvcs.,"Solar, Wind"
+2022,35,BNY Mellon,"230,000,000",101%,Banking & Fin. Srvcs.,Wind
+2022,36,JPMorgan Chase & Co.,"213,953,094",14%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,37,Textron Aviation,"211,992,000",79%,Industrial Goods & Srvcs.,Wind
+2022,38,"PayPal, Inc.","203,891,990",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,39,HP Inc.,"188,160,273",100%,Technology & Telecom,Various
+2022,40,MetLife,"177,116,000",203%,Insurance,Wind
+2022,41,IBM Cloud,"174,191,810",12%,Technology & Telecom,"Solar, Wind"
+2022,42,American Express,"167,364,195",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,43,State Street Corporation,"158,991,503",104%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,44,Fifth Third Bank,"153,164,000",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2022,45,DaVita Kidney Care,"144,202,000",24%,Health Care,"Solar, Wind"
+2022,46,Baxter International Inc.,"117,337,000",30%,Health Care,Small-hydro
+2022,47,"Applied Materials, Inc.","113,897,687",41%,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind"
+2022,48,Biogen,"109,038,515",100%,Health Care,"Biomass, Small-hydro, Wind"
+2022,49,Kohl's Department Stores,"85,308,921",9%,Retail,"Solar, Wind"
+2022,50,Jacobs Engineering Group,"68,323,101",100%,Constr. & Eng. Srvcs.,"Small-hydro, Solar, Wind"
+2022,51,The Estee Lauder Companies Inc.,"66,935,219",104%,Consumer Products,"Solar, Wind"
+2022,52,"Netflix, Inc.","65,639,739",100%,Media & Publishing,"Biomass, Geothermal, Small-hydro, Solar, Wind"
+2022,53,Tractor Supply Company,"61,422,766",15%,Retail,"Solar, Wind"
+2022,54,The Hartford Financial Services Group Inc.,"59,490,000",106%,Insurance,"Solar, Wind"
+2022,55,Adobe Inc.,"56,716,715",53%,Technology & Telecom,Various
+2022,56,Colgate-Palmolive Company,"54,137,000",22%,Consumer Products,Wind
+2022,57,Hormel Foods Corporation,"53,128,842",7%,Food & Beverage,"Solar, Wind"
+2022,58,American Airlines Group,"51,557,000",100%,Transportation,Wind
+2022,59,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC","40,000,000",22%,Transportation,Wind
+2022,60,Voya Financial,"40,000,000",197%,Banking & Fin. Srvcs.,Wind
+2022,61,Quest Diagnostics,"35,342,131",12%,Health Care,Various
+2022,62,United Services Automobile Association (USAA),"34,438,069",22%,Insurance,"Solar, Wind"
+2022,63,Whirlpool Corporation,"28,030,114",7%,Consumer Products,Wind
+2022,64,"Ulta Beauty, Inc.","22,640,000",8%,Retail,Wind
+2022,65,Dow,"12,010,400",36%,Chemical,Biogas
+2022,66,"Albertsons Companies, Inc.","8,661,840",13%,Retail,"Solar, Wind"
+2022,67,Altria,"8,400,000",55%,Consumer Products,Various
+2022,68,General Dynamics Land Systems,"8,317,600",100%,Industrial Goods & Srvcs.,Wind
+2022,69,General Dynamics Land Systems,"7,915,200",100%,Industrial Goods & Srvcs.,Various
+2022,70,"Office Depot, Inc.","6,407,000",100%,Retail,Wind
+2022,71,Performance Foodservice,"4,050,000",100%,Food & Beverage,Wind
+2022,72,Zimmer Biomet,"1,895,617",100%,Health Care,Wind
+2022,73,"Macy's, Inc.","1,870,679",25%,Retail,Solar
+2022,74,FedEx Express,"1,034,772",10%,Shipping,Solar
+2023,1,Microsoft Corporation,"10,684,212,203",100%,Technology & Telecom,"Low-impact Hydro, Solar, Wind"
+2023,2,Google LLC (Alphabet),"10,108,533,000",107%,Technology & Telecom,Various
+2023,3,T-Mobile,"8,379,445,000",100%,Technology & Telecom,Various
+2023,4,Walmart Inc.,"5,023,096,337",28%,Retail,Various
+2023,5,AT&T,"2,753,313,045",22%,Technology & Telecom,"Solar, Wind"
+2023,6,Procter & Gamble,"2,606,456,242",100%,Consumer Products,"Biomass, Solar, Wind"
+2023,7,"Equinix, Inc.","2,599,446,110",100%,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind"
+2023,8,PepsiCo,"1,873,340,758",98%,Food & Beverage,"Solar, Wind"
+2023,9,Target Corporation,"1,686,812,869",42%,Retail,"Solar, Wind"
+2023,10,Bank of America,"1,591,430,306",101%,Banking & Financial Services,Various
+2023,11,Wells Fargo,"1,531,882,659",101%,Banking & Financial Services,"Solar, Wind"
+2023,12,JPMorgan Chase & Co.,"1,505,300,527",89%,Banking & Financial Services,"Biogas, Solar, Wind"
+2023,13,Kimberly-Clark Corporation,"1,464,505,260",50%,Consumer Products,"Solar, Wind"
+2023,14,"General Motors, LLC","1,281,204,564",38%,Automotive,"Biogas, Solar, Wind"
+2023,15,Starbucks (company-owned cafe retail stores),"1,256,218,646",100%,Restaurants & Cafes,Various
+2023,16,Owens Corning,"1,083,288,025",62%,Industrial Goods & Services,"Solar, Wind"
+2023,17,General Mills,"1,037,554,000",106%,Food & Beverage,Wind
+2023,18,"Cisco Systems, Inc.","986,228,936",100%,Technology & Telecom,"Solar, Wind"
+2023,19,Hormel Foods Corporation,"937,884,298",100%,Food & Beverage,"Solar, Wind"
+2023,20,The Boeing Company,"704,887,979",37%,Industrial Goods & Services,Various
+2023,21,salesforce.com,"606,486,000",109%,Technology & Telecom,"Solar, Wind"
+2023,22,Citi,"600,930,378",108%,Banking & Financial Services,Wind
+2023,23,Johnson & Johnson,"530,908,660",84%,Health Care,"Solar, Wind"
+2023,24,The J.M. Smucker Co.,"436,692,276",94%,Food & Beverage,Wind
+2023,25,The Home Depot Inc.,"408,967,192",16%,Retail,"Solar, Wind"
+2023,26,Best Buy,"403,704,000",59%,Retail,Various
+2023,27,Dell Inc. (Dell Technologies),"399,438,830",63%,Technology & Telecom,"Solar, Wind"
+2023,28,"Crown Holdings, Inc.","395,110,150",92%,Industrial Goods & Services,Wind
+2023,29,Lockheed Martin,"377,691,865",26%,Industrial Goods & Services,Various
+2023,30,eBay Inc.,"347,228,506",93%,Technology & Telecom,"Solar, Wind"
+2023,31,DaVita Kidney Care,"332,007,697",54%,Health Care,"Solar, Wind"
+2023,32,Lowe's Companies Inc.,"309,899,000",11%,Retail,"Solar, Wind"
+2023,33,"Applied Materials, Inc.","307,884,073",100%,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind"
+2023,34,Capital One,"300,000,000",126%,Banking & Financial Services,Wind
+2023,35,"Goldman Sachs Group, Inc.","289,180,800",100%,Banking & Financial Services,"Solar, Wind"
+2023,36,"Cummins, Inc.","252,837,466",39%,Industrial Goods & Services,"Solar, Wind"
+2023,37,Textron Aviation,"239,025,234",102%,Industrial Goods & Services,Wind
+2023,38,"Ecolab, Inc.","228,255,664",100%,Chemical,Wind
+2023,39,"PayPal, Inc.","227,444,802",122%,Banking & Financial Services,"Solar, Wind"
+2023,40,"PNC Bank, National Association","207,813,275",51%,Banking & Financial Services,Various
+2023,41,BNY Mellon,"205,000,000",103%,Banking & Financial Services,Wind
+2023,42,American Airlines Group,"186,617,324",100%,Transportation,Wind
+2023,43,HP Inc.,"185,988,329",100%,Technology & Telecom,Various
+2023,44,American Express,"178,989,491",100%,Banking & Financial Services,"Solar, Wind"
+2023,45,"Uber Technologies, Inc.","174,877,961",47%,Technology & Telecom,"Geothermal, Low-impact Hydro, Solar, Wind"
+2023,46,"Elevance Health, Inc.","169,940,000",103%,Health Care,"Solar, Wind"
+2023,47,Thermo Fisher Scientific,"165,067,623",23%,Health Care,Various
+2023,48,Fifth Third Bank,"163,135,000",116%,Banking & Financial Services,Wind
+2023,49,Whirlpool Corporation,"154,698,590",45%,Consumer Products,Wind
+2023,50,BD,"145,681,791",23%,Health Care,"Solar, Wind"
+2023,51,State Street Corporation,"143,702,655",103%,Banking & Financial Services,"Solar, Wind"
+2023,52,Colgate-Palmolive Company,"122,979,000",50%,Consumer Products,Wind
+2023,53,"Ulta Beauty, Inc.","113,902,873",34%,Retail,"Solar, Wind"
+2023,54,Biogen,"102,854,000",100%,Health Care,"Low-impact Hydro, Solar, Wind"
+2023,55,"Albertsons Companies, Inc.","96,157,321",43%,Retail,"Biomass, Solar, Wind"
+2023,56,"CarMax Auto Superstores, Inc.","95,884,571",36%,Automotive,"Biogas, Solar, Wind"
+2023,57,Kohl's Department Stores,"91,586,459",10%,Retail,"Solar, Wind"
+2023,58,Qualcomm Incorporated,"81,591,935",50%,Technology & Telecom,"Solar, Wind"
+2023,59,"Netflix, Inc.","80,455,759",90%,Media & Publishing,Various
+2023,60,MetLife,"73,763,000",100%,Insurance,Wind
+2023,61,Adobe Inc.,"69,136,000",63%,Technology & Telecom,"Low-impact Hydro, Solar, Wind"
+2023,62,"Penske Truck Leasing Co., L.P.","68,914,539",40%,Transportation,Wind
+2023,63,The Estee Lauder Companies Inc.,"68,167,133",103%,Consumer Products,"Solar, Wind"
+2023,64,Tractor Supply Company,"65,826,449",14%,Retail,"Solar, Wind"
+2023,65,Jacobs Engineering Group,"59,294,523",100%,Consulting Services,"Solar, Wind"
+2023,66,The Hartford Financial Services Group Inc.,"52,220,000",100%,Insurance,"Biomass, Solar, Wind"
+2023,67,United Services Automobile Association (USAA),"35,171,181",23%,Banking & Financial Services,"Solar, Wind"
+2023,68,"VMware, Inc.","27,758,003",47%,Technology & Telecom,Solar
+2023,69,Quest Diagnostics,"22,946,279",8%,Health Care,Various
+2023,70,AMD,"22,159,528",30%,Technology & Telecom,"Solar, Wind"
+2023,71,Dow,"12,357,430",37%,Chemical,Biogas
+2023,72,General Dynamics Land Systems,"9,011,744",108%,Industrial Goods & Services,Wind
+2023,73,General Dynamics Land Systems,"7,915,600",110%,Industrial Goods & Services,Various
+2023,74,The ODP Corporation,"6,600,000",101%,Retail,Wind
+2023,75,Hertz Corporation,"1,010,456",27%,Automotive,Solar
+2024,1,Microsoft Corporation,"13,382,420,000",100%,Technology & Telecom,Various
+2024,2,Google LLC (Alphabet),"10,108,533,000",107%,Technology & Telecom,Various
+2024,3,T-Mobile,"7,748,363,000",104%,Technology & Telecom,Various
+2024,4,Walmart Inc.,"5,322,549,000",29%,Retail,"Solar, Wind"
+2024,5,AT&T,"2,909,565,549",24%,Technology & Telecom,"Solar, Wind"
+2024,6,"Equinix, Inc.","2,700,889,634",100%,Technology & Telecom,"Solar, Wind"
+2024,7,Procter & Gamble,"2,571,217,657",100%,Consumer Products,"Biomass, Solar, Wind"
+2024,8,Digital Realty,"2,283,741,737",30%,Technology & Telecom,"Solar, Wind"
+2024,9,Target Corporation,"1,979,605,495",48%,Retail,"Solar, Wind"
+2024,10,PepsiCo,"1,802,158,603",97%,Food & Beverage,"Solar, Wind"
+2024,11,"General Motors, LLC","1,795,905,490",52%,Automotive,"Biogas, Solar, Wind"
+2024,12,Bank of America,"1,610,615,248",104%,Banking & Fin. Srvcs.,Various
+2024,13,Wells Fargo,"1,531,882,659",101%,Banking & Fin. Srvcs.,"Solar, Wind"
+2024,14,JPMorgan Chase & Co.,"1,505,300,527",89%,Banking & Fin. Srvcs.,"Biogas, Solar, Wind"
+2024,15,Samsung Electronics,"1,399,636,538",101%,Technology & Telecom,"Solar, Wind"
+2024,16,Kaiser Permanente,"1,318,821,343",86%,Health Care,Various
+2024,17,"Switch, LTD","1,270,793,659",100%,Technology & Telecom,Solar
+2024,18,Starbucks (company-owned cafe retail stores),"1,269,510,000",100%,Restaurants & Cafes,Various
+2024,19,"City of Houston, TX","1,229,877,698",100%,"Govt. (Local, Municipal)","Geothermal, Solar, Wind"
+2024,20,"ALDI, Inc","1,215,456,513",100%,Retail,"Solar, Wind"
+2024,21,Kimberly-Clark Corporation,"1,164,342,540",40%,Consumer Products,"Solar, Wind"
+2024,22,"Anheuser-Busch Companies, LLC","1,140,113,557",100%,Wineries & Breweries,"Solar, Wind"
+2024,23,General Mills,"1,018,191,000",101%,Food & Beverage,Wind
+2024,24,Dow,"976,425,560",12%,Chemical,"Biogas, Solar, Wind"
+2024,25,"Cisco Systems, Inc.","955,276,996",100%,Technology & Telecom,"Solar, Wind"
+2024,26,Owens Corning,"898,896,388",56%,Industrial Goods & Srvcs.,"Solar, Wind"
+2024,27,"Mars, Incorporated","868,646,310",78%,Food & Beverage,"Solar, Wind"
+2024,28,The Boeing Company,"827,111,000",44%,Industrial Goods & Srvcs.,"Solar, Wind"
+2024,29,Hormel Foods Corporation,"819,184,000",89%,Food & Beverage,"Low-impact Hydro, Solar, Wind"
+2024,30,"7-Eleven, Inc","801,722,213",25%,Retail,"Solar, Wind"
+2024,31,The Home Depot Inc.,"771,831,640",29%,Retail,"Solar, Wind"
+2024,32,"Iron Mountain Information Management, LLC","744,165,634",94%,Technology & Telecom,Various
+2024,33,"Steel Dynamics, Inc","690,000,000",10%,Industrial Goods & Srvcs.,"Solar, Wind"
+2024,34,Saint-Gobain North America,"680,780,652",56%,Other,"Low-impact Hydro, Wind"
+2024,35,"City of Dallas, TX","678,751,730",100%,"Govt. (Local, Municipal)",Wind
+2024,36,U,"625,927,417",31%,Govt. (Federal),"Geothermal, Solar, Wind"
+2024,37,Citi,"589,597,755",102%,Banking & Fin. Srvcs.,"Solar, Wind"
+2024,38,salesforce.com,"575,683,798",100%,Technology & Telecom,"Solar, Wind"
+2024,39,Johnson & Johnson,"525,313,413",100%,Health Care,"Solar, Wind"
+2024,40,"Bimbo Bakeries USA, Inc","520,233,000",101%,Food & Beverage,Wind
+2024,41,Solvay Holdings Inc,"514,570,000",100%,Chemical,"Biomass, Solar, Wind"
+2024,42,DaVita Kidney Care,"509,628,000",100%,Health Care,"Solar, Wind"
+2024,43,University of California,"480,921,710",41%,Education (Higher),Various
+2024,44,Best Buy,"469,583,000",80%,Retail,Various
+2024,45,District of Columbia,"456,513,000",105%,"Govt. (Local, Municipal)",Various
+2024,46,QTS Data Centers,"437,447,000",22%,Technology & Telecom,Wind
+2024,47,Dell Inc. (Dell Technologies),"431,580,534",70%,Technology & Telecom,"Solar, Wind"
+2024,48,Massachusetts Bay Transportation Authority,"428,726,693",139%,Transportation,Various
+2024,49,The J.M. Smucker Co.,"383,579,361",99%,Food & Beverage,Wind
+2024,50,Kohler Co,"380,082,646",104%,Consumer Products,"Solar, Wind"
+2024,51,eBay Inc.,"374,740,804",93%,Technology & Telecom,"Solar, Wind"
+2024,52,The Clorox Company,"371,703,000",104%,Consumer Products,"Solar, Wind"
+2024,53,Commonwealth of Pennsylvania,"361,000,000",53%,Govt. (State),"Solar, Wind"
+2024,54,"DataBank, Ltd","348,525,961",33%,Technology & Telecom,"Solar, Wind"
+2024,55,Aligned Data Centers,"342,780,000",100%,Technology & Telecom,Wind
+2024,56,Lowe's Companies Inc.,"321,451,000",13%,Retail,"Solar, Wind"
+2024,57,"City of Austin, TX","314,029,853",100%,"Govt. (Local, Municipal)",Wind
+2024,58,"Harris County, TX","313,673,610",100%,"Govt. (Local, Municipal)",Various
+2024,59,State of California,"309,824,541",30%,Govt. (State),"Biogas, Biomass, Geothermal, Low-impact Hydro, Solar, Wind"
+2024,60,University of Iowa,"303,588,829",84%,Education (Higher),"Biomass, Solar, Wind"
+2024,61,Lockheed Martin,"301,543,554",20%,Industrial Goods & Srvcs.,Various
+2024,62,Whirlpool Corporation,"301,293,285",86%,Consumer Products,Wind
+2024,63,"Crown Holdings, Inc.","300,673,807",64%,Industrial Goods & Srvcs.,Wind
+2024,64,"Applied Materials, Inc.","289,404,424",89%,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind"
+2024,65,"Goldman Sachs Group, Inc.","282,705,835",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2024,66,Johnson Controls,"281,525,755",100%,Industrial Goods & Srvcs.,Various
+2024,67,Arizona State University,"280,443,206",78%,Education (Higher),"Solar, Wind"
+2024,68,Dallas Fort Worth International Airport,"274,279,979",100%,Transportation,"Solar, Wind"
+2024,69,AstraZeneca,"272,020,000",100%,Health Care,"Solar, Wind"
+2024,70,MilliporeSigma,"267,655,680",103%,Health Care,"Solar, Wind"
+2024,71,Johns Hopkins University,"263,471,125",60%,Education (Higher),Solar
+2024,72,Capital One,"260,000,000",112%,Banking & Fin. Srvcs.,Wind
+2024,73,"PayPal, Inc.","247,124,333",125%,Banking & Fin. Srvcs.,"Solar, Wind"
+2024,74,ABB Inc,"246,741,475",98%,Industrial Goods & Srvcs.,Various
+2024,75,Textron Aviation,"239,025,234",102%,Industrial Goods & Srvcs.,Wind
+2024,76,IKEA,"238,539,334",104%,Retail,"Biogas, Solar, Wind"
+2024,77,"Cummins, Inc.","236,469,906",37%,Industrial Goods & Srvcs.,"Solar, Wind"
+2024,78,San Francisco Bay Area Rapid Transit (BART),"233,306,669",61%,Transportation,"Solar, Wind"
+2024,79,"University at Buffalo, the State University of New York","232,185,981",106%,Education (Higher),"Solar, Wind"
+2024,80,JBG SMITH Properties,"227,645,000",103%,Real Estate,Wind
+2024,81,"Ecolab, Inc.","218,958,040",100%,Chemical,Wind
+2024,82,Kilroy Realty Corporation,"218,457,748",103%,Real Estate,"Solar, Wind"
+2024,83,Thermo Fisher Scientific,"208,800,140",28%,Health Care,Various
+2024,84,Stanford University,"203,744,931",60%,Education (Higher),Various
+2024,85,HP Inc.,"203,130,020",100%,Technology & Telecom,"Solar, Wind"
+2024,86,BNY Mellon,"200,000,000",102%,Banking & Fin. Srvcs.,Wind
+2024,87,Southwire Company,"197,045,389",40%,Industrial Goods & Srvcs.,Various
+2024,88,Boston University,"194,000,000",100%,Education (Higher),Wind
+2024,89,"TSMC Washington, LLC","188,291,000",122%,Technology & Telecom,Various
+2024,90,American Airlines Group,"184,155,901",98%,Transportation,Wind
+2024,91,Trane Technologies,"182,273,000",82%,Industrial Goods & Srvcs.,"Low-impact Hydro, Solar, Wind"
+2024,92,American Express,"178,989,491",100%,Banking & Fin. Srvcs.,"Solar, Wind"
+2024,93,BD,"178,860,494",29%,Health Care,Various
+2024,94,HNI Corporation,"178,160,990",100%,Consumer Products,Various
+2024,95,"Uber Technologies, Inc.","176,735,695",40%,Technology & Telecom,"Solar, Wind"
+2024,96,"PNC Bank, National Association","176,725,109",48%,Banking & Fin. Srvcs.,Various
+2024,97,University of Maryland,"173,439,825",69%,Education (Higher),Various
+2024,98,"City of Columbus, OH","173,185,400",55%,"Govt. (Local, Municipal)","Solar, Wind"
+2024,99,Workday,"168,531,681",101%,Technology & Telecom,"Solar, Wind"
+2024,100,"Elevance Health, Inc.","167,750,000",103%,Health Care,"Solar, Wind"

@@ -1,0 +1,201 @@
+company,country,industry,employees,revenue,net_income
+Walmart Inc.,US,Consumer Staples,2100000,745,20.878
+Amazon.com Inc,US,Consumer Discretionary,1575000,797,135
+The Home Depot Inc.,US,Consumer Discretionary,472400,171,14.339
+United Parcel Service (UPS),US,Industrials,460000,91.368,4.422
+Concentrix Corp,US,Industrials,455000,9.9694680000000009,-2.390067
+Target Corporation,US,Consumer Staples,415000,110,4.914
+Kroger Co,US,Consumer Staples,403000,149,1.07
+UnitedHealth Group Inc,US,Health Care,390000,450,15.884
+Berkshire Hathaway Inc,US,Financials,387800,395,77.084
+Starbucks (company-owned cafe retail stores),US,Consumer Discretionary,381000,38.3383,1.9827
+TJX Companies Inc,US,Consumer Discretionary,377000,63.198,6.168
+Cognizant Technology Solutions Corp,US,Information Technology,357600,21.891,2.573
+Costco Wholesale Corp,US,Consumer Staples,341000,303,9.226
+JPMorgan Chase & Co.,US,Financials,320079,302,64.526
+PepsiCo,US,Consumer Staples,306000,98.241,10.896
+CVS Health Corp,US,Health Care,300000,421,11.037
+IBM Cloud,US,Information Technology,286800,69.868,11.17
+Aramark,US,Consumer Discretionary,278390,20.090009,0.433707
+HCA Healthcare Inc,US,Health Care,275000,78.701,6.776
+FedEx Corp,US,Industrials,237000,78.111,7.34
+Walt Disney Co,US,Communication Services,231000,102,9.899
+Microsoft Corporation,US,Information Technology,228000,346,143
+Citi,US,Financials,224000,176,17.859
+Bank of America,US,Financials,212000,195,30.644
+Wells Fargo,US,Financials,200999,130,21.977
+Darden Restaurants Inc,US,Consumer Discretionary,197924,13.3665,1.1823
+Google LLC (Alphabet),US,Communication Services,194668,471,235
+Dollar General Corp,US,Consumer Staples,194000,43.637998,1.703399
+The Boeing Company,US,Industrials,182000,94.913,7.311
+Hilton Worldwide Holdings Inc,US,Consumer Discretionary,182000,12.69,1.7
+RTX Corp,US,Industrials,180000,95.987,8.403
+Comcast Corp,US,Communication Services,179000,123,11.316
+Amphenol Corp,US,Information Technology,170000,33.0469,5.932
+Ford Motor Co,US,Consumer Discretionary,169000,187,-7.794
+Lowe's Companies Inc.,US,Consumer Discretionary,167000,92.375,6.681
+Apple Inc.,US,Information Technology,166000,479,132
+Lear Corp,US,Consumer Discretionary,164300,23.7938,0.5844
+Oracle Corporation,US,Information Technology,162000,71.777,18.736
+"General Motors, LLC",US,Consumer Discretionary,156000,187,3.876
+CBRE Group Inc,US,Real Estate,155000,44.899,1.381
+McDonald's Corp,US,Consumer Discretionary,150000,27.782,8.995
+Flex Ltd,US,Information Technology,149686,27.914,0.88
+Marriott International Inc,US,Consumer Discretionary,148000,27.42,2.653
+American Airlines Group,US,Industrials,138900,60.981,-0.481
+Johnson & Johnson,US,Health Care,138200,99.335,16.095
+Jabil Inc,US,Information Technology,135000,35.954,1.042
+Tesla Inc,US,Consumer Discretionary,134785,104,3.22
+Tyson Foods Inc,US,Consumer Staples,133000,56.777,0.453
+AT&T,US,Communication Services,132590,129,12.991
+Chipotle Mexican Grill Inc,US,Consumer Discretionary,130301,12.713477,1.377177
+Thermo Fisher Scientific,US,Health Care,125000,47.351,7.072
+Lockheed Martin,US,Industrials,123000,79.116,6.513
+Omnicom Group Inc,US,Communication Services,120000,23.1502,0.7049
+DXC Technology Co,US,Information Technology,120000,12.357,0.112
+Caterpillar Inc,US,Industrials,118000,77.773,11.831
+General Dynamics Corp,US,Industrials,117000,56.52,4.657
+United Airlines Holdings Inc,US,Industrials,115600,65.552,3.577
+Abbott Laboratories,US,Health Care,115000,48.229,4.701
+Carnival Corp,US,Consumer Discretionary,114000,27.593,3.137
+Jones Lang LaSalle Inc,US,Real Estate,113200,28.2043,1.0961
+ABM Industries Inc,US,Industrials,113000,9.146,0.1664
+Ross Stores Inc,US,Consumer Discretionary,111000,24.511798,2.659063
+SLB NV,US,Energy,109000,36.887,3.097
+Procter & Gamble,US,Consumer Staples,109000,87.923,15.735
+Coupang Inc,US,Consumer Discretionary,108000,36.157,-1.363
+Royal Caribbean Cruises Ltd,US,Consumer Discretionary,107950,19.134,4.551
+"Albertsons Companies, Inc.",US,Consumer Staples,106400,83.2122,-0.0513
+GXO Logistics Inc,US,Industrials,105000,13.836,0.136
+Delta Air Lines Inc,US,Industrials,103000,71.8,3.29
+Texas Roadhouse Inc,US,Consumer Discretionary,101000,6.368247,0.419362
+Honeywell International Inc,US,Industrials,101000,30.716,7.052
+Dell Inc. (Dell Technologies),US,Information Technology,97000,179,15.503
+"Elevance Health, Inc.",US,Health Care,96129,202,5.139
+Marsh & McLennan Companies Inc,US,Financials,95000,28.459,4.041
+Northrop Grumman Corp,US,Industrials,95000,43.591,4.52
+IQVIA Holdings Inc,US,Health Care,93000,17.311,1.394
+Charter Communications Inc,US,Communication Services,91900,55.646,1.39
+Mondelez International Inc,US,Consumer Staples,91000,39.898,4.078
+"Macy's, Inc.",US,Consumer Discretionary,90134,22.78,0.75
+Verizon Communications Inc,US,Communication Services,89900,139,16.42
+Tenet Healthcare Corp,US,Health Care,88500,22.154,2.899
+Universal Health Services Inc,US,Health Care,88100,18.352594,1.461754
+"Cisco Systems, Inc.",US,Information Technology,86200,66.959,14.959
+Philip Morris International Inc,US,Consumer Staples,84900,43.138,10.681
+Morgan Stanley,US,Financials,83922,131,19.848
+Brinker International Inc,US,Consumer Discretionary,83840,5.9338,0.5008
+salesforce.com,US,Information Technology,83334,43.938,9.662
+Intel Corporation,US,Information Technology,83200,59.892,-12.032
+Best Buy,US,Consumer Discretionary,82000,42.765,1.485
+Gap Inc,US,Consumer Discretionary,79000,15.395,1.322
+O'Reilly Automotive Inc,US,Consumer Discretionary,78258,18.988156,2.710099
+Autozone Inc,US,Consumer Discretionary,78000,20.338556,2.572777
+DaVita Kidney Care,US,Health Care,78000,14.167545,0.920075
+Meta Platforms Inc,US,Communication Services,77986,242,75.249
+Nike Inc,US,Consumer Discretionary,77800,45.891,3.093
+Capital One Financial Corp,US,Financials,77100,79.339,10.502
+American Express,US,Financials,76800,82.734,12.115
+GE Vernova Inc,US,Industrials,75000,44.041,10.368
+Sysco Corp,US,Consumer Staples,75000,85.149,1.806
+T-Mobile,US,Communication Services,75000,93.816,11.301
+Pfizer Inc,US,Health Care,75000,63.624,4.033
+Merck & Co Inc,US,Health Care,75000,67.378,2.453
+Southwest Airlines Co.,US,Industrials,73401,31.545,1.053
+Deere & Co,US,Industrials,73100,47.982,4.873
+Kyndryl Holdings Inc,US,Information Technology,73000,14.897,0.078
+Becton Dickinson and Co,US,Health Care,72000,20.223,1.144
+Arthur J. Gallagher & Co.,US,Financials,72000,16.3652,1.7001
+Otis Worldwide Corp,US,Industrials,72000,15.135,1.556
+Labcorp Holdings Inc,US,Health Care,71000,14.5945,1.004
+Emerson Electric Co,US,Industrials,71000,18.982,2.684
+Progressive Corp,US,Financials,70000,91.699,11.622
+Quanta Services Inc,US,Industrials,69500,37.288609,1.682315
+MGM Resorts International,US,Consumer Discretionary,69000,17.722869,0.691153
+US Bancorp,US,Financials,68520,43.988,7.999
+DICK'S Sporting Goods Inc,US,Consumer Discretionary,68400,22.110841,0.924836
+Cigna Group,US,Health Care,67700,286,5.99
+"Cummins, Inc.",US,Industrials,67400,35.829,3.319
+Corning Inc,US,Information Technology,67200,17.719,2.15
+Humana Inc,US,Health Care,67060,154,1.246
+Automatic Data Processing Inc,US,Industrials,67000,22.263,4.5256
+Hewlett Packard Enterprise Co,US,Information Technology,67000,46.739,4.317
+Coca-Cola Co,US,Consumer Staples,65900,51.054,14.629
+Exlservice Holdings Inc,US,Industrials,65000,2.341688,0.260609
+Genuine Parts Co,US,Consumer Discretionary,65000,25.332614,0.031042
+Sherwin-Williams Co,US,Materials,64249,24.9121,2.6761
+Brinks Co,US,Industrials,63600,5.521,0.1591
+Pilgrims Pride Corp,US,Consumer Staples,63000,18.329906,0.320399
+Epam Systems Inc,US,Information Technology,62850,5.648806,0.425165
+Centene Corp,US,Health Care,61100,204,1.46
+Waste Management Inc,US,Industrials,60500,26.07,3.07
+3M,US,Industrials,60500,25.247,3.536
+Boston Scientific Corp,US,Health Care,59000,21.069,3.502
+Exxonmobil Holdings Corp,US,Energy,58000,326,25.314
+Danaher Corp,US,Health Care,58000,25.608,4.331
+Parker-Hannifin Corp,US,Industrials,57950,22.407,3.724
+General Electric Co,US,Industrials,57000,52.575,9.103
+AbbVie Inc,US,Health Care,57000,66.014,10.297
+The Estee Lauder Companies Inc.,US,Consumer Staples,57000,15.283,0.368
+"PNC Bank, National Association",US,Financials,56366,36.19,7.53
+Stryker Corp,US,Health Care,56000,26.3,3.623
+Cardinal Health Inc,US,Health Care,55392,258,1.818
+HP Inc.,US,Information Technology,55000,60.527,2.425
+GE Healthcare Technologies Inc,US,Health Care,54000,21.637,2.154
+Restaurant Brands International Inc,US,Consumer Discretionary,53500,9.775,1.5
+Allstate Corp,US,Financials,53000,70.23,11.522
+Micron Technology Inc,US,Information Technology,53000,133,84.969
+Baker Hughes Co,US,Energy,53000,28.74,2.898
+Qualcomm Incorporated,US,Information Technology,52000,43.12,13.627
+Ryder System Inc,US,Industrials,51600,13.081,0.516
+Quest Diagnostics,US,Health Care,51500,11.841,1.125
+State Street Corporation,US,Financials,51425,23.313,3.449
+AECOM,US,Industrials,51000,15.09637,0.293925
+Amentum Holdings Inc,US,Industrials,50000,14.13,0.204
+Eli Lilly and Co,US,Health Care,50000,86.462,27.5797
+Hyatt Hotels Corp,US,Consumer Discretionary,50000,7.109,0.186
+Caesars Entertainment Inc,US,Consumer Discretionary,50000,11.719,-0.533
+Cencora Inc,US,Health Care,49000,337,3.483899
+Yum! Brands Inc,US,Consumer Discretionary,49000,8.797,3.443
+Cheesecake Factory Inc,US,Consumer Discretionary,48400,4.003464,0.208017
+Cintas Corp,US,Industrials,48300,11.56062,2.054162
+"Ecolab, Inc.",US,Materials,48000,17.3723,2.0827
+Pacs Group Inc,US,Health Care,47455,5.705049,0.277585
+Bank of New York Mellon Corp,US,Financials,47200,35.871,6.293
+Leidos Holdings Inc,US,Industrials,47000,17.795,1.419
+Carrier Global Corp,US,Industrials,47000,22.792,-1.801
+"Goldman Sachs Group, Inc.",US,Financials,47000,141,21.308
+Ensign Group Inc,US,Health Care,46000,5.674305,0.399122
+MetLife,US,Financials,46000,82.435,4.974
+Halliburton Co,US,Energy,46000,22.476,2.001
+Medline Inc,US,Health Care,45000,30.68,0.571
+L3Harris Technologies Inc,US,Industrials,45000,23.333,2.011
+S&P Global Inc,US,Financials,44500,15.911,4.986
+EMCOR Group Inc,US,Industrials,44000,19.837766,1.543715
+LKQ Corp,US,Consumer Discretionary,44000,13.508,0.255
+Fidelity National Information Services Inc,US,Financials,44000,12.938,3.463
+Huntington Ingalls Industries Inc,US,Industrials,44000,13.53,0.733
+PPG Industries Inc,US,Materials,43500,16.692,1.57
+Stanley Black & Decker Inc,US,Industrials,43500,15.2233,0.8412
+Chevron Corp,US,Energy,43039,226,26.976
+McKesson Corp,US,Health Care,43000,419,4.7
+Illinois Tool Works Inc,US,Industrials,43000,16.646,3.228
+Jacobs Engineering Group,US,Industrials,43000,15.776851,0.395142
+Performance Food Group Co,US,Consumer Staples,42570,68.782,0.3952
+NVIDIA Corp,US,Information Technology,42000,362,226
+Republic Services Inc,US,Industrials,42000,17.237,2.227
+Las Vegas Sands Corp,US,Consumer Discretionary,41000,13.604,1.612
+Archer-Daniels-Midland Co,US,Consumer Staples,40798,84.062,2.483
+Mohawk Industries Inc,US,Consumer Discretionary,40500,11.2058,0.5183
+Western Digital Corp,US,Information Technology,40000,14.482,9.925
+Mastercard Inc,US,Financials,39800,36.288,16.958
+Norwegian Cruise Line Holdings Ltd,US,Consumer Discretionary,39200,10.162928,0.832938
+Sanmina Corp,US,Information Technology,39000,12.763372,0.308127
+NIQ Global Intelligence PLC,US,Communication Services,38760,4.4551,-0.117
+Fiserv Inc,US,Financials,38000,20.799,-3.932
+Anglogold Ashanti PLC,US,Materials,38000,11.825,3.807
+Borgwarner Inc,US,Consumer Discretionary,37500,14.24,0.478
+Baxter International Inc.,US,Health Care,37500,11.611,-0.723
+Maximus Inc,US,Industrials,37200,5.230792,0.392604
+Knight-Swift Transportation Holdings Inc,US,Industrials,37100,8.003191,0.153341
+Truist Financial Corp,US,Financials,37086,29.49,4.869

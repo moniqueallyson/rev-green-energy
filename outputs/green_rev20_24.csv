@@ -1,0 +1,393 @@
+year,Rank,company,green_power,gp_pct,industry,gp_resources,rank,revenue
+2020,1,Google LLC (Alphabet),7492567647,106,Technology & Telecom,"Solar, Wind",9,182.53
+2020,2,Microsoft Corporation,5982112000,100,Technology & Telecom,"Small-hydro, Solar, Wind",16,143.02
+2020,3,Intel Corporation,4256664960,101,Technology & Telecom,Various,36,77.87
+2020,4,Walmart Inc.,2718227534,14,Retail,Various,1,519.93
+2020,5,Apple Inc.,2094103551,101,Technology & Telecom,Various,3,274.52
+2020,6,Bank of America,1855505589,109,Banking & Fin. Srvcs.,Various,31,85.53
+2020,7,Wells Fargo,1843545975,105,Banking & Fin. Srvcs.,"Solar, Wind",40,74.26
+2020,8,Starbucks (company-owned cafe retail stores),1119392000,101,Restaurants & Cafes,"Solar, Wind",140,23.52
+2020,9,"Cisco Systems, Inc.",1089027261,100,Technology & Telecom,"Solar, Wind",66,49.3
+2020,10,"General Motors, LLC",1082348571,31,Automotive,"Biogas, Solar, Wind",19,122.49
+2020,11,Kimberly-Clark Corporation,961376000,38,Consumer Products,Wind,175,19.14
+2020,12,Procter & Gamble,956291318,40,Consumer Products,Various,43,70.95
+2020,13,Citi,500213507,77,Banking & Fin. Srvcs.,Wind,39,75.5
+2020,14,Johnson & Johnson,430970386,69,Health Care,"Solar, Wind",34,82.58
+2020,15,Target Corporation,417071366,10,Retail,"Solar, Wind",35,78.11
+2020,16,General Mills,346934000,36,Food & Beverage,Wind,188,17.63
+2020,17,The Boeing Company,346402639,16,Industrial Goods & Srvcs.,"Biomass, Small-hydro, Solar, Wind",56,58.16
+2020,18,Best Buy,326517000,43,Retail,Various,80,43.64
+2020,19,Lockheed Martin,321941241,21,Industrial Goods & Srvcs.,"Biomass, Solar, Wind",49,65.4
+2020,20,Capital One,303349804,98,Banking & Fin. Srvcs.,Various,NA,NA
+2020,21,Dell Inc. (Dell Technologies),276851497,40,Technology & Telecom,"Solar, Wind",32,84.82
+2020,22,"Goldman Sachs Group, Inc.",276545983,100,Banking & Fin. Srvcs.,Wind,77,44.56
+2020,23,BNY Mellon,268000000,113,Banking & Fin. Srvcs.,Wind,NA,NA
+2020,24,"Cummins, Inc.",238075233,43,Industrial Goods & Srvcs.,"Solar, Wind",167,19.81
+2020,25,Colgate-Palmolive Company,230002802,90,Consumer Products,Wind,211,16.47
+2020,26,salesforce.com,218250985,53,Technology & Telecom,Wind,197,17.1
+2020,27,TD Bank,210209954,101,Banking & Fin. Srvcs.,"Solar, Wind",NA,NA
+2020,28,JPMorgan Chase & Co.,209816470,14,Banking & Fin. Srvcs.,"Solar, Wind",23,119.95
+2020,29,HP Inc.,200750426,100,Technology & Telecom,Various,58,56.64
+2020,30,American Express,181466390,100,Banking & Fin. Srvcs.,"Solar, Wind",98,36.09
+2020,31,"Netflix, Inc.",172538000,325,Technology & Telecom,"Biomass, Solar, Wind",130,25
+2020,32,State Street Corporation,164995406,106,Banking & Fin. Srvcs.,"Solar, Wind",290,11.7
+2020,33,Fifth Third Bank,149408000,97,Banking & Fin. Srvcs.,"Solar, Wind",NA,NA
+2020,34,BD,132354911,23,Health Care,Various,216,16.07
+2020,35,Baxter International Inc.,117337000,30,Health Care,Wind,293,11.67
+2020,36,"Applied Materials, Inc.",105218896,39,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind",196,17.2
+2020,37,MetLife,103603225,100,Insurance,Wind,48,67.84
+2020,38,Biogen,101839000,100,Health Care,Various,252,13.44
+2020,39,"PayPal, Inc.",101545758,66,Banking & Fin. Srvcs.,"Solar, Wind",150,21.45
+2020,40,Kohl's Department Stores,81824763,8,Retail,"Solar, Wind",166,19.97
+2020,41,The Estee Lauder Companies Inc.,75197928,104,Consumer Products,"Solar, Wind",239,14.29
+2020,42,The Hartford Financial Services Group Inc.,68835000,106,Insurance,"Solar, Wind",157,20.52
+2020,43,American Airlines Group,53272000,100,Transportation,Wind,194,17.34
+2020,44,IBM Cloud,46235956,100,Technology & Telecom,Wind,60,55.18
+2020,45,Wynn Las Vegas,45171070,25,Hotels & Lodging,Solar,NA,NA
+2020,46,Voya Financial,40000000,120,Banking & Fin. Srvcs.,Wind,430,7.65
+2020,47,United Services Automobile Association (USAA),35280469,21,Insurance,"Solar, Wind",NA,NA
+2020,48,Whirlpool Corporation,31458668,8,Consumer Products,Wind,171,19.46
+2020,49,Quest Diagnostics,30175697,8,Health Care,Various,363,9.44
+2020,50,Southwest Airlines Co.,25244000,38,Transportation,Wind,377,9.05
+2020,51,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC",23700000,15,Transportation,Wind,NA,NA
+2020,52,"Ulta Beauty, Inc.",22640000,7,Retail,Wind,445,7.4
+2020,53,Post Consumer Brands,20020000,8,Food & Beverage,Wind,NA,NA
+2020,54,Levi Strauss & Co.,14090000,22,Clothing & Textile,Various,NA,NA
+2020,55,Dow,12610000,30,Chemical,Biogas,93,38.54
+2020,56,General Dynamics Land Systems,10833000,100,Industrial Goods & Srvcs.,Wind,NA,NA
+2020,57,"Albertsons Companies, Inc.",10527456,13,Retail,"Biomass, Solar, Wind",55,62.46
+2020,58,"Office Depot, Inc.",10271120,100,Retail,Wind,NA,NA
+2020,59,Altria,8400960,55,Consumer Products,Various,124,26.15
+2020,60,"AT&T Services, Inc.",7500000,27,Technology & Telecom,Wind,NA,NA
+2020,61,Oracle Corporation,6208000,10,Technology & Telecom,Wind,90,39.07
+2020,62,General Dynamics Land Systems,5189268,100,Industrial Goods & Srvcs.,Various,NA,NA
+2020,63,Performance Foodservice,4050000,100,Food & Beverage,Wind,NA,NA
+2020,64,3M,3600000,46,Consumer Products,Wind,107,32.18
+2020,65,Zimmer Biomet,2315520,100,Health Care,Wind,NA,NA
+2020,66,"Macy's, Inc.",2288364,17,Retail,Solar,132,24.56
+2020,67,Spectrum,1800000,36,Media & Publishing,Wind,NA,NA
+2020,68,Hertz Corporation,1349700,27,Automotive,Solar,NA,NA
+2020,69,FedEx Express,1066824,11,Shipping,Solar,NA,NA
+2020,70,United Parcel Service (UPS),244918,48,Shipping,Solar,33,84.63
+2021,1,Google LLC (Alphabet),7914747101,93,Technology & Telecom,"Solar, Wind",9,257.64
+2021,2,Microsoft Corporation,6684879000,100,Technology & Telecom,"Small-hydro, Solar, Wind",14,168.09
+2021,3,Intel Corporation,5022773872,100,Technology & Telecom,Various,48,79.02
+2021,4,Walmart Inc.,2718227534,14,Retail,Various,1,555.23
+2021,5,Procter & Gamble,2530523507,100,Consumer Products,Various,50,76.12
+2021,6,"Equinix, Inc.",2484616951,106,Technology & Telecom,"Biomass, Geothermal, Small-hydro, Solar, Wind",NA,NA
+2021,7,AT&T,2360337220,18,Technology & Telecom,Wind,21,134.04
+2021,8,Apple Inc.,2202581271,101,Technology & Telecom,"Biogas, Biomass, Small-hydro, Solar, Wind",3,365.82
+2021,9,Bank of America,1773446499,109,Banking & Fin. Srvcs.,Various,39,89.11
+2021,10,PepsiCo,1711233504,100,Food & Beverage,"Solar, Wind",46,79.47
+2021,11,Wells Fargo,1611074372,100,Banking & Fin. Srvcs.,"Solar, Wind",47,79.17
+2021,12,"General Motors, LLC",1224190836,41,Automotive,"Biogas, Solar, Wind",26,127
+2021,13,"Cisco Systems, Inc.",1063237505,100,Technology & Telecom,"Solar, Wind",86,49.82
+2021,14,Starbucks (company-owned cafe retail stores),1046506760,100,Restaurants & Cafes,Various,135,29.06
+2021,15,Kimberly-Clark Corporation,1034937000,33,Consumer Products,Wind,206,19.44
+2021,16,Owens Corning,990682581,59,Industrial Goods & Srvcs.,"Solar, Wind",457,8.5
+2021,17,General Mills,956000000,100,Food & Beverage,Wind,231,18.13
+2021,18,Target Corporation,740318514,19,Retail,"Solar, Wind",36,93.56
+2021,19,Citi,593536085,100,Banking & Fin. Srvcs.,Wind,54,71.88
+2021,20,Johnson & Johnson,430970386,69,Health Care,"Solar, Wind",49,78.74
+2021,21,BD,410132911,70,Health Care,Various,213,19.13
+2021,22,Dell Inc. (Dell Technologies),404054000,61,Technology & Telecom,"Solar, Wind",40,86.67
+2021,23,"Crown Holdings, Inc.",402800000,100,Industrial Goods & Srvcs.,Wind,372,11.39
+2021,24,salesforce.com,397799050,60,Technology & Telecom,"Solar, Wind",187,21.25
+2021,25,The Boeing Company,376610554,18,Industrial Goods & Srvcs.,"Small-hydro, Solar, Wind",65,62.29
+2021,26,Best Buy,374264000,56,Retail,"Solar, Wind",90,47.26
+2021,27,The Clorox Company,371787000,100,Consumer Products,"Solar, Wind",NA,NA
+2021,28,Lockheed Martin,322000000,22,Industrial Goods & Srvcs.,"Biomass, Solar, Wind",60,67.04
+2021,29,Capital One,316333986,100,Banking & Fin. Srvcs.,Wind,NA,NA
+2021,30,eBay Inc.,275608040,82,Technology & Telecom,"Solar, Wind",399,10.42
+2021,31,"Goldman Sachs Group, Inc.",269581929,100,Banking & Fin. Srvcs.,Wind,67,59.34
+2021,32,"Cummins, Inc.",231336076,48,Industrial Goods & Srvcs.,"Solar, Wind",169,24.02
+2021,33,BNY Mellon,230000000,101,Banking & Fin. Srvcs.,Wind,NA,NA
+2021,34,Colgate-Palmolive Company,215379000,82,Consumer Products,Wind,246,17.42
+2021,35,JPMorgan Chase & Co.,213953094,14,Banking & Fin. Srvcs.,"Solar, Wind",27,121.65
+2021,36,Textron Aviation,211992000,79,Industrial Goods & Srvcs.,Wind,NA,NA
+2021,37,"PayPal, Inc.",193987840,98,Banking & Fin. Srvcs.,"Solar, Wind",162,25.37
+2021,38,HP Inc.,182033624,100,Technology & Telecom,Various,64,63.46
+2021,39,IBM Cloud,174191810,12,Technology & Telecom,"Solar, Wind",70,57.35
+2021,40,American Express,167364195,100,Banking & Fin. Srvcs.,"Solar, Wind",100,42.38
+2021,41,State Street Corporation,158991503,104,Banking & Fin. Srvcs.,"Solar, Wind",357,12.03
+2021,42,Fifth Third Bank,153164000,100,Banking & Fin. Srvcs.,"Solar, Wind",NA,NA
+2021,43,Baxter International Inc.,117337000,30,Health Care,Small-hydro,353,12.15
+2021,44,"Applied Materials, Inc.",113897687,41,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind",177,23.06
+2021,45,Biogen,109038515,100,Health Care,"Biomass, Small-hydro, Wind",385,10.98
+2021,46,MetLife,103603225,100,Insurance,Wind,57,68.7
+2021,47,The Estee Lauder Companies Inc.,91843084,139,Consumer Products,"Solar, Wind",263,16.22
+2021,48,Kohl's Department Stores,73787358,8,Retail,"Solar, Wind",266,15.96
+2021,49,The Hartford Financial Services Group Inc.,68835000,106,Insurance,"Solar, Wind",182,22.39
+2021,50,"Netflix, Inc.",65639739,100,Media & Publishing,"Biomass, Geothermal, Small-hydro, Solar, Wind",131,29.7
+2021,51,Adobe Inc.,56716715,53,Technology & Telecom,Various,269,15.79
+2021,52,American Airlines Group,53351000,100,Transportation,Wind,130,29.88
+2021,53,Voya Financial,40000000,197,Banking & Fin. Srvcs.,Wind,NA,NA
+2021,54,Quest Diagnostics,35342131,12,Health Care,Various,389,10.79
+2021,55,United Services Automobile Association (USAA),34438069,22,Insurance,"Solar, Wind",NA,NA
+2021,56,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC",29200000,19,Transportation,Wind,NA,NA
+2021,57,Whirlpool Corporation,28030114,7,Consumer Products,Wind,183,21.99
+2021,58,"Ulta Beauty, Inc.",22640000,8,Retail,Wind,NA,NA
+2021,59,Post Consumer Brands,19020000,7,Food & Beverage,Wind,NA,NA
+2021,60,"Hasbro, Inc.",16082000,115,Consumer Products,Various,NA,NA
+2021,61,Dow,12010400,36,Chemical,Biogas,75,54.97
+2021,62,General Dynamics Land Systems,8892520,100,Industrial Goods & Srvcs.,Wind,NA,NA
+2021,63,"Albertsons Companies, Inc.",8661840,13,Retail,"Solar, Wind",56,69.69
+2021,64,Altria,8400000,55,Consumer Products,Various,156,26.01
+2021,65,General Dynamics Land Systems,6973184,100,Industrial Goods & Srvcs.,Various,NA,NA
+2021,66,"Office Depot, Inc.",6680200,100,Retail,Wind,NA,NA
+2021,67,Oracle Corporation,6208000,10,Technology & Telecom,Wind,107,40.48
+2021,68,Performance Foodservice,4050000,100,Food & Beverage,Wind,NA,NA
+2021,69,3M,3600000,46,Consumer Products,Wind,116,35.36
+2021,70,Zimmer Biomet,1895617,100,Health Care,Wind,NA,NA
+2021,71,"Macy's, Inc.",1870679,25,Retail,Solar,248,17.35
+2021,72,FedEx Express,1034772,10,Shipping,Solar,NA,NA
+2021,73,United Parcel Service (UPS),243713,68,Shipping,Solar,35,97.29
+2022,1,Microsoft Corporation,8324914969,100,Technology & Telecom,Various,15,198.27
+2022,2,Google LLC (Alphabet),7914747101,93,Technology & Telecom,"Solar, Wind",9,282.84
+2022,3,T-Mobile,7806076868,100,Technology & Telecom,Various,54,79.57
+2022,4,Intel Corporation,5022773872,100,Technology & Telecom,Various,69,63.05
+2022,5,Procter & Gamble,2594266946,100,Consumer Products,Various,52,80.19
+2022,6,Walmart Inc.,2494817935,13,Retail,Various,1,567.76
+2022,7,"Equinix, Inc.",2458915894,100,Technology & Telecom,Various,NA,NA
+2022,8,AT&T,2360337220,18,Technology & Telecom,Wind,36,120.74
+2022,9,Apple Inc.,2202581271,101,Technology & Telecom,"Biogas, Biomass, Small-hydro, Solar, Wind",4,394.33
+2022,10,Bank of America,1773446499,109,Banking & Fin. Srvcs.,Various,43,94.95
+2022,11,PepsiCo,1711233504,100,Food & Beverage,"Solar, Wind",49,86.39
+2022,12,Kimberly-Clark Corporation,1645259000,55,Consumer Products,"Solar, Wind",231,20.18
+2022,13,Wells Fargo,1611074372,100,Banking & Fin. Srvcs.,"Solar, Wind",57,74.37
+2022,14,Target Corporation,1280653824,33,Retail,"Solar, Wind",38,106.01
+2022,15,"General Motors, LLC",1207062040,38,Automotive,"Biogas, Solar, Wind",26,143.98
+2022,16,Starbucks (company-owned cafe retail stores),1093527095,100,Restaurants & Cafes,Various,140,32.25
+2022,17,Owens Corning,1083288025,62,Industrial Goods & Srvcs.,"Solar, Wind",455,9.76
+2022,18,"Cisco Systems, Inc.",1063237505,100,Technology & Telecom,"Solar, Wind",95,51.56
+2022,19,General Mills,1010000000,107,Food & Beverage,Wind,248,18.99
+2022,20,Citi,593536085,100,Banking & Fin. Srvcs.,Wind,56,75.34
+2022,21,salesforce.com,543792117,73,Technology & Telecom,"Solar, Wind",175,26.49
+2022,22,Johnson & Johnson,456736383,77,Health Care,"Solar, Wind",53,79.99
+2022,23,BD,410132911,70,Health Care,Various,252,18.87
+2022,24,Dell Inc. (Dell Technologies),404054000,61,Technology & Telecom,"Solar, Wind",40,101.2
+2022,25,"Crown Holdings, Inc.",399660000,97,Industrial Goods & Srvcs.,Wind,357,12.94
+2022,26,The Boeing Company,391087669,20,Industrial Goods & Srvcs.,"Biomass, Small-hydro, Solar, Wind",65,66.61
+2022,27,Best Buy,374264000,56,Retail,"Solar, Wind",94,51.76
+2022,28,The Clorox Company,371787000,100,Consumer Products,"Solar, Wind",NA,NA
+2022,29,Lockheed Martin,322000000,22,Industrial Goods & Srvcs.,"Biomass, Solar, Wind",67,65.98
+2022,30,Capital One,316333986,100,Banking & Fin. Srvcs.,Wind,NA,NA
+2022,31,eBay Inc.,275608040,82,Technology & Telecom,"Solar, Wind",452,9.8
+2022,32,"Goldman Sachs Group, Inc.",269581929,100,Banking & Fin. Srvcs.,Wind,105,47.37
+2022,33,Lowe's Companies Inc.,266000000,9,Retail,Wind,42,96.25
+2022,34,"Cummins, Inc.",231336076,48,Industrial Goods & Srvcs.,"Solar, Wind",167,28.07
+2022,35,BNY Mellon,230000000,101,Banking & Fin. Srvcs.,Wind,NA,NA
+2022,36,JPMorgan Chase & Co.,213953094,14,Banking & Fin. Srvcs.,"Solar, Wind",32,128.7
+2022,37,Textron Aviation,211992000,79,Industrial Goods & Srvcs.,Wind,NA,NA
+2022,38,"PayPal, Inc.",203891990,100,Banking & Fin. Srvcs.,"Solar, Wind",170,27.52
+2022,39,HP Inc.,188160273,100,Technology & Telecom,Various,70,62.91
+2022,40,MetLife,177116000,203,Insurance,Wind,61,68.77
+2022,41,IBM Cloud,174191810,12,Technology & Telecom,"Solar, Wind",73,60.53
+2022,42,American Express,167364195,100,Banking & Fin. Srvcs.,"Solar, Wind",92,52.86
+2022,43,State Street Corporation,158991503,104,Banking & Fin. Srvcs.,"Solar, Wind",387,12.15
+2022,44,Fifth Third Bank,153164000,100,Banking & Fin. Srvcs.,"Solar, Wind",NA,NA
+2022,45,DaVita Kidney Care,144202000,24,Health Care,"Solar, Wind",410,11.61
+2022,46,Baxter International Inc.,117337000,30,Health Care,Small-hydro,444,10.06
+2022,47,"Applied Materials, Inc.",113897687,41,Technology & Telecom,"Biogas, Biomass, Geothermal, Small-hydro, Solar, Wind",182,25.79
+2022,48,Biogen,109038515,100,Health Care,"Biomass, Small-hydro, Wind",440,10.17
+2022,49,Kohl's Department Stores,85308921,9,Retail,"Solar, Wind",239,19.43
+2022,50,Jacobs Engineering Group,68323101,100,Constr. & Eng. Srvcs.,"Small-hydro, Solar, Wind",453,9.78
+2022,51,The Estee Lauder Companies Inc.,66935219,104,Consumer Products,"Solar, Wind",263,17.74
+2022,52,"Netflix, Inc.",65639739,100,Media & Publishing,"Biomass, Geothermal, Small-hydro, Solar, Wind",146,31.62
+2022,53,Tractor Supply Company,61422766,15,Retail,"Solar, Wind",330,14.2
+2022,54,The Hartford Financial Services Group Inc.,59490000,106,Insurance,"Solar, Wind",202,22.36
+2022,55,Adobe Inc.,56716715,53,Technology & Telecom,Various,265,17.61
+2022,56,Colgate-Palmolive Company,54137000,22,Consumer Products,Wind,259,17.97
+2022,57,Hormel Foods Corporation,53128842,7,Food & Beverage,"Solar, Wind",376,12.46
+2022,58,American Airlines Group,51557000,100,Transportation,Wind,102,48.97
+2022,59,"Penske Truck Leasing Co., L.P./Penske Logistics, LLC",40000000,22,Transportation,Wind,NA,NA
+2022,60,Voya Financial,40000000,197,Banking & Fin. Srvcs.,Wind,NA,NA
+2022,61,Quest Diagnostics,35342131,12,Health Care,Various,449,9.88
+2022,62,United Services Automobile Association (USAA),34438069,22,Insurance,"Solar, Wind",NA,NA
+2022,63,Whirlpool Corporation,28030114,7,Consumer Products,Wind,236,19.72
+2022,64,"Ulta Beauty, Inc.",22640000,8,Retail,Wind,NA,NA
+2022,65,Dow,12010400,36,Chemical,Biogas,84,56.9
+2022,66,"Albertsons Companies, Inc.",8661840,13,Retail,"Solar, Wind",60,71.89
+2022,67,Altria,8400000,55,Consumer Products,Various,185,25.1
+2022,68,General Dynamics Land Systems,8317600,100,Industrial Goods & Srvcs.,Wind,NA,NA
+2022,69,General Dynamics Land Systems,7915200,100,Industrial Goods & Srvcs.,Various,NA,NA
+2022,70,"Office Depot, Inc.",6407000,100,Retail,Wind,NA,NA
+2022,71,Performance Foodservice,4050000,100,Food & Beverage,Wind,NA,NA
+2022,72,Zimmer Biomet,1895617,100,Health Care,Wind,NA,NA
+2022,73,"Macy's, Inc.",1870679,25,Retail,Solar,190,24.46
+2022,74,FedEx Express,1034772,10,Shipping,Solar,NA,NA
+2023,1,Microsoft Corporation,10684212203,100,Technology & Telecom,"Low-impact Hydro, Solar, Wind",14,211.92
+2023,2,Google LLC (Alphabet),10108533000,107,Technology & Telecom,Various,9,307.39
+2023,3,T-Mobile,8379445000,100,Technology & Telecom,Various,55,78.56
+2023,4,Walmart Inc.,5023096337,28,Retail,Various,1,605.88
+2023,5,AT&T,2753313045,22,Technology & Telecom,"Solar, Wind",33,122.43
+2023,6,Procter & Gamble,2606456242,100,Consumer Products,"Biomass, Solar, Wind",53,82.01
+2023,7,"Equinix, Inc.",2599446110,100,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind",NA,NA
+2023,8,PepsiCo,1873340758,98,Food & Beverage,"Solar, Wind",47,91.47
+2023,9,Target Corporation,1686812869,42,Retail,"Solar, Wind",36,109.12
+2023,10,Bank of America,1591430306,101,Banking & Financial Services,Various,39,102.77
+2023,11,Wells Fargo,1531882659,101,Banking & Financial Services,"Solar, Wind",52,82.6
+2023,12,JPMorgan Chase & Co.,1505300527,89,Banking & Financial Services,"Biogas, Solar, Wind",20,158.1
+2023,13,Kimberly-Clark Corporation,1464505260,50,Consumer Products,"Solar, Wind",279,17.15
+2023,14,"General Motors, LLC",1281204564,38,Automotive,"Biogas, Solar, Wind",21,157.66
+2023,15,Starbucks (company-owned cafe retail stores),1256218646,100,Restaurants & Cafes,Various,130,35.98
+2023,16,Owens Corning,1083288025,62,Industrial Goods & Services,"Solar, Wind",NA,NA
+2023,17,General Mills,1037554000,106,Food & Beverage,Wind,235,20.09
+2023,18,"Cisco Systems, Inc.",986228936,100,Technology & Telecom,"Solar, Wind",83,57
+2023,19,Hormel Foods Corporation,937884298,100,Food & Beverage,"Solar, Wind",394,12.11
+2023,20,The Boeing Company,704887979,37,Industrial Goods & Services,Various,57,77.79
+2023,21,salesforce.com,606486000,109,Technology & Telecom,"Solar, Wind",159,31.35
+2023,22,Citi,600930378,108,Banking & Financial Services,Wind,56,78.07
+2023,23,Johnson & Johnson,530908660,84,Health Care,"Solar, Wind",51,85.16
+2023,24,The J.M. Smucker Co.,436692276,94,Food & Beverage,Wind,NA,NA
+2023,25,The Home Depot Inc.,408967192,16,Retail,"Solar, Wind",22,157.4
+2023,26,Best Buy,403704000,59,Retail,Various,109,46.3
+2023,27,Dell Inc. (Dell Technologies),399438830,63,Technology & Telecom,"Solar, Wind",41,102.3
+2023,28,"Crown Holdings, Inc.",395110150,92,Industrial Goods & Services,Wind,398,12.01
+2023,29,Lockheed Martin,377691865,26,Industrial Goods & Services,Various,64,67.57
+2023,30,eBay Inc.,347228506,93,Technology & Telecom,"Solar, Wind",448,10.11
+2023,31,DaVita Kidney Care,332007697,54,Health Care,"Solar, Wind",393,12.14
+2023,32,Lowe's Companies Inc.,309899000,11,Retail,"Solar, Wind",43,97.06
+2023,33,"Applied Materials, Inc.",307884073,100,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind",184,26.52
+2023,34,Capital One,300000000,126,Banking & Financial Services,Wind,NA,NA
+2023,35,"Goldman Sachs Group, Inc.",289180800,100,Banking & Financial Services,"Solar, Wind",110,46.25
+2023,36,"Cummins, Inc.",252837466,39,Industrial Goods & Services,"Solar, Wind",145,34.07
+2023,37,Textron Aviation,239025234,102,Industrial Goods & Services,Wind,NA,NA
+2023,38,"Ecolab, Inc.",228255664,100,Chemical,Wind,315,15.32
+2023,39,"PayPal, Inc.",227444802,122,Banking & Financial Services,"Solar, Wind",164,29.77
+2023,40,"PNC Bank, National Association",207813275,51,Banking & Financial Services,Various,224,21.49
+2023,41,BNY Mellon,205000000,103,Banking & Financial Services,Wind,NA,NA
+2023,42,American Airlines Group,186617324,100,Transportation,Wind,97,52.79
+2023,43,HP Inc.,185988329,100,Technology & Telecom,Various,94,53.72
+2023,44,American Express,178989491,100,Banking & Financial Services,"Solar, Wind",73,60.52
+2023,45,"Uber Technologies, Inc.",174877961,47,Technology & Telecom,"Geothermal, Low-impact Hydro, Solar, Wind",127,37.28
+2023,46,"Elevance Health, Inc.",169940000,103,Health Care,"Solar, Wind",19,171.34
+2023,47,Thermo Fisher Scientific,165067623,23,Health Care,Various,116,42.86
+2023,48,Fifth Third Bank,163135000,116,Banking & Financial Services,Wind,NA,NA
+2023,49,Whirlpool Corporation,154698590,45,Consumer Products,Wind,240,19.46
+2023,50,BD,145681791,23,Health Care,"Solar, Wind",243,19.37
+2023,51,State Street Corporation,143702655,103,Banking & Financial Services,"Solar, Wind",402,11.95
+2023,52,Colgate-Palmolive Company,122979000,50,Consumer Products,Wind,239,19.46
+2023,53,"Ulta Beauty, Inc.",113902873,34,Retail,"Solar, Wind",446,10.21
+2023,54,Biogen,102854000,100,Health Care,"Low-impact Hydro, Solar, Wind",461,9.84
+2023,55,"Albertsons Companies, Inc.",96157321,43,Retail,"Biomass, Solar, Wind",58,77.65
+2023,56,"CarMax Auto Superstores, Inc.",95884571,36,Automotive,"Biogas, Solar, Wind",166,29.68
+2023,57,Kohl's Department Stores,91586459,10,Retail,"Solar, Wind",260,18.1
+2023,58,Qualcomm Incorporated,81591935,50,Technology & Telecom,"Solar, Wind",131,35.82
+2023,59,"Netflix, Inc.",80455759,90,Media & Publishing,Various,146,33.72
+2023,60,MetLife,73763000,100,Insurance,Wind,66,66.91
+2023,61,Adobe Inc.,69136000,63,Technology & Telecom,"Low-impact Hydro, Solar, Wind",242,19.41
+2023,62,"Penske Truck Leasing Co., L.P.",68914539,40,Transportation,Wind,NA,NA
+2023,63,The Estee Lauder Companies Inc.,68167133,103,Consumer Products,"Solar, Wind",299,15.91
+2023,64,Tractor Supply Company,65826449,14,Retail,"Solar, Wind",338,14.56
+2023,65,Jacobs Engineering Group,59294523,100,Consulting Services,"Solar, Wind",433,10.85
+2023,66,The Hartford Financial Services Group Inc.,52220000,100,Insurance,"Biomass, Solar, Wind",194,24.53
+2023,67,United Services Automobile Association (USAA),35171181,23,Banking & Financial Services,"Solar, Wind",NA,NA
+2023,68,"VMware, Inc.",27758003,47,Technology & Telecom,Solar,NA,NA
+2023,69,Quest Diagnostics,22946279,8,Health Care,Various,487,9.25
+2023,70,AMD,22159528,30,Technology & Telecom,"Solar, Wind",216,22.68
+2023,71,Dow,12357430,37,Chemical,Biogas,115,44.62
+2023,72,General Dynamics Land Systems,9011744,108,Industrial Goods & Services,Wind,NA,NA
+2023,73,General Dynamics Land Systems,7915600,110,Industrial Goods & Services,Various,NA,NA
+2023,74,The ODP Corporation,6600000,101,Retail,Wind,NA,NA
+2023,75,Hertz Corporation,1010456,27,Automotive,Solar,481,9.37
+2024,1,Microsoft Corporation,13382420000,100,Technology & Telecom,Various,15,245.12
+2024,2,Google LLC (Alphabet),10108533000,107,Technology & Telecom,Various,7,350.02
+2024,3,T-Mobile,7748363000,104,Technology & Telecom,Various,57,81.4
+2024,4,Walmart Inc.,5322549000,29,Retail,"Solar, Wind",1,642.64
+2024,5,AT&T,2909565549,24,Technology & Telecom,"Solar, Wind",35,122.34
+2024,6,"Equinix, Inc.",2700889634,100,Technology & Telecom,"Solar, Wind",NA,NA
+2024,7,Procter & Gamble,2571217657,100,Consumer Products,"Biomass, Solar, Wind",53,84.04
+2024,8,Digital Realty,2283741737,30,Technology & Telecom,"Solar, Wind",NA,NA
+2024,9,Target Corporation,1979605495,48,Retail,"Solar, Wind",37,107.41
+2024,10,PepsiCo,1802158603,97,Food & Beverage,"Solar, Wind",42,91.85
+2024,11,"General Motors, LLC",1795905490,52,Automotive,"Biogas, Solar, Wind",22,171.61
+2024,12,Bank of America,1610615248,104,Banking & Fin. Srvcs.,Various,38,105.86
+2024,13,Wells Fargo,1531882659,101,Banking & Fin. Srvcs.,"Solar, Wind",56,82.3
+2024,14,JPMorgan Chase & Co.,1505300527,89,Banking & Fin. Srvcs.,"Biogas, Solar, Wind",20,177.56
+2024,15,Samsung Electronics,1399636538,101,Technology & Telecom,"Solar, Wind",NA,NA
+2024,16,Kaiser Permanente,1318821343,86,Health Care,Various,NA,NA
+2024,17,"Switch, LTD",1270793659,100,Technology & Telecom,Solar,NA,NA
+2024,18,Starbucks (company-owned cafe retail stores),1269510000,100,Restaurants & Cafes,Various,141,36.18
+2024,19,"City of Houston, TX",1229877698,100,"Govt. (Local, Municipal)","Geothermal, Solar, Wind",NA,NA
+2024,20,"ALDI, Inc",1215456513,100,Retail,"Solar, Wind",NA,NA
+2024,21,Kimberly-Clark Corporation,1164342540,40,Consumer Products,"Solar, Wind",289,16.81
+2024,22,"Anheuser-Busch Companies, LLC",1140113557,100,Wineries & Breweries,"Solar, Wind",NA,NA
+2024,23,General Mills,1018191000,101,Food & Beverage,Wind,248,19.86
+2024,24,Dow,976425560,12,Chemical,"Biogas, Solar, Wind",117,42.96
+2024,25,"Cisco Systems, Inc.",955276996,100,Technology & Telecom,"Solar, Wind",96,53.8
+2024,26,Owens Corning,898896388,56,Industrial Goods & Srvcs.,"Solar, Wind",480,9.85
+2024,27,"Mars, Incorporated",868646310,78,Food & Beverage,"Solar, Wind",NA,NA
+2024,28,The Boeing Company,827111000,44,Industrial Goods & Srvcs.,"Solar, Wind",69,66.52
+2024,29,Hormel Foods Corporation,819184000,89,Food & Beverage,"Low-impact Hydro, Solar, Wind",407,11.92
+2024,30,"7-Eleven, Inc",801722213,25,Retail,"Solar, Wind",NA,NA
+2024,31,The Home Depot Inc.,771831640,29,Retail,"Solar, Wind",26,152.67
+2024,32,"Iron Mountain Information Management, LLC",744165634,94,Technology & Telecom,Various,NA,NA
+2024,33,"Steel Dynamics, Inc",690000000,10,Industrial Goods & Srvcs.,"Solar, Wind",275,17.54
+2024,34,Saint-Gobain North America,680780652,56,Other,"Low-impact Hydro, Wind",NA,NA
+2024,35,"City of Dallas, TX",678751730,100,"Govt. (Local, Municipal)",Wind,NA,NA
+2024,36,U,625927417,31,Govt. (Federal),"Geothermal, Solar, Wind",NA,NA
+2024,37,Citi,589597755,102,Banking & Fin. Srvcs.,"Solar, Wind",59,80.72
+2024,38,salesforce.com,575683798,100,Technology & Telecom,"Solar, Wind",147,34.86
+2024,39,Johnson & Johnson,525313413,100,Health Care,"Solar, Wind",46,88.82
+2024,40,"Bimbo Bakeries USA, Inc",520233000,101,Food & Beverage,Wind,NA,NA
+2024,41,Solvay Holdings Inc,514570000,100,Chemical,"Biomass, Solar, Wind",NA,NA
+2024,42,DaVita Kidney Care,509628000,100,Health Care,"Solar, Wind",383,12.82
+2024,43,University of California,480921710,41,Education (Higher),Various,NA,NA
+2024,44,Best Buy,469583000,80,Retail,Various,116,43.45
+2024,45,District of Columbia,456513000,105,"Govt. (Local, Municipal)",Various,NA,NA
+2024,46,QTS Data Centers,437447000,22,Technology & Telecom,Wind,NA,NA
+2024,47,Dell Inc. (Dell Technologies),431580534,70,Technology & Telecom,"Solar, Wind",47,88.43
+2024,48,Massachusetts Bay Transportation Authority,428726693,139,Transportation,Various,NA,NA
+2024,49,The J.M. Smucker Co.,383579361,99,Food & Beverage,Wind,NA,NA
+2024,50,Kohler Co,380082646,104,Consumer Products,"Solar, Wind",NA,NA
+2024,51,eBay Inc.,374740804,93,Technology & Telecom,"Solar, Wind",467,10.28
+2024,52,The Clorox Company,371703000,104,Consumer Products,"Solar, Wind",NA,NA
+2024,53,Commonwealth of Pennsylvania,361000000,53,Govt. (State),"Solar, Wind",NA,NA
+2024,54,"DataBank, Ltd",348525961,33,Technology & Telecom,"Solar, Wind",NA,NA
+2024,55,Aligned Data Centers,342780000,100,Technology & Telecom,Wind,NA,NA
+2024,56,Lowe's Companies Inc.,321451000,13,Retail,"Solar, Wind",50,86.38
+2024,57,"City of Austin, TX",314029853,100,"Govt. (Local, Municipal)",Wind,NA,NA
+2024,58,"Harris County, TX",313673610,100,"Govt. (Local, Municipal)",Various,NA,NA
+2024,59,State of California,309824541,30,Govt. (State),"Biogas, Biomass, Geothermal, Low-impact Hydro, Solar, Wind",NA,NA
+2024,60,University of Iowa,303588829,84,Education (Higher),"Biomass, Solar, Wind",NA,NA
+2024,61,Lockheed Martin,301543554,20,Industrial Goods & Srvcs.,Various,65,71.04
+2024,62,Whirlpool Corporation,301293285,86,Consumer Products,Wind,294,16.61
+2024,63,"Crown Holdings, Inc.",300673807,64,Industrial Goods & Srvcs.,Wind,414,11.8
+2024,64,"Applied Materials, Inc.",289404424,89,Technology & Telecom,"Biomass, Geothermal, Low-impact Hydro, Solar, Wind",177,27.18
+2024,65,"Goldman Sachs Group, Inc.",282705835,100,Banking & Fin. Srvcs.,"Solar, Wind",99,53.51
+2024,66,Johnson Controls,281525755,100,Industrial Goods & Srvcs.,Various,217,22.95
+2024,67,Arizona State University,280443206,78,Education (Higher),"Solar, Wind",NA,NA
+2024,68,Dallas Fort Worth International Airport,274279979,100,Transportation,"Solar, Wind",NA,NA
+2024,69,AstraZeneca,272020000,100,Health Care,"Solar, Wind",94,54.07
+2024,70,MilliporeSigma,267655680,103,Health Care,"Solar, Wind",NA,NA
+2024,71,Johns Hopkins University,263471125,60,Education (Higher),Solar,NA,NA
+2024,72,Capital One,260000000,112,Banking & Fin. Srvcs.,Wind,NA,NA
+2024,73,"PayPal, Inc.",247124333,125,Banking & Fin. Srvcs.,"Solar, Wind",158,31.8
+2024,74,ABB Inc,246741475,98,Industrial Goods & Srvcs.,Various,NA,NA
+2024,75,Textron Aviation,239025234,102,Industrial Goods & Srvcs.,Wind,NA,NA
+2024,76,IKEA,238539334,104,Retail,"Biogas, Solar, Wind",NA,NA
+2024,77,"Cummins, Inc.",236469906,37,Industrial Goods & Srvcs.,"Solar, Wind",149,34.1
+2024,78,San Francisco Bay Area Rapid Transit (BART),233306669,61,Transportation,"Solar, Wind",NA,NA
+2024,79,"University at Buffalo, the State University of New York",232185981,106,Education (Higher),"Solar, Wind",NA,NA
+2024,80,JBG SMITH Properties,227645000,103,Real Estate,Wind,NA,NA
+2024,81,"Ecolab, Inc.",218958040,100,Chemical,Wind,315,15.74
+2024,82,Kilroy Realty Corporation,218457748,103,Real Estate,"Solar, Wind",NA,NA
+2024,83,Thermo Fisher Scientific,208800140,28,Health Care,Various,119,42.88
+2024,84,Stanford University,203744931,60,Education (Higher),Various,NA,NA
+2024,85,HP Inc.,203130020,100,Technology & Telecom,"Solar, Wind",98,53.56
+2024,86,BNY Mellon,200000000,102,Banking & Fin. Srvcs.,Wind,NA,NA
+2024,87,Southwire Company,197045389,40,Industrial Goods & Srvcs.,Various,NA,NA
+2024,88,Boston University,194000000,100,Education (Higher),Wind,NA,NA
+2024,89,"TSMC Washington, LLC",188291000,122,Technology & Telecom,Various,NA,NA
+2024,90,American Airlines Group,184155901,98,Transportation,Wind,93,54.21
+2024,91,Trane Technologies,182273000,82,Industrial Goods & Srvcs.,"Low-impact Hydro, Solar, Wind",249,19.84
+2024,92,American Express,178989491,100,Banking & Fin. Srvcs.,"Solar, Wind",70,65.95
+2024,93,BD,178860494,29,Health Care,Various,243,20.18
+2024,94,HNI Corporation,178160990,100,Consumer Products,Various,NA,NA
+2024,95,"Uber Technologies, Inc.",176735695,40,Technology & Telecom,"Solar, Wind",115,43.98
+2024,96,"PNC Bank, National Association",176725109,48,Banking & Fin. Srvcs.,Various,230,21.56
+2024,97,University of Maryland,173439825,69,Education (Higher),Various,NA,NA
+2024,98,"City of Columbus, OH",173185400,55,"Govt. (Local, Municipal)","Solar, Wind",NA,NA
+2024,99,Workday,168531681,101,Technology & Telecom,"Solar, Wind",NA,NA
+2024,100,"Elevance Health, Inc.",167750000,103,Health Care,"Solar, Wind",21,177.01
