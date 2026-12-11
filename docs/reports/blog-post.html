@@ -130,7 +130,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#dag" id="toc-dag" class="nav-link" data-scroll-target="#dag">DAG</a></li>
   </ul></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#filter-u.s.-public-companies" id="toc-filter-u.s.-public-companies" class="nav-link" data-scroll-target="#filter-u.s.-public-companies">Filter U.S. Public Companies</a></li>
+  <li><a href="#revenue-visualization" id="toc-revenue-visualization" class="nav-link" data-scroll-target="#revenue-visualization">Revenue Visualization</a></li>
+  </ul></li>
   <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a>
   <ul class="collapse">
   <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model</a></li>
@@ -206,7 +210,7 @@ window.Quarto = {
 <section id="background" class="level1">
 <h1>Background</h1>
 <p>Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions to adhere to environmental policies and social pressure stemming from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.</p>
-<p>The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or <em>Meta</em>, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).</p>
+<p>The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or <em>Meta</em>, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically Apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).</p>
 <section id="what-is-a-scope" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-a-scope">What is a Scope?</h2>
 <p>There are three defined scope levels standardized by the Greenhouse Gas Protocols to organize how companies measure and report greenhouse gas emissions (EPA 2020). The scopes are the following:</p>
@@ -223,34 +227,35 @@ window.Quarto = {
 </section>
 <section id="question" class="level1">
 <h1>Question</h1>
+<p><strong>Statiscal Question:</strong></p>
 <section id="dag" class="level3">
 <h3 class="anchored" data-anchor-id="dag">DAG</h3>
-<p>A Directed Acyclic Graph (DAG) has been produced using <code>mermaid</code> to view potential casual effects. A few variables include response, predictor, collider, and confounder.</p>
+<p>A Directed Acyclic Graph (DAG) has been produced using <code>mermaid</code> to view potential casual effects. A few variables include a response, predictor, collider, and confounder that pertain to answering the statistical question whether there is an association between green energy shares and revenue.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<pre class="mermaid mermaid-js">flowchart LR
+<pre class="mermaid mermaid-js">---
+ title: "Causal Diagram: Effects on Revenue for Top U.S. Companies"
+---
+flowchart LR
 
-  x1((Green Energy Adoption &gt;50%))
-  y((Revenue Growth %))
+  x1((Green Energy Shares &gt;50%))
+  y((Total Revenue))
   x2([Industry])
   x3([Company Size by Employees])
-  x4([Tax Credit])
-  x5&gt;Consumer Opinion]
-%%   x6[Prior Revenue Growth]
+  x4&gt;Consumer Opinion]
+
   
   x1 --&gt; y
   x2 --&gt; x1
   x2 --&gt; y
   x3 --&gt; y
   x3 --&gt; x1
-  x4 --&gt;x1
-  x4 --&gt;y
-  x1 --&gt; x5
-  y --&gt; x5
-%%   x6 --&gt; x1
+  x1 --&gt; x4
+  y --&gt; x4
+
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -258,11 +263,10 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Confounder:</strong></p>
-<p>Including the confounders these will return the coefficients within an unbiased estimate of its causal effect between the predictor and the response.</p>
+<p>Including the confounders these will return the coefficients within an unbiased estimate the association between the predictor and the response.</p>
 <ol type="1">
 <li><strong>Company size</strong>: Larger companies, defined by the number of employees, may afford investing in new renewable energy infrastructure more so than smaller companies. These larger companies then have higher market value and financial abilities capable of generating larger revenue.</li>
 <li><strong>Industry</strong>: Comparing companies from different industries are likely to afford the green energy transition and these can be considered more viable industries that are profitable within the current market condition, like the age of technology or entertainment.</li>
-<li><strong>Tax credit</strong>: Those who can afford tax credit may have higher revenue?</li>
 </ol>
 <p><strong>Collider:</strong></p>
 <p>Only one collider has been identified with the included vairables, where both the response and the predictor point into it.</p>
@@ -273,7 +277,38 @@ window.Quarto = {
 </section>
 <section id="data" class="level1">
 <h1>Data</h1>
-<p>Before the analysis can be conducted, the libraries must be loaded along with th necessary data cleaned and combined through <code>left_join()</code>.</p>
+<p>The data was acquired through numerous websites by searching through top public U.S. companies’ revenue, employees, green energy usage, and greenhouse gas emissions (Scope 1 through 3) to include a thorough analysis with as many influencing factors and variables. These datasets were cleaned and combined to represent data over differet periods of time, though the main analysis spans from 2020 to 2024.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total Revenue by Company Top 250</td>
+<td>Comes from SEC EDGAR dataset with data from 2015 to 2026</td>
+<td><a href="https://www.pyzia.app/indicators/total-revenue/2017">Pyzia</a></td>
+</tr>
+<tr class="even">
+<td>Biggest Employers in the U.S 2026</td>
+<td>A list of the biggest employeers in the United States</td>
+<td><a href="https://www.financecharts.com/screener/biggest-private-employers-country-us">Financecharts</a></td>
+</tr>
+<tr class="odd">
+<td>green</td>
+<td>from 2020 to 2024</td>
+<td><a href="https://19january2021snapshot.epa.gov/greenpower/green-power-partnership-fortune-500r-partners-list_.html">EPA</a></td>
+</tr>
+<tr class="even">
+<td>ghg</td>
+<td>from 20-22</td>
+<td><a href="https://docs.google.com/spreadsheets/d/19MQbZbrCu4HpAWe6NU92CioYQ7KE8FvD9vl-r9qSjJg/edit?gid=1986052149#gid=1986052149">Public profit and emission database</a></td>
+</tr>
+</tbody>
+</table>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -281,99 +316,69 @@ window.Quarto = {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in csv files</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>gdp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/revenue_data_gdp.csv"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>emissions <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/ghg_emissions.csv"</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>green <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/green.csv"</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>employees <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/employees.csv"</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean names</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>green_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(green)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>gdp_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(gdp)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>emissions_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(emissions)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>employees_clean <span class="ot">&lt;-</span> <span class="fu">clean_names</span>(employees)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Join green energy df with employees</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>company_joined <span class="ot">&lt;-</span> <span class="fu">left_join</span>(green_clean, employees_clean, <span class="fu">join_by</span>(company))</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>company_combined <span class="ot">&lt;-</span> <span class="fu">left_join</span>(gdp_clean, emissions_clean, <span class="fu">join_by</span>(company, year))</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>all_company <span class="ot">&lt;-</span> <span class="fu">left_join</span>(company_joined, company_combined, <span class="fu">join_by</span>(company))</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># filter by year</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>company_26 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">==</span> <span class="st">"2026"</span>)</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>company_24 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(year <span class="sc">==</span> <span class="st">"2024"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-</div>
-<p>Preliminary visuals of scope 1 and scope 2 with company’s revenue.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>company_billions <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">scope_1_small =</span> scope_1_direct_emissions_mt_co2e <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, scope_1_small, <span class="at">color =</span> year)) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Scope 1: Direct Carbon Emissions"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"CO2 Emissions (thousands Mega tonnes)"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Revenue in billions USD"</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>company_billions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>company_billions_2 <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">scope_2_small =</span> scope_2_indirect_emissions_mt_co2e <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, scope_2_small, <span class="at">color =</span> year)) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Scope 2: Inirect Carbon Emissions"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"CO2 Emissions (thousands Mega tonnes)"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Revenue in billions USD"</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>company_billions_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ghg <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"outputs/ghg20_22.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>green <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"outputs/green20_24.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>revenue <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"outputs/revenue15_26.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rev_green <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"outputs/green_rev20_24.csv"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>employees <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"outputs/employees_26.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
 </div>
-</div>
-</div>
+<section id="filter-u.s.-public-companies" class="level2">
+<h2 class="anchored" data-anchor-id="filter-u.s.-public-companies">Filter U.S. Public Companies</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>company_employees <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(revenue_billions_usd, employees, <span class="at">color =</span> industry.x)) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Employees per Revenue in Billions"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"evenue in billions USD"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"REmployee count in thousands"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Industry"</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>company_employees</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Join ghg</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ghg_rev <span class="ot">&lt;-</span> <span class="fu">left_join</span>(ghg, rev_green, <span class="fu">join_by</span>(company, year)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>industry.y) <span class="sc">|&gt;</span> </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">industry =</span> industry.x)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter for US companies</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>green_us <span class="ot">&lt;-</span> ghg_rev <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"United States"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(company) <span class="sc">|&gt;</span> </span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">industry =</span> <span class="fu">as.factor</span>(industry),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">gp_resources =</span> <span class="fu">as.factor</span>(gp_resources)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge employees</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>emp_us <span class="ot">&lt;-</span> <span class="fu">left_join</span>(green_us, employees, <span class="fu">join_by</span>(company)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>industry.y, revenue, net_income, country.y) <span class="sc">|&gt;</span> </span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.numeric</span>(year))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>emp_us<span class="sc">$</span>mean_revenue <span class="ot">&lt;-</span> <span class="fu">ave</span>(emp_us<span class="sc">$</span>revenue, emp_us<span class="sc">$</span>company, <span class="at">FUN =</span> <span class="cf">function</span>(x) <span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="revenue-visualization" class="level2">
+<h2 class="anchored" data-anchor-id="revenue-visualization">Revenue Visualization</h2>
+<p>We can plot a raw visualization for revenue and green energy usage from top U.S companies.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>raw_vis <span class="ot">&lt;-</span> green_us <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> gp_pct,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> revenue.y,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="fu">factor</span>(year)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Green Energy share: Top 100 public companies"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Green Energy (%)"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Revenue in billions USD"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Year"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>()</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>raw_vis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -384,61 +389,109 @@ window.Quarto = {
 </div>
 </div>
 </section>
+</section>
 <section id="inference" class="level1">
 <h1>Inference</h1>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>all_clean <span class="ot">&lt;-</span> all_company <span class="sc">|&gt;</span> </span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">employees =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, employees)),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">annual_green_power_usage_k_wh =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, annual_green_power_usage_k_wh)),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">revenue_billions_usd =</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">","</span>, <span class="st">""</span>, revenue_billions_usd))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a> company_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue_billions_usd <span class="sc">~</span> employees <span class="sc">+</span> annual_green_power_usage_k_wh, all_clean)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">summary</span>(company_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = revenue_billions_usd ~ employees + annual_green_power_usage_k_wh, 
-    data = all_clean)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--17.007  -8.526  -2.123   5.912  27.372 
-
-Coefficients:
-                                Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)                    1.186e+01  3.487e+00   3.402  0.00225 ** 
-employees                      3.934e-04  4.911e-05   8.010  2.3e-08 ***
-annual_green_power_usage_k_wh -3.446e-09  3.450e-09  -0.999  0.32742    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 12.54 on 25 degrees of freedom
-  (1 observation deleted due to missingness)
-Multiple R-squared:  0.7287,    Adjusted R-squared:  0.707 
-F-statistic: 33.57 on 2 and 25 DF,  p-value: 8.297e-08</code></pre>
-</div>
-</div>
 <p>At the moment, utilizing the data at hand and interpreting the summary of the linear model.</p>
 <p>Ho: No relationship between company size and revenue growth in billions when holding annual green power usage. Ha: There is a relationship with company size and revenue growth in billions when holding others constant.</p>
 <p>The coeficient returned 3.93^4 which translates to a .0000394 increase in revenue growth in billions USD per 1 employee.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_clean, <span class="fu">aes</span>(<span class="at">x =</span> annual_green_power_usage_k_wh, <span class="at">y =</span> revenue_billions_usd)) <span class="sc">+</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"green"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"money"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">'lm'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rev_gp_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_revenue <span class="sc">~</span> gp_pct, emp_us)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rev_gp_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = mean_revenue ~ gp_pct, data = emp_us)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-172.10 -105.14  -63.33   18.06  534.41 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 216.3858    41.6178   5.199    2e-06 ***
+gp_pct       -0.4140     0.5123  -0.808    0.422    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 170.4 on 68 degrees of freedom
+  (168 observations deleted due to missingness)
+Multiple R-squared:  0.009511,  Adjusted R-squared:  -0.005055 
+F-statistic: 0.653 on 1 and 68 DF,  p-value: 0.4219</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>revenue_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_revenue <span class="sc">~</span> gp_pct <span class="sc">+</span> employees <span class="sc">+</span> industry.x, emp_us)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(revenue_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = mean_revenue ~ gp_pct + employees + industry.x, 
+    data = emp_us)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-233.107  -28.686   -5.133   26.474  218.456 
+
+Coefficients:
+                                            Estimate Std. Error t value
+(Intercept)                                8.432e+00  6.293e+01   0.134
+gp_pct                                     1.062e+00  4.723e-01   2.249
+employees                                  3.876e-04  4.585e-05   8.453
+industry.xBanking                         -3.784e+01  8.558e+01  -0.442
+industry.xConglomerates                   -5.549e+01  9.834e+01  -0.564
+industry.xConsumer Durables                7.916e+01  8.765e+01   0.903
+industry.xDiversified Financials           1.738e+01  7.367e+01   0.236
+industry.xDrugs &amp; Biotechnology           -3.878e+01  9.050e+01  -0.428
+industry.xFood, Drink &amp; Tobacco           -1.350e+02  1.050e+02  -1.286
+industry.xHousehold &amp; Personal Products   -4.772e+01  9.157e+01  -0.521
+industry.xInsurance                       -8.650e+01  1.022e+02  -0.847
+industry.xIT Software &amp; Services           7.718e+01  7.233e+01   1.067
+industry.xRetailing                       -7.281e+01  8.631e+01  -0.844
+industry.xSemiconductors                  -8.806e+01  1.290e+02  -0.682
+industry.xTechnology Hardware &amp; Equipment  8.050e+01  7.677e+01   1.049
+industry.xTransportation                  -1.570e+02  1.006e+02  -1.561
+                                          Pr(&gt;|t|)    
+(Intercept)                                 0.8939    
+gp_pct                                      0.0286 *  
+employees                                 1.84e-11 ***
+industry.xBanking                           0.6601    
+industry.xConglomerates                     0.5749    
+industry.xConsumer Durables                 0.3705    
+industry.xDiversified Financials            0.8144    
+industry.xDrugs &amp; Biotechnology             0.6700    
+industry.xFood, Drink &amp; Tobacco             0.2041    
+industry.xHousehold &amp; Personal Products     0.6044    
+industry.xInsurance                         0.4010    
+industry.xIT Software &amp; Services            0.2907    
+industry.xRetailing                         0.4026    
+industry.xSemiconductors                    0.4979    
+industry.xTechnology Hardware &amp; Equipment   0.2990    
+industry.xTransportation                    0.1245    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 107 on 54 degrees of freedom
+  (168 observations deleted due to missingness)
+Multiple R-squared:  0.6901,    Adjusted R-squared:  0.604 
+F-statistic: 8.016 on 15 and 54 DF,  p-value: 4.536e-09</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(emp_us, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> mean_revenue)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"green"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"money"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">'lm'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -456,7 +509,7 @@ F-statistic: 33.57 on 2 and 25 DF,  p-value: 8.297e-08</code></pre>
 <p>After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.</p>
 <p>Here’s the model equation.</p>
 <p><span class="math display">\[\begin{aligned}
-\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{size} + \beta_2 \text{sector} + \beta_3 \text{credit} + \varepsilon
+\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{employee} + \beta_2 \text{industry} + \beta_3 \text{gppct} + \varepsilon
 \end{aligned}\]</span></p>
 </section>
 </section>

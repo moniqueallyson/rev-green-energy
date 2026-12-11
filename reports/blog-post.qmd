@@ -147,8 +147,9 @@ green_us <- ghg_rev |>
 # Merge employees
 emp_us <- left_join(green_us, employees, join_by(company)) |> 
   select(-industry.y, revenue, net_income, country.y) |> 
-  mutate(mean_revenue = mean(c(emp_us$revenue.x, emp_us$revenue, emp_us$revenue.y), na.rm = TRUE),
-  year = as.numeric(year))
+  mutate(year = as.numeric(year))
+
+emp_us$mean_revenue <- ave(emp_us$revenue, emp_us$company, FUN = function(x) mean(x, na.rm = TRUE))
 
 ```
 
@@ -197,46 +198,12 @@ summary(revenue_lm)
 ```
 ```{r}
 
-ggplot(green_us, aes(x = gp_pct, y = revenue.y)) +
+ggplot(emp_us, aes(x = gp_pct, y = mean_revenue)) +
   labs(
     x = "green",
     y = "money",
   ) +
     geom_smooth(method = 'lm')
-```
-
-```{r}
-tibble_1 <- tibble(
-  model = c("Without", "With"),
-  slope = c(
-    coef(revenue_lm)["gp_pct"],
-    coef(revenue_lm)["(intercept)"]
-  ))
- tibble_1
-```
-
-```{r}
-
-betas_without <- coef(revenue_lm)
-
-ggplot(emp_us, aes(x = gp_pct, y = mean_revenue)) +
-  geom_point(alpha = 0.5) +
-  geom_abline(
-    intercept = betas_without["(Intercept)"],
-    slope = betas_without["gp_pct"],
-    linewidth = 1
-  ) +
-  # Model with area: one line per area
-  geom_abline(
-    aes(intercept = intercept, slope = slope, color = area),
-    data = tibble_1,
-    linewidth = 1
-  ) +
-  labs(
-    x = "%",
-    y = "$",
-    color = "Year"
-  )
 ```
 
 The hypothesis is as stated:
