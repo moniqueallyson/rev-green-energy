@@ -35,7 +35,7 @@ execute:
 
 Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions to adhere to environmental policies and social pressure stemming from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.
 
-The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and  an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
+The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and  an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically Apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
 
 ## What is a Scope?
 
@@ -56,42 +56,41 @@ The image is a visual representation of a company and their indirect and direct 
 
 # Question
 
-
+**Statiscal Question:** 
 
 ### DAG
 
-A Directed Acyclic Graph (DAG) has been produced using `mermaid` to view potential casual effects. A few variables include response, predictor, collider, and confounder.
+A Directed Acyclic Graph (DAG) has been produced using `mermaid` to view potential casual effects. A few variables include a response, predictor, collider, and confounder that pertain to answering the statistical question whether there is an association between green energy shares and revenue.
 
 ```{mermaid}
+---
+ title: "Causal Diagram: Effects on Revenue for Top U.S. Companies"
+---
 flowchart LR
 
-  x1((Green Energy Adoption >50%))
-  y((Revenue Growth %))
+  x1((Green Energy Shares >50%))
+  y((Total Revenue))
   x2([Industry])
   x3([Company Size by Employees])
-  x4([Tax Credit])
-  x5>Consumer Opinion]
-%%   x6[Prior Revenue Growth]
+  x4>Consumer Opinion]
+
   
   x1 --> y
   x2 --> x1
   x2 --> y
   x3 --> y
   x3 --> x1
-  x4 -->x1
-  x4 -->y
-  x1 --> x5
-  y --> x5
-%%   x6 --> x1
+  x1 --> x4
+  y --> x4
+
 ```
 
 **Confounder:**
 
-Including the confounders these will return the coefficients within an unbiased estimate of its causal effect between the predictor and the response.
+Including the confounders these will return the coefficients within an unbiased estimate the association between the predictor and the response.
 
 1. **Company size**: Larger companies, defined by the number of employees, may afford investing in new renewable energy infrastructure more so than smaller companies. These larger companies then have higher market value and financial abilities capable of generating larger revenue.
 2. **Industry**: Comparing companies from different industries are likely to afford the green energy transition and these can be considered more viable industries that are profitable within the current market condition, like the age of technology or entertainment.
-3. **Tax credit**: Those who can afford tax credit may have higher revenue?
 
 **Collider:**
 
@@ -99,106 +98,87 @@ Only one collider has been identified with the included vairables, where both th
 
 1. **Consumer opinion**: and including this can open a backdoor path.
 
-
 # Data
 
-Before the analysis can be conducted, the libraries must be loaded along with th necessary data cleaned and combined through `left_join()`.
+The data was acquired through numerous websites by searching through top public U.S. companies' revenue, employees, green energy usage, and greenhouse gas emissions (Scope 1 through 3) to include a thorough analysis with as many influencing factors and variables. These datasets were cleaned and combined to represent data over differet periods of time, though the main analysis spans from 2020 to 2024.
+
+| Dataset | Description | Source | # of Companies
+|------------------------|------------------------|------------------------|
+| Total Revenue by Company Top 250 | Comes from SEC EDGAR dataset with data from 2015 to 2026| [Pyzia](https://www.pyzia.app/indicators/total-revenue/2017) | 1,000 + |
+| Biggest Employers in the U.S 2026 | A list of the biggest employeers in the United States| [Financecharts](https://www.financecharts.com/screener/biggest-private-employers-country-us) | 200 |
+| green | from 2020 to 2024| [EPA](https://19january2021snapshot.epa.gov/greenpower/green-power-partnership-fortune-500r-partners-list_.html) | 147 |
+| ghg | from 20-22 | [Public profit and emission database](https://docs.google.com/spreadsheets/d/19MQbZbrCu4HpAWe6NU92CioYQ7KE8FvD9vl-r9qSjJg/edit?gid=1986052149#gid=1986052149) | 295 |
+
+
 ```{r}
 # Load libraries
 library(tidyverse)
 library(plotly)
 library(janitor)
 theme_set(theme_bw())
-
-# Read in csv files
-gdp <- read.csv("data/revenue_data_gdp.csv")
-
-emissions <- read.csv("data/ghg_emissions.csv")
-
-green <- read.csv("data/green.csv")
-
-employees <- read.csv("data/employees.csv")
-
-# Clean names
-green_clean <- clean_names(green)
-
-gdp_clean <- clean_names(gdp)
-
-emissions_clean <- clean_names(emissions)
-
-employees_clean <- clean_names(employees)
-
-# Join green energy df with employees
-company_joined <- left_join(green_clean, employees_clean, join_by(company))
-
-company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
-
-all_company <- left_join(company_joined, company_combined, join_by(company))
-
-# filter by year
-company_26 <- all_company |> 
-    filter(year == "2026")
-
-company_24 <- all_company |> 
-    filter(year == "2024")
 ```
 
-Preliminary visuals of scope 1 and scope 2 with company's revenue.
 ```{r}
-company_billions <- all_company |> 
-    mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
-    ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+# Load data
+ghg <- read_csv("outputs/ghg20_22.csv")
+green <- read_csv("outputs/green20_24.csv")
+revenue <- read_csv("outputs/revenue15_26.csv")
+rev_green <- read_csv("outputs/green_rev20_24.csv")
+employees <- read_csv("outputs/employees_26.csv")
+```
+
+## Filter U.S. Public Companies
+```{r}
+# Join ghg
+
+ghg_rev <- left_join(ghg, rev_green, join_by(company, year)) |> 
+  select(-industry.y) |> 
+  rename(industry = industry.x)
+
+# Filter for US companies
+green_us <- ghg_rev |>
+  filter(country == "United States") |> 
+  group_by(company) |> 
+  ungroup() |> 
+  mutate(industry = as.factor(industry),
+  gp_resources = as.factor(gp_resources)
+  )
+
+# Merge employees
+emp_us <- left_join(green_us, employees, join_by(company)) |> 
+  select(-industry.y, revenue, net_income, country.y) |> 
+  mutate(mean_revenue = mean(c(emp_us$revenue.x, emp_us$revenue, emp_us$revenue.y), na.rm = TRUE),
+  year = as.numeric(year))
+
+```
+
+## Revenue Visualization
+
+We can plot a raw visualization for revenue and green energy usage from top U.S companies.
+
+
+```{r}
+
+raw_vis <- green_us |> 
+ggplot(aes(
+        x = gp_pct,
+        y = revenue.y,
+        color = factor(year)
+    )) +
     labs(
-        title = "Scope 1: Direct Carbon Emissions",
-        x = "CO2 Emissions (thousands Mega tonnes)",
-        y = "Revenue in billions USD"
+        title = "Green Energy share: Top 100 public companies",
+        x = "Green Energy (%)",
+        y = "Revenue in billions USD",
+        color = "Year"
     ) +
         geom_point()
-company_billions
-```
+raw_vis
 
-```{r}
-company_billions_2 <- all_company |> 
-    mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
-    ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
-    labs(
-        title = "Scope 2: Inirect Carbon Emissions",
-        x = "CO2 Emissions (thousands Mega tonnes)",
-        y = "Revenue in billions USD"
-    ) +
-        geom_point()
-company_billions_2
-```
-
-```{r}
-company_employees <- all_company |> 
-    ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
-        labs(
-        title = "Employees per Revenue in Billions",
-        x = "evenue in billions USD",
-        y = "REmployee count in thousands",
-        color = "Industry"
-    ) +
-        geom_point()
-company_employees
 ```
 
 # Inference
 
 
-```{r}
-all_clean <- all_company |> 
-    mutate(
-        employees = as.numeric(gsub(",", "", employees)),
-        annual_green_power_usage_k_wh = as.numeric(gsub(",", "", annual_green_power_usage_k_wh)),
-        revenue_billions_usd = as.numeric(gsub(",", "", revenue_billions_usd))
-    )
-```
-
-```{r}
- company_lm <- lm(revenue_billions_usd ~ employees + annual_green_power_usage_k_wh, all_clean)
- summary(company_lm)
-```
 
 At the moment, utilizing the data at hand and interpreting the summary of the linear model.
 
@@ -207,10 +187,17 @@ Ha: There is a relationship with company size and revenue growth in billions whe
 
 The coeficient returned 3.93^4 which translates to a .0000394 increase in revenue growth in billions USD per 1 employee.
 
-
+```{r}
+rev_gp_lm <- lm(mean_revenue ~ gp_pct, emp_us)
+summary(rev_gp_lm)
+```
+```{r}
+revenue_lm <- lm(mean_revenue ~ gp_pct + employees + industry.x, emp_us)
+summary(revenue_lm)
+```
 ```{r}
 
-ggplot(all_clean, aes(x = annual_green_power_usage_k_wh, y = revenue_billions_usd)) +
+ggplot(green_us, aes(x = gp_pct, y = revenue.y)) +
   labs(
     x = "green",
     y = "money",
@@ -218,6 +205,39 @@ ggplot(all_clean, aes(x = annual_green_power_usage_k_wh, y = revenue_billions_us
     geom_smooth(method = 'lm')
 ```
 
+```{r}
+tibble_1 <- tibble(
+  model = c("Without", "With"),
+  slope = c(
+    coef(revenue_lm)["gp_pct"],
+    coef(revenue_lm)["(intercept)"]
+  ))
+ tibble_1
+```
+
+```{r}
+
+betas_without <- coef(revenue_lm)
+
+ggplot(emp_us, aes(x = gp_pct, y = mean_revenue)) +
+  geom_point(alpha = 0.5) +
+  geom_abline(
+    intercept = betas_without["(Intercept)"],
+    slope = betas_without["gp_pct"],
+    linewidth = 1
+  ) +
+  # Model with area: one line per area
+  geom_abline(
+    aes(intercept = intercept, slope = slope, color = area),
+    data = tibble_1,
+    linewidth = 1
+  ) +
+  labs(
+    x = "%",
+    y = "$",
+    color = "Year"
+  )
+```
 
 The hypothesis is as stated:
 
@@ -235,7 +255,7 @@ After learning generalized linear model, the project would benefit in following 
 Here's the model equation.
 
 $$\begin{aligned}
-\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{size} + \beta_2 \text{sector} + \beta_3 \text{credit} + \varepsilon
+\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{employee} + \beta_2 \text{industry} + \beta_3 \text{gppct} + \varepsilon
 \end{aligned}$$
 
 # Future Direction
