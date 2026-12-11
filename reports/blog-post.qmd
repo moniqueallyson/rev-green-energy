@@ -33,9 +33,9 @@ execute:
 
 # Background 
 
-Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions to adhere to environmental policies and social pressure stemming from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.
+Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions and adhere to environmental policies, as well as societal pressure from conscious consumers (REI 2025). Companies on a global scale are committing and transitioning to green, or renewable, energy, and steering from the traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies as solutions may differ between sectors and across regions.
 
-The purpose of this analysis is to discover a relationship. between top public companies in the U.S. with at least 50% shares of renewable energy and  an increase in revenue growth since the adoption. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically Apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
+The purpose of this analysis is to investigate the association between top public companies in the U.S. with at least 50% shares of renewable energy and their revenue growth. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically Apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
 
 ## What is a Scope?
 
@@ -127,13 +127,13 @@ rev_green <- read_csv("outputs/green_rev20_24.csv")
 employees <- read_csv("outputs/employees_26.csv")
 ```
 
-## Filter U.S. Public Companies
+### U.S. Public Companies - Revenue, GHG, Employees, and Green Energy
 ```{r}
 # Join ghg
-
 ghg_rev <- left_join(ghg, rev_green, join_by(company, year)) |> 
-  select(-industry.y) |> 
-  rename(industry = industry.x)
+  rename(industry = industry.x, revenue = revenue.x) |>
+  mutate(revenue = parse_number(as.character(revenue))/10000) |> 
+    select(-industry.y)
 
 # Filter for US companies
 green_us <- ghg_rev |>
@@ -142,45 +142,129 @@ green_us <- ghg_rev |>
   ungroup() |> 
   mutate(industry = as.factor(industry),
   gp_resources = as.factor(gp_resources)
-  )
+  ) |> 
+    select(-revenue.y)
 
 # Merge employees
-emp_us <- left_join(green_us, employees, join_by(company)) |> 
-  select(-industry.y, revenue, net_income, country.y) |> 
-  mutate(year = as.numeric(year))
+all_us <- green_us |> 
+  left_join(select(employees, company, employees, emp_revenue = revenue), join_by(company)) |>
+  mutate(year = as.numeric(year)) 
 
-emp_us$mean_revenue <- ave(emp_us$revenue, emp_us$company, FUN = function(x) mean(x, na.rm = TRUE))
-
+# Pivot wider for company and revenue only
+us_company <- all_us |>
+  group_by(company, year) |>
+  summarise(revenue = mean(revenue, na.rm = TRUE), .groups = "drop") |> 
+  pivot_wider(
+    names_from = year,
+    values_from = revenue
+  )
 ```
 
-## Revenue Visualization
-
-We can plot a raw visualization for revenue and green energy usage from top U.S companies.
-
+### Revenue Growth per U.S company
 
 ```{r}
+# Remove duplicates
+revenue <- revenue |>
+  filter(!(company == "Hertz Corporation" & year == 2015 & rank == 306))
 
-raw_vis <- green_us |> 
-ggplot(aes(
-        x = gp_pct,
-        y = revenue.y,
-        color = factor(year)
-    )) +
+# Revenue growth US companies from 2015 to 2026
+revenue_growth <- revenue |>
+  filter(company %in% green$company) |> 
+  mutate(year = as.numeric(year),
+  revenue = as.numeric(str_remove_all(revenue, "[$,B ]"))) |> # Remove B for billions
+  select(company, year, revenue) |> 
+  arrange(company, year) |>
+  group_by(company) |>
+  mutate(
+    revenue_growth = (revenue - lag(revenue))/ lag(revenue) * 100,
+    revenue_growth = ifelse(year - lag(year) == 1, revenue_growth, NA)) |> 
+      ungroup()
+
+# Join to green
+green_growth <- revenue_growth |> 
+  inner_join(green, revenue_growth, by = c("company", "year")) |> 
+  mutate(gp_pct = parse_number(gp_pct),
+  green_power = green_power / 10000000)|> 
+  filter(!is.na(revenue_growth)) # Exclude any Na from rev growth
+```
+
+
+### Revenue Growth Visualization
+
+We can visualize revenue growth and green energy usage from top U.S companies.
+
+```{r}
+#| fig-cap: U.S Companies GP Share and revenue growth from 2020 to 2024
+ggplot(green_growth, aes(x = gp_pct, y = revenue_growth, color = factor(year))) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+    scale_x_log10() +
     labs(
-        title = "Green Energy share: Top 100 public companies",
-        x = "Green Energy (%)",
-        y = "Revenue in billions USD",
-        color = "Year"
-    ) +
-        geom_point()
-raw_vis
+        title = "U.S. Companies GP Shares % and Revenue Growth",
+        x = "GP % of Total Electricity Use",
+        y = "Revenue (Billions USD)",
+        color = "Year",
+        caption = "Source: EPA Green Power Partnership Fortune 500 Partner List"
+    ) 
+```
 
+```{r}
+#| fig-cap: U.S. companies Green Power Annual Usage (KwH in billions) compared to revenue growth (Billions USD)
+ggplot(green_growth, aes(x = green_power, y = revenue, color = factor(year))) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+        title = "EPA U.S Partnership Fortune 500 Annual Green Power Usage and Revenue Growth",
+        x = "Annual Green Power Usage (KWh in billions)",
+        y = "Revenue (Billions USD)",
+        color = "Year",
+        caption = "Source: EPA Green Power Partnership Fortune 500 Partner List"
+    ) 
+```
+
+Plotting raw visualization of a company's size to their revenue shows an upward trend, which confirms the importance of adding it to the statistical model.
+
+```{r}
+#| fig-cap: Last Twelve Months Revenue and Current Employees for U.S. Companies in 2026
+# Company size vs revenue
+ggplot(all_us, aes(x = employees, y = emp_revenue, color = factor(year))) +
+  geom_point() +
+  scale_x_log10() +
+  scale_y_log10() +
+  geom_smooth(method = "lm") +
+  labs(
+        title = "Employees and Last Twelve Month Revenue for Top U.S Companies in 2026",
+        x = "Employees Count",
+        y = "Last Twelve Months Revenue (Billions USD)",
+        color = "Year",
+        caption = "Source: Finance Chart: Biggest Employers in the U.S."
+    ) 
+```
+
+```{r}
+#| fig-cap: U.S companies above or below the 50% threshold of GP shares
+# Create threshold for 50%  GP shares in US companies
+gp_50 <- all_us |>
+  filter(!is.na(gp_pct), gp_pct <= 100) |>
+  group_by(company) |>
+  summarise(gp_pct = mean(gp_pct, na.rm = TRUE)) |>
+  mutate(threshold = ifelse(gp_pct > 50, ">50% GP Shares", "<50% GP Shares"))
+# Plot it
+ggplot(gp_50, aes(x = gp_pct, y = reorder(company, gp_pct), fill = threshold)) +
+  geom_col() +
+  geom_vline(xintercept = 50, linetype = "dashed") +
+  labs(title = "Green Energy Share (%) across U.S Companies",
+       x = "GP % of Total Electricity Use",
+       y = NULL,
+       fill = NULL)
 ```
 
 # Inference
 
 
+```{r}
 
+```
 At the moment, utilizing the data at hand and interpreting the summary of the linear model.
 
 Ho: No relationship between company size and revenue growth in billions when holding annual green power usage.
@@ -189,21 +273,12 @@ Ha: There is a relationship with company size and revenue growth in billions whe
 The coeficient returned 3.93^4 which translates to a .0000394 increase in revenue growth in billions USD per 1 employee.
 
 ```{r}
-rev_gp_lm <- lm(mean_revenue ~ gp_pct, emp_us)
+rev_gp_lm <- lm(revenue ~ gp_pct, all_us)
 summary(rev_gp_lm)
 ```
 ```{r}
-revenue_lm <- lm(mean_revenue ~ gp_pct + employees + industry.x, emp_us)
+revenue_lm <- lm(revenue ~ gp_pct + employees + industry, all_us)
 summary(revenue_lm)
-```
-```{r}
-
-ggplot(emp_us, aes(x = gp_pct, y = mean_revenue)) +
-  labs(
-    x = "green",
-    y = "money",
-  ) +
-    geom_smooth(method = 'lm')
 ```
 
 The hypothesis is as stated:
@@ -227,14 +302,9 @@ $$\begin{aligned}
 
 # Future Direction
 
-Companies can invest in retraining employees in the energy sector to transfer their skills from fossil fuel to green energy avoiding the estimated job loss that would occur when renewable energy becomes the primary energy source.
+A large concern for workers is job loss for any industry. With the rise of renewable energies, many jobs are being cut and leaving thousands without income. A redirection that can minimize this can come from companies investing in retraining employees in the energy sector and transfer their skills from fossil fuel to green energy. This could avoid the estimated job loss that would occur when renewable energy becomes the primary energy source.
 
-A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry.
-
-# Questions for feedback
-
-
-Where should I look for relevant data if I can't access certain ones that require an API key?
+A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry and the company name. Besides the data acquisition being manual, there needs to be further investigations using revenue from companies prior to their use of green energy and account for the company size since over years they could generate more money independent from the energy type used. 
 
 
 # References

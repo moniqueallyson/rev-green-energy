@@ -199,13 +199,16 @@ revenue_data$revenue_2016 <- revenue_data$revenue_2016 |>
     rename(revenue = Revenue)
 
 revenue_clean <- bind_rows(revenue_data, .id = "year") |> 
-  mutate(year = str_remove(year, "^revenue_")) |>
+  mutate(year = str_remove(year, "^revenue_"),
+revenue = as.numeric(str_remove_all(revenue, "[$,B ]"))
+) |>
   janitor::clean_names()
 
 
 # Green clean df contain the neatest company names
 green_clean <- green_clean |>
-  mutate(company = sub(" / .*", "", company)) #  delete slashes and all after it
+  mutate(company = sub(" / .*", "", company),
+gp_pct = parse_number(gp_pct)) 
 
 green_key <- green_clean |>
   mutate(match = match_name(company)) |>

@@ -1,77 +1,386 @@
 ```{r}
-# Load libraries
+Load libraries
 library(tidyverse)
 library(plotly)
 library(janitor)
 theme_set(theme_bw())
 
 # Read in csv files
-gdp <- read.csv("data/revenue_data_gdp.csv")
+# gdp <- read.csv("data/revenue_data_gdp.csv")
 
-emissions <- read.csv("data/ghg_emissions.csv")
-green <- read.csv("data/green.csv")
-employees <- read.csv("data/employees.csv")
+# emissions <- read.csv("data/ghg_emissions.csv")
+# green <- read.csv("data/green.csv")
+# employees <- read.csv("data/employees.csv")
 
-green_clean <- clean_names(green)
-gdp_clean <- clean_names(gdp)
-emissions_clean <- clean_names(emissions)
-employees_clean <- clean_names(employees)
+# green_clean <- clean_names(green)
+# gdp_clean <- clean_names(gdp)
+# emissions_clean <- clean_names(emissions)
+# employees_clean <- clean_names(employees)
 ```
 
+```{r}
+# Load libraries
+# library(tidyverse)
+# library(plotly)
+# library(janitor)
+# theme_set(theme_bw())
+
+# # Read in csv files
+# gdp <- read.csv("data/revenue_data_gdp.csv")
+
+# emissions <- read.csv("data/ghg_emissions.csv")
+
+# green <- read.csv("data/green.csv")
+
+# employees <- read.csv("data/employees.csv")
+
+# # Clean names
+# green_clean <- clean_names(green)
+
+# gdp_clean <- clean_names(gdp)
+
+# emissions_clean <- clean_names(emissions)
+
+# employees_clean <- clean_names(employees)
+
+# # Join green energy df with employees
+# company_joined <- left_join(green_clean, employees_clean, join_by(company))
+
+# company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
+
+# all_company <- left_join(company_joined, company_combined, join_by(company))
+
+# # filter by year
+# company_26 <- all_company |> 
+#     filter(year == "2026")
+
+# company_24 <- all_company |> 
+#     filter(year == "2024")
+```
+
+Preliminary visuals of scope 1 and scope 2 with company's revenue.
+```{r}
+# company_billions <- all_company |> 
+#     mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
+#     ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+#     labs(
+#         title = "Scope 1: Direct Carbon Emissions",
+#         x = "CO2 Emissions (thousands Mega tonnes)",
+#         y = "Revenue in billions USD"
+#     ) +
+#         geom_point()
+# company_billions
+```
+
+```{r}
+# company_billions_2 <- all_company |> 
+#     mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
+#     ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
+#     labs(
+#         title = "Scope 2: Inirect Carbon Emissions",
+#         x = "CO2 Emissions (thousands Mega tonnes)",
+#         y = "Revenue in billions USD"
+#     ) +
+#         geom_point()
+# company_billions_2
+```
+
+```{r}
+# company_employees <- all_company |> 
+#     ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
+#         labs(
+#         title = "Employees per Revenue in Billions",
+#         x = "evenue in billions USD",
+#         y = "REmployee count in thousands",
+#         color = "Industry"
+#     ) +
+#         geom_point()
+# company_employees
+```
 ```{r}
 # Join green energy df with employees
-company_joined <- left_join(green_clean, employees_clean, join_by(company))
+# company_joined <- left_join(green_clean, employees_clean, join_by(company))
 
-company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
+# company_combined <- left_join(gdp_clean, emissions_clean, join_by(company, year))
 
-all_company <- left_join(company_joined, company_combined, join_by(company)) 
+# all_company <- left_join(company_joined, company_combined, join_by(company)) 
+```
+
+```{r}
+# company_billions <- all_company |> 
+#     mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
+#     ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+#     labs(
+#         title = "Scope 1: Direct Carbon Emissions",
+#         x = "CO2 Emissions (thousands Mega tonnes)",
+#         y = "Revenue in billions USD"
+#     ) +
+#         geom_point()
+# company_billions
+```
+```{r}
+# company_billions_2 <- all_company |> 
+#     mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
+#     ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
+#     labs(
+#         title = "Scope 2: Inirect Carbon Emissions",
+#         x = "CO2 Emissions (thousands Mega tonnes)",
+#         y = "Revenue in billions USD"
+#     ) +
+#         geom_point()
+# company_billions_2
+```
+```{r}
+# company_employees <- all_company |> 
+#     ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
+#     labs(
+#         title = "Employeees",
+#         x = "employees",
+#         y = "Revenue in billions USD"
+#     ) +
+#         geom_point()
+# company_employees
+```
+```{r}
+# all_company <- all_company |> 
+#     mutate(
+#         green_count = str_count(
+#             green_power_resources, ","
+#         ) + 1
+#     )
+```
+
+```{r}
+# all_clean <- all_company |> 
+#     mutate(
+#         employees = as.numeric(gsub(",", "", employees)),
+#         annual_green_power_usage_k_wh = as.numeric(gsub(",", "", annual_green_power_usage_k_wh)),
+#         revenue_billions_usd = as.numeric(gsub(",", "", revenue_billions_usd))
+#     )
+```
+
+```{r}
+#  company_lm <- lm(revenue_billions_usd ~ employees + annual_green_power_usage_k_wh, all_clean)
+#  summary(company_lm)
+```
+
+```{r}
+
+
+
+
+            # df$my_col <- gsub(" ", "", df$my_col)
+
+
+```
+
+```{r}
+countries <- ghg_clean |>
+  filter(country != "") |>
+  distinct(company, country) |>
+  distinct(company, .keep_all = TRUE)
+
+ghg_clean <- ghg_clean |>
+  select(-country) |>
+  left_join(countries, by = "company")
+
+industries <- ghg_clean |>
+  filter(year == "2020", industry != "") |>
+  distinct(company, industry_2020 = industry) |>
+  distinct(company, .keep_all = TRUE)
+
+ghg_clean <- ghg_clean |>
+  left_join(industries, by = "company") |>
+  mutate(
+    industry = coalesce(as.character(industry_2020), as.factor(industry)),
+    industry = as.factor(na_if(industry, ""))
+  ) |>
+  select(-industry_2020)
+```
+
+# Create and clean United States GHG
+```{r}
+# Filter for US companies
+ghg_us <- ghg_df |>
+  filter(country == "United States")
+
+ghg_us3 <- ghg_df |>
+  filter(country == "United States") |> 
+  group_by(company) |> 
+  filter(n_distinct(year) == 3) |> # for all three years
+  ungroup()
+```
+
+-----
+# Verify 
+```{r}
+# #  Create key to make company names consistent
+#     str_to_lower() |>
+#     str_replace(".*\\(alphabet\\).*", "alphabet") |>
+#     str_remove("\\.com\\b") |>
+#     str_remove_all("\\(.*?\\)|[.,]") |>
+#     str_remove_all("\\b(inc|corporation|corp|company|co|llc|ltd|plc|se)\\b") |>
+#     str_squish() |>
+#     str_remove("^the ") |>
+#     str_remove_all(" ")
+## change these names
+# green_clean |>
+#   mutate(
+#     year = str_remove(id, "green_"),
+#     green_pct = parse_number(coalesce(
+#       as.character(GP...of.Total.Electricity.Use))
+#   ) |>
+#   select(ear, green_pct) |>
+#   distinct(year, .keep_all = TRUE)
+```
+
+```{r}
+# green_ghg_us |>
+#filter(country == "US") |> 
+#   group_by(year) |>
+#   summarise(median_revenue = median(revenue, na.rm = TRUE),
+#             median_green = median(green_pct, na.rm = TRUE))
 ```
 
 
 ```{r}
-company_billions <- all_company |> 
-    mutate(scope_1_small = scope_1_direct_emissions_mt_co2e / 1000) |>
-    ggplot(aes(revenue_billions_usd, scope_1_small, color = year)) +
+company_billions <- green_ghg_us |> 
+    ggplot(aes(scope1, revenue, color = year)) +
     labs(
         title = "Scope 1: Direct Carbon Emissions",
-        x = "CO2 Emissions (thousands Mega tonnes)",
-        y = "Revenue in billions USD"
+        x = "CO2 Emissions (find units)",
+        y = "Revenue (find units)"
     ) +
         geom_point()
 company_billions
 ```
 
 ```{r}
-company_billions_2 <- all_company |> 
-    mutate(scope_2_small = scope_2_indirect_emissions_mt_co2e / 1000) |>
-    ggplot(aes(revenue_billions_usd, scope_2_small, color = year)) +
+company_billionss <- green_ghg_us |> 
+    ggplot(aes(green_pct, revenue, color = year)) +
     labs(
-        title = "Scope 2: Inirect Carbon Emissions",
-        x = "CO2 Emissions (thousands Mega tonnes)",
-        y = "Revenue in billions USD"
+        title = "Scope 1: Direct Carbon Emissions",
+        x = "CO2 Emissions (find units)",
+        y = "Revenue (find units)"
     ) +
         geom_point()
-company_billions_2
+company_billionss
 ```
 
 ```{r}
-company_employees <- all_company |> 
-    ggplot(aes(revenue_billions_usd, employees, color = industry.x)) +
-    labs(
-        title = "Employeees",
-        x = "employees",
-        y = "Revenue in billions USD"
-    ) +
-        geom_point()
-company_employees
+us_rev_ghg2 <- employees |>
+  full_join(green_ghg_us, by = "company")
+```
+```{r}
+ company_lm <- lm(revenue.x ~ employees + green_pct, us_rev_ghg)
+ summary(company_lm)
+```
+```{r}
+ggplot(us_rev_ghg, aes(x = green_pct, y = revenue.x)) +
+  labs(
+    x = "green",
+    y = "money",
+  ) +
+    geom_smooth(method = 'lm')
+```
+
+```{r}
+ green_lm <- lm(revenue.x ~ employees + green_pct + scope12, us_rev_ghg)
+ summary(green_lm)
+```
+```{r}
+ggplot(us_rev_ghg, aes(x = green_pct, y = revenue.x)) +
+  labs(
+    x = "green",
+    y = "money",
+  ) +
+    geom_smooth(method = 'lm')
 ```
 
 
 ```{r}
-all_company <- all_company |> 
-    mutate(
-        green_count = str_count(
-            green_power_resources, ","
-        ) + 1
+analysis <- ghg_us |>
+  mutate(key = make_key(company)) |>
+  inner_join(green_clean, by = c("key", "year")) |>
+  left_join(select(employees_clean, key, employees), by = "key") |>
+  mutate(green_50 = green_pct > 50,
+         log_rev  = log(revenue),
+         log_s12  = log(scope12)) |>
+  filter(!is.na(revenue), !is.na(green_pct))
+
+nrow(analysis); n_distinct(analysis$key)
+```
+
+
+
+```{r}
+# Used only for comparing names
+match_name <- function(x) {
+  clean_name(x) |>
+    replace_values(
+      "amd" ~ "advanced micro devices",
+      "bd" ~ "becton dickinson",
+      "carmax auto superstores" ~ "carmax",
+      "davita kidney care" ~ "davita",
+      "dell" ~ "dell technologies",
+      "estée lauder" ~ "estee lauder",
+      "hartford financial services" ~ "hartford insurance",
+      "jacobs engineering" ~ "jacobs solutions",
+      c("j", "jm smucker") ~ "j m smucker",
+      "johnson controls" ~ "johnson controls international",
+      "kohls department stores" ~ "kohls",
+      "pnc bank national association" ~ "pnc financial services",
+      "starbucks coffee" ~ "starbucks"
     )
+}
+
+green_clean <- green_clean |> filter(!str_detect(company, " / "))
+
+green_key <- green_clean |>
+  mutate(match = match_name(company)) |>
+  distinct(match, green_name = company) |>
+  distinct(match, .keep_all = TRUE)
+
+# Swap in the green spelling wherever there's a match
+use_green_names <- function(df) {
+  df |>
+    mutate(match = match_name(company)) |>
+    left_join(green_key, by = "match") |>
+    mutate(company = coalesce(green_name, company)) |>
+    select(-match, -green_name)
+}
+# test function
+green_clean   <- use_green_names(green_clean)
+```
+
+```{r}
+# Pivot wider for company and revenue only
+us_company <- emp_us |>
+  group_by(company, year) |>
+  summarise(revenue = mean(revenue, na.rm = TRUE), .groups = "drop") |> 
+  pivot_wider(
+    names_from = year,
+    values_from = revenue
+  )
+```
+
+
+
+```{r}
+# Use green and revenue to join
+all_us <- green_us |> 
+  left_join(select(employees, company, employees, emp_revenue = revenue), join_by(company)) |>
+  mutate(year = as.numeric(year)) 
+```
+
+```{r}
+ggplot(emp_us, aes(x = gp_pct, y = revenue)) +
+  geom_point(aes(color = industry)) +
+  geom_smooth(method = "lm") +
+  scale_x_log10()
+  labs(
+     title = "Green Percentage by Industry Type",
+        x = "Green Percentage",
+        y = "Billions in USD",
+  )
 ```
