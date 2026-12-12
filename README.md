@@ -15,7 +15,9 @@ This repository contains the materials for the [Final Project](https://eds-222-s
 
  # Background
 
-Top public companies aquired billions in revenue and are seeking solutions to minimize their carbon emissions in order to adhere to environmental policies and continue making profit. In comparision, an average individual's emissions are minimal. Company ransitions may vary when transitiong from non-renewable energy to renewable energy depending on local coordination with energy providers and policymakers. The analysis for this is to find a positive correlation between companies in the U.S. increasing revenue growth with green energy adoption of 50% shares or more. As of 2026, large public companies like FAANG (Facebook, now Meta, Apple, Amazon, and Googlde) have been emerging leaders in the adoption of green energy.
+Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions and adhere to environmental policies, as well as societal pressure from conscious consumers (REI 2025). Companies on a global scale are committing to and transitioning to green, or renewable, energy, and steering away from traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies, as solutions may differ between sectors and across regions.
+
+The purpose of this analysis is to investigate the association between top public companies in the U.S. with at least 50% shares of renewable energy and their revenue growth. As of 2026, large public companies like FAANG (Facebook or *Meta*, Apple, Amazon, and Google) have been committing to be carbon neutral by 2030, specifically Apple, across their supply chain and products categorized as a Scope 3 set by Greenhouse Gas protocols (Apple Newsroom 2020).
 
 
  # Repository structure
@@ -53,11 +55,17 @@ The `blog-post.qmd` hosts the entirety of the analysis. The `scratch` folder hos
 
  # Data
 
- The data is not included, but can be found [here](https://docs.google.com/spreadsheets/d/15gJIm1T7x-wzhQlHjp4cBOVwXJJOORfB6DpMnTWYvTs/edit?usp=sharing). The data was compiled from different websites.
+ The raw data is not included in this repository, but can be found in my personal Google Sheet [here](https://docs.google.com/spreadsheets/d/15gJIm1T7x-wzhQlHjp4cBOVwXJJOORfB6DpMnTWYvTs/edit?usp=sharing). The data was compiled from different websites and is uncleaned.
+
+ For the clean data, you can access it through the `outputs` folder. There are four datasets that were cleaned, with a pair combined as well.
 
  For the green energy, it was recieved from EPA's Green Power Partnership National Top 100 accessed [here](https://www.epa.gov/greenpower/green-power-partnership-national-top-100).
 
  For the company size (number of employees) the data was retrieved [here](https://www.financecharts.com/screener/biggest-private-employers-country-us).
+
+ For revenue, it was retreived from Pyzia[here](https://www.pyzia.app/indicators/total-revenue/2017). This dataset comes from SEC EDGAR dataset.
+
+ For GHG, acquire it from this Google Sheet [here](https://docs.google.com/spreadsheets/d/19MQbZbrCu4HpAWe6NU92CioYQ7KE8FvD9vl-r9qSjJg/edit?gid=1986052149#gid=1986052149), last accessed December 11, 2026.
 
 
 # Author and Contributers
@@ -70,6 +78,14 @@ The `blog-post.qmd` hosts the entirety of the analysis. The `scratch` folder hos
 
  # References
 
-Biggest employers in the US for oct 2026. (2026). Financecharts.Com; FinanceCharts. https://www.financecharts.com/screener/biggest-private-employers-country-us
+Apple. (2020, July 21). Apple commits to be 100 percent carbon neutral for its supply chain and products by 2030. Apple Newsroom. [available here](https://www.apple.com/newsroom/2020/07/apple-commits-to-be-100-percent-carbon-neutral-for-its-supply-chain-and-products-by-2030/)
 
-US EPA, O. (2016, February 22). Green Power Partnership National Top 100. Www.Epa.Gov. https://www.epa.gov/greenpower/green-power-partnership-national-top-100
+Biggest private employers in the US for October 2026. (2026). FinanceCharts.[available here](https://www.financecharts.com/screener/biggest-private-employers-country-us)
+
+Pyzia. (n.d.). Total revenue by company in 2017. [available here](https://www.pyzia.app/indicators/total-revenue/2017)(accessed December 11, 2026)
+
+Renewable Energy Institute. (2025, April 2). Corporate sustainability & renewable energy: How businesses are transitioning to a greener future. [available here](https://www.renewableinstitute.org/corporate-sustainability-renewable-energy-how-businesses-are-transitioning-to-a-greener-future/)
+
+U.S. Environmental Protection Agency. (2016, February 22). Green Power Partnership national top 100. [available here](https://www.epa.gov/greenpower/green-power-partnership-national-top-100)
+
+U.S. Environmental Protection Agency. (2020). Scope 1 and scope 2 inventory guidance. [available here](https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance)
