@@ -130,20 +130,34 @@ window.Quarto = {
   </ul></li>
   <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory data analysis</a>
   <ul class="collapse">
-  <li><a href="#top-u.s.-public-companies" id="toc-top-u.s.-public-companies" class="nav-link" data-scroll-target="#top-u.s.-public-companies">Top U.S. public companies</a>
+  <li><a href="#explore-top-u.s.-public-companies" id="toc-explore-top-u.s.-public-companies" class="nav-link" data-scroll-target="#explore-top-u.s.-public-companies">Explore top U.S. public companies</a>
   <ul class="collapse">
   <li><a href="#revenue-growth-and-green-energy" id="toc-revenue-growth-and-green-energy" class="nav-link" data-scroll-target="#revenue-growth-and-green-energy">Revenue growth and green energy</a></li>
   <li><a href="#revenue-and-company-size" id="toc-revenue-and-company-size" class="nav-link" data-scroll-target="#revenue-and-company-size">Revenue and company size</a></li>
-  <li><a href="#green-power-above-or-below-50" id="toc-green-power-above-or-below-50" class="nav-link" data-scroll-target="#green-power-above-or-below-50">Green Power above or below 50%</a></li>
-  <li><a href="#green-energy-share-and-ghg-emissions" id="toc-green-energy-share-and-ghg-emissions" class="nav-link" data-scroll-target="#green-energy-share-and-ghg-emissions">Green Energy Share and GHG emissions</a></li>
+  <li><a href="#green-energy-50-threshold" id="toc-green-energy-50-threshold" class="nav-link" data-scroll-target="#green-energy-50-threshold">Green energy 50% threshold</a></li>
+  <li><a href="#green-energy-share-and-ghg-emissions" id="toc-green-energy-share-and-ghg-emissions" class="nav-link" data-scroll-target="#green-energy-share-and-ghg-emissions">Green energy share and GHG emissions</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
-  <li><a href="#confidence-interval-by-mathmatical-model" id="toc-confidence-interval-by-mathmatical-model" class="nav-link" data-scroll-target="#confidence-interval-by-mathmatical-model">Confidence interval by mathmatical model</a></li>
+  <li><a href="#simple-linear-regression-model" id="toc-simple-linear-regression-model" class="nav-link" data-scroll-target="#simple-linear-regression-model">Simple linear regression model</a>
+  <ul class="collapse">
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model</a></li>
+  <li><a href="#visualize-and-compute-model" id="toc-visualize-and-compute-model" class="nav-link" data-scroll-target="#visualize-and-compute-model">Visualize and compute model</a></li>
+  <li><a href="#confidence-interval" id="toc-confidence-interval" class="nav-link" data-scroll-target="#confidence-interval">Confidence Interval</a></li>
+  </ul></li>
   <li><a href="#multiple-linear-regression-model" id="toc-multiple-linear-regression-model" class="nav-link" data-scroll-target="#multiple-linear-regression-model">Multiple linear Regression Model</a>
   <ul class="collapse">
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#statistical-model-1" id="toc-statistical-model-1" class="nav-link" data-scroll-target="#statistical-model-1">Statistical Model</a></li>
+  <li><a href="#visualize-and-compute-model-1" id="toc-visualize-and-compute-model-1" class="nav-link" data-scroll-target="#visualize-and-compute-model-1">Visualize and compute model</a></li>
+  <li><a href="#confidence-interval-1" id="toc-confidence-interval-1" class="nav-link" data-scroll-target="#confidence-interval-1">Confidence Interval</a></li>
+  </ul></li>
+  <li><a href="#comapanies-and-the-50-gp-threshold" id="toc-comapanies-and-the-50-gp-threshold" class="nav-link" data-scroll-target="#comapanies-and-the-50-gp-threshold">Comapanies and the 50% GP threshold</a>
+  <ul class="collapse">
+  <li><a href="#statistical-model-2" id="toc-statistical-model-2" class="nav-link" data-scroll-target="#statistical-model-2">Statistical model</a></li>
+  <li><a href="#confidence-interval-2" id="toc-confidence-interval-2" class="nav-link" data-scroll-target="#confidence-interval-2">Confidence interval</a></li>
+  <li><a href="#visualize-companies-revenue-growth-with-a-50-gp-threshold" id="toc-visualize-companies-revenue-growth-with-a-50-gp-threshold" class="nav-link" data-scroll-target="#visualize-companies-revenue-growth-with-a-50-gp-threshold">Visualize companies’ revenue growth with a 50% GP threshold</a></li>
+  <li><a href="#permutation-test" id="toc-permutation-test" class="nav-link" data-scroll-target="#permutation-test">Permutation test</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#future-direction" id="toc-future-direction" class="nav-link" data-scroll-target="#future-direction">Future Direction</a></li>
@@ -211,8 +225,9 @@ window.Quarto = {
 
 
 <p align="center">
-<img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="700">
-</p>
+</p><p><img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="700"></p>
+<em>machine meets nature.</em>
+<p></p>
 <section id="background" class="level1">
 <h1>Background</h1>
 <p>Top 100 public companies generate billions in revenue in the U.S. alone and are seeking solutions to minimize their carbon emissions and adhere to environmental policies, as well as societal pressure from conscious consumers (REI 2025). Companies on a global scale are committing to and transitioning to green, or renewable, energy, and steering away from traditional reserves, fossil fuels, as depletion occurs through intense usage. Renewable energy offers a challenge and an opportunity for companies, as solutions may differ between sectors and across regions.</p>
@@ -331,8 +346,8 @@ flowchart LR
 </section>
 <section id="exploratory-data-analysis" class="level1">
 <h1>Exploratory data analysis</h1>
-<section id="top-u.s.-public-companies" class="level2">
-<h2 class="anchored" data-anchor-id="top-u.s.-public-companies">Top U.S. public companies</h2>
+<section id="explore-top-u.s.-public-companies" class="level2">
+<h2 class="anchored" data-anchor-id="explore-top-u.s.-public-companies">Explore top U.S. public companies</h2>
 <p>Since the revenue dataset includes international countries, a filter was used to narrow it down to U.S. companies. Additional cleaning of the data had to be done to ensure proper joining using company names and to ensure that duplicate columns were removed.</p>
 <div class="cell">
 <details class="code-fold">
@@ -346,7 +361,7 @@ flowchart LR
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter for US companies</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>green_us <span class="ot">&lt;-</span> ghg_rev <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"United States"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"United States"</span>, gp_pct <span class="sc">&lt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(company) <span class="sc">|&gt;</span> </span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">industry =</span> <span class="fu">as.factor</span>(industry),</span>
@@ -389,7 +404,11 @@ flowchart LR
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(green, revenue_growth, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"company"</span>, <span class="st">"year"</span>)) <span class="sc">|&gt;</span> </span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gp_pct =</span> <span class="fu">parse_number</span>(gp_pct),</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">green_power =</span> green_power <span class="sc">/</span> <span class="dv">10000000</span>)<span class="sc">|&gt;</span> <span class="co"># Reduce the revenue to billions</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(revenue_growth), gp_pct <span class="sc">&lt;=</span> <span class="dv">100</span>) <span class="co"># Exclude Na and only use 100% for gp percentage</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(revenue_growth), gp_pct <span class="sc">&lt;=</span> <span class="dv">100</span>) <span class="co"># Exclude Na and only use 100% for gp percentage</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>all_us <span class="ot">&lt;-</span> all_us <span class="sc">|&gt;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(green_growth, company, year, revenue_growth),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"company"</span>, <span class="st">"year"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="revenue-growth-and-green-energy" class="level3">
@@ -456,15 +475,15 @@ flowchart LR
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="768"></p>
 <figcaption>The Last Twelve Months of Revenue and the Current Employees for U.S. Companies in 2026</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="green-power-above-or-below-50" class="level3">
-<h3 class="anchored" data-anchor-id="green-power-above-or-below-50">Green Power above or below 50%</h3>
+<section id="green-energy-50-threshold" class="level3">
+<h3 class="anchored" data-anchor-id="green-energy-50-threshold">Green energy 50% threshold</h3>
 <p>Lastly, we can also visualize how many U.S. companies use more than 50% green energy for their electricity use using the information from the EPA Green Partnership list. From the datasets used, about 30 companies were on the EPA list. Of those 30, only 11 companies fall below the 50% threshold, and 9 companies reach 100% of total green energy use. This is critical to a statistical model if comparing revenue growth, as companies of larger size may have the financial means to adopt renewable energy or build and operate a green-powered facility. Large companies have the resources to invest in renewable energy, which can influence revenue growth. This is another confirmation that company size should be included in the statistical model, as well as industry, as companies may come from different sectors.</p>
 <div class="cell">
 <details class="code-fold">
@@ -472,22 +491,24 @@ flowchart LR
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create threshold for 50%  GP shares in US companies</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>gp_50 <span class="ot">&lt;-</span> all_us <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(gp_pct), gp_pct <span class="sc">&lt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(company) <span class="sc">|&gt;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gp_pct =</span> <span class="fu">mean</span>(gp_pct, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">threshold =</span> <span class="fu">ifelse</span>(gp_pct <span class="sc">&gt;</span> <span class="dv">50</span>, <span class="st">"&gt;50% GP Shares"</span>, <span class="st">"&lt;50% GP Shares"</span>))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot it</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gp_50, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> <span class="fu">reorder</span>(company, gp_pct), <span class="at">fill =</span> threshold)) <span class="sc">+</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">50</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Green Energy Share (%) across U.S Companies"</span>,</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"GP % of Total Electricity Use"</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="cn">NULL</span>,</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(company, employees, industry) <span class="sc">|&gt;</span> </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gp_pct =</span> <span class="fu">mean</span>(gp_pct, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">revenue_growth =</span> <span class="fu">mean</span>(revenue_growth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">threshold =</span> <span class="fu">ifelse</span>(gp_pct <span class="sc">&gt;</span> <span class="dv">50</span>, <span class="st">"&gt;50% GP Shares"</span>, <span class="st">"&lt;50% GP Shares"</span>))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot it</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gp_50, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> <span class="fu">reorder</span>(company, gp_pct), <span class="at">fill =</span> threshold)) <span class="sc">+</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">50</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Green Energy Share (%) across U.S Companies"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"GP % of Total Electricity Use"</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="768"></p>
 <figcaption>U.S Companies and the 50% Threshold of Green Energy Share (%)</figcaption>
 </figure>
 </div>
@@ -495,27 +516,43 @@ flowchart LR
 </div>
 </section>
 <section id="green-energy-share-and-ghg-emissions" class="level3">
-<h3 class="anchored" data-anchor-id="green-energy-share-and-ghg-emissions">Green Energy Share and GHG emissions</h3>
-<p>The following figure has green energy share compared to GHG emissions on a log scale. At a glance, U.S companies that using higher renewable energy report less emissions.</p>
+<h3 class="anchored" data-anchor-id="green-energy-share-and-ghg-emissions">Green energy share and GHG emissions</h3>
+<p>The following figure has green energy share compared to GHG emissions on a log scale (account for large corporations) for both Scope 1 and Scope 2. At a glance, U.S companies that using higher renewable energy report less emissions. As mentioned prior, companies on a larger scale may have the resources to adopt renewable energy, which is re-confirming the relevance of company size and industry. Since this includes Scope 2, indirect ghg emissions from purchased electricity, which can lower the overall ghg emissions that the company reports (EPA, 2026). To clarify, I also plotted scope 1 independently and the trendline is shown to be steeper than the one that includes Scope 2. Overall, the association between renewable energy and lower emissions can be further studied, while considering how company size and industry influence both.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize </span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(green_us, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> scope12)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>scope_12 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(green_us, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> scope12)) <span class="sc">+</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Renewable Electricity Share vs. GHG Emissions"</span>,</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Green Energy Share (%)"</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"GHG Emissions (log scale)"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Scope 1 &amp; Scope 2"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"GP % of Total Electricity Use"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"GHG Emissions Scope 1 and Scope 2 (log scale)"</span></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>scope_1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(green_us, <span class="fu">aes</span>(<span class="at">x =</span> gp_pct, <span class="at">y =</span> scope1)) <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Scope 1"</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"GP % of Total Electricity Use"</span>,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"GHG Emissions Scope 1 (log scale)"</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>scope_12 <span class="sc">+</span> scope_1 <span class="sc">+</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>, <span class="at">axis_titles =</span> <span class="st">"collect"</span>) <span class="sc">&amp;</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Renewable Electricity Share vs.&nbsp;GHG Emissions</figcaption>
 </figure>
 </div>
 </div>
@@ -525,12 +562,21 @@ flowchart LR
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
-<p>Before adding other variables, the relationship between the green energy share and a company’s revenue growth can be investigated with a linear model.</p>
-<p>The null and alternative hypothesis are stated:</p>
-<p>Ho: beta_1 = 0. There is no relationship between green power % total electricty usage and revenue growth. Ha: beta_1 =/= 0. There is a relationship between green power % total electricty usage and revenue growth.</p>
+<section id="simple-linear-regression-model" class="level2">
+<h2 class="anchored" data-anchor-id="simple-linear-regression-model">Simple linear regression model</h2>
+<p>Before adding other variables, the relationship between green energy share and a company’s revenue growth can be investigated with a simple linear model.</p>
+<p><strong>Research question: Do companies with a higher renewable share have more revenue growth?</strong></p>
+<p>Null hypothesis (H0): beta_1 = 0. There is no relationship between green power % of total electricity usage and revenue growth.</p>
+<p>Alternative hypothesis (HA): beta_1 ≠ 0. There is a relationship between green power % of total electricityusage and revenue growth.</p>
+<section id="statistical-model" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-model">Statistical Model</h3>
+<p>Here’s the model equation.</p>
 <p><span class="math display">\[\begin{aligned}
-\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{gppct} + \varepsilon
+\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{gppct} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
 \end{aligned}\]</span></p>
+</section>
+<section id="visualize-and-compute-model" class="level3">
+<h3 class="anchored" data-anchor-id="visualize-and-compute-model">Visualize and compute model</h3>
 <p>Investigate the relationship using the linear model. Extract the coefficients to visualize it.</p>
 <div class="cell">
 <details class="code-fold">
@@ -559,24 +605,25 @@ F-statistic: 2.247 on 1 and 233 DF,  p-value: 0.1352</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the linear model</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract coefficients</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">coef</span>(rev_gp_lm)[<span class="dv">1</span>] <span class="co"># intercept</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(rev_gp_lm)[<span class="dv">2</span>] <span class="co"># slope</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(green_growth, <span class="fu">aes</span>(gp_pct, revenue_growth)) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"cornflowerblue"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"navy"</span>,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.25</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercept =</span> beta_0,</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> beta_1,</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"orchid4"</span>,</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.5</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Green Power for Total Electricity Use (%)"</span>, <span class="at">y =</span> <span class="st">"Revenue Growth (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot single lm</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(green_growth, <span class="fu">aes</span>(gp_pct, revenue_growth)) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"cornflowerblue"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"navy"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.25</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercept =</span> beta_0,</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> beta_1,</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"orchid4"</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.5</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Green Power for Total Electricity Use (%)"</span>, <span class="at">y =</span> <span class="st">"Revenue Growth (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -586,8 +633,9 @@ F-statistic: 2.247 on 1 and 233 DF,  p-value: 0.1352</code></pre>
 </div>
 </div>
 </div>
-<section id="confidence-interval-by-mathmatical-model" class="level3">
-<h3 class="anchored" data-anchor-id="confidence-interval-by-mathmatical-model">Confidence interval by mathmatical model</h3>
+</section>
+<section id="confidence-interval" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-interval">Confidence Interval</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -599,89 +647,266 @@ F-statistic: 2.247 on 1 and 233 DF,  p-value: 0.1352</code></pre>
 -0.01282995  0.09449299 </code></pre>
 </div>
 </div>
-<section id="summary-for-single-variable-linear-regresion-model" class="level4">
-<h4 class="anchored" data-anchor-id="summary-for-single-variable-linear-regresion-model">Summary for single variable linear regresion model</h4>
-<p>The confidence interval was found to be from -0.01 and 0.094, while the real coefficient for the slop was found to be 0.04. The slope for this indicates that for every 1% in green power electricity usage there is a 0.04 percentage points increase for revenue growth. Though, the p-value for this is 0.135, which is &gt;0.05. We fail to reject the null hypothesis as there is not enough evidence to conclude the relationship between green energy (%) and revenue growth. Thus, more statistical models and experiment is needed.</p>
+<section id="summary-for-a-linear-regresion-model" class="level4">
+<h4 class="anchored" data-anchor-id="summary-for-a-linear-regresion-model">Summary for a linear regresion model</h4>
+<p>The confidence interval was found to be from -0.01 and 0.094, while the coefficient for the slope was found to be 0.04. The slope for this indicates that for every 1% increase in green power electricity usage, there is a 0.04 percentage point increase in revenue growth. However, the p-value for this is 0.135, which is &gt;0.05. We fail to reject the null hypothesis and need more evidence to conclude the relationship between green energy (%) and revenue growth. Thus, more statistical models and experiments are needed.</p>
+</section>
 </section>
 </section>
 <section id="multiple-linear-regression-model" class="level2">
 <h2 class="anchored" data-anchor-id="multiple-linear-regression-model">Multiple linear Regression Model</h2>
-<p>After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.</p>
+<p>Utilizing the DAG above, the following will be included into a multiple linear regression model to answer the question with accuracy.</p>
+<p><strong>Research question: Do companies with a higher renewable share have more revenue growth, after accounting for its company size and industry?</strong></p>
+<p>Null hypothesis (H0): beta_1 = 0. After accounting for company size and industry, there is no relationship between green power % of total electricity usage and revenue growth.</p>
+<p>Alternative hypothesis (HA): beta_1 ≠ 0. Holding the other variables constant, there is a relationship between green power % of total electricity usage and revenue growth.</p>
+<section id="statistical-model-1" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-model-1">Statistical Model</h3>
 <p>Here’s the model equation.</p>
 <p><span class="math display">\[\begin{aligned}
-\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{employee} + \beta_2 \text{industry} + \beta_3 \text{gppct} + \varepsilon
+\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{gppct} + \beta_2 \text{employee} + \beta_3 \text{industry} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
 \end{aligned}\]</span></p>
+</section>
+<section id="visualize-and-compute-model-1" class="level3">
+<h3 class="anchored" data-anchor-id="visualize-and-compute-model-1">Visualize and compute model</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>us_revenue_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue <span class="sc">~</span> gp_pct <span class="sc">+</span> employees <span class="sc">+</span> industry, all_us)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(us_revenue_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># lm model</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>us_revenue_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue_growth <span class="sc">~</span> gp_pct <span class="sc">+</span> employees <span class="sc">+</span> industry, all_us)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(us_revenue_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = revenue ~ gp_pct + employees + industry, data = all_us)
+lm(formula = revenue_growth ~ gp_pct + employees + industry, 
+    data = all_us)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--11.1363  -2.7522  -0.5012   1.9394  20.2264 
+-27.3639  -4.8094  -0.4251   3.1997  26.5663 
 
 Coefficients:
                                           Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)                              1.595e+00  3.851e+00   0.414   0.6803
-gp_pct                                   6.774e-02  2.890e-02   2.344   0.0228
-employees                                2.857e-05  2.806e-06  10.182 3.59e-14
-industryBanking                         -4.489e+00  5.236e+00  -0.857   0.3951
-industryConglomerates                   -3.062e+00  6.017e+00  -0.509   0.6129
-industryConsumer Durables                5.139e+00  5.363e+00   0.958   0.3422
-industryDiversified Financials          -3.181e+00  4.508e+00  -0.706   0.4834
-industryDrugs &amp; Biotechnology           -1.272e+00  5.537e+00  -0.230   0.8192
-industryFood, Drink &amp; Tobacco           -8.735e+00  6.426e+00  -1.359   0.1797
-industryHousehold &amp; Personal Products   -2.309e+00  5.603e+00  -0.412   0.6820
-industryInsurance                       -5.062e+00  6.252e+00  -0.810   0.4217
-industryIT Software &amp; Services           1.021e+00  4.426e+00   0.231   0.8184
-industryRetailing                       -3.451e+00  5.281e+00  -0.653   0.5162
-industrySemiconductors                  -3.027e+00  7.896e+00  -0.383   0.7030
-industryTechnology Hardware &amp; Equipment  5.105e+00  4.697e+00   1.087   0.2820
-industryTransportation                  -9.585e+00  6.154e+00  -1.558   0.1252
-                                           
-(Intercept)                                
-gp_pct                                  *  
-employees                               ***
-industryBanking                            
-industryConglomerates                      
-industryConsumer Durables                  
-industryDiversified Financials             
-industryDrugs &amp; Biotechnology              
-industryFood, Drink &amp; Tobacco              
-industryHousehold &amp; Personal Products      
-industryInsurance                          
-industryIT Software &amp; Services             
-industryRetailing                          
-industrySemiconductors                     
-industryTechnology Hardware &amp; Equipment    
-industryTransportation                     
+(Intercept)                              2.557e+00  6.582e+00   0.389    0.699
+gp_pct                                   6.770e-02  5.478e-02   1.236    0.223
+employees                               -4.878e-06  4.791e-06  -1.018    0.314
+industryBanking                         -8.073e+00  1.106e+01  -0.730    0.469
+industryConglomerates                   -3.734e-01  1.026e+01  -0.036    0.971
+industryConsumer Durables               -2.177e+00  9.142e+00  -0.238    0.813
+industryDiversified Financials          -1.906e+00  7.800e+00  -0.244    0.808
+industryDrugs &amp; Biotechnology           -7.545e+00  9.507e+00  -0.794    0.432
+industryFood, Drink &amp; Tobacco            2.985e+00  1.111e+01   0.269    0.789
+industryHousehold &amp; Personal Products   -1.620e+00  9.644e+00  -0.168    0.867
+industryInsurance                       -9.748e+00  1.104e+01  -0.883    0.382
+industryIT Software &amp; Services           6.679e+00  7.616e+00   0.877    0.385
+industryRetailing                        9.603e+00  8.998e+00   1.067    0.292
+industryTechnology Hardware &amp; Equipment -6.361e+00  8.331e+00  -0.764    0.449
+industryTransportation                   1.035e+01  1.053e+01   0.984    0.331
+
+Residual standard error: 11.15 on 45 degrees of freedom
+  (11 observations deleted due to missingness)
+Multiple R-squared:  0.2175,    Adjusted R-squared:  -0.02591 
+F-statistic: 0.8936 on 14 and 45 DF,  p-value: 0.5709</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract coefficients</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">coef</span>(us_revenue_lm)[<span class="dv">1</span>] <span class="co"># intercept</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(us_revenue_lm)[<span class="dv">2</span>] <span class="co"># slope</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the multiple linear regression model</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_us, <span class="fu">aes</span>(gp_pct, revenue_growth)) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"cornflowerblue"</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"navy"</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.25</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercept =</span> beta_0,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> beta_1,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"orchid4"</span>,</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.5</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Green Power for Total Electricity Use (%)"</span>,</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Revenue Growth (%)"</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="confidence-interval-1" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-interval-1">Confidence Interval</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate confidence interval</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(us_revenue_lm)[<span class="st">"gp_pct"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      2.5 %      97.5 % 
+-0.04262365  0.17803008 </code></pre>
+</div>
+</div>
+<section id="summary-for-a-multiple-linear-regresion-model" class="level4">
+<h4 class="anchored" data-anchor-id="summary-for-a-multiple-linear-regresion-model">Summary for a multiple linear regresion model</h4>
+<p>Immediately, an upward trend can be seen. To confirm the value for the coefficient, a confidence interval was calculated and returned a range from -0.043 to 0.178, while the slope coefficient was 0.068. This indicates that for every 1% increase in green power electricity usage, revenue growth is estimated to increase by 0.068 percentage points, holding company size and industry constant. However, the p-value is 0.223, which is greater than 0.05. We fail to reject the null hypothesis. There is not enough evidence to conclude that green power share is associated with revenue growth after accounting for company size and industry. Though, it’s important to note a limitation to this study is that there could be a different trend if the model were to be changed to an interactive one.</p>
+</section>
+</section>
+</section>
+<section id="comapanies-and-the-50-gp-threshold" class="level2">
+<h2 class="anchored" data-anchor-id="comapanies-and-the-50-gp-threshold">Comapanies and the 50% GP threshold</h2>
+<p>Now, to answer if U.S companies who have adopted green 50% of green energy share generate more revenue we will use a linear model, an F-test (ANOVA), and a permutation test.</p>
+<section id="statistical-model-2" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-model-2">Statistical model</h3>
+<p>Here’s the model equation.</p>
+<p><span class="math display">\[\begin{aligned}
+\text{Revenue Growth} = \beta_0 &amp;+ \beta_1 \text{adopt} + \beta_2 \text{log(employee)} + \beta_3 \text{industry} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
+\end{aligned}\]</span></p>
+<p><strong>Research question:</strong> Do U.S. public companies that get at least 50% of their electricity from renewable sources have higher annual revenue growth than companies below 50%?</p>
+<p>Null hypothesis (H0): beta_1=0. Holding other variables constant, companies that adopted 50% of green energy have the same revenue growth.</p>
+<p>Alternative hypothesis (HA): beta_1 ≠ 0. Holding other variables constant, either companies have a different revenue growth when adopting above or below 50% of green energy.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#  Create 1 for yes above 50% or 0 for no</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>gp_50<span class="sc">$</span>threshold <span class="ot">&lt;-</span> <span class="fu">factor</span>(gp_50<span class="sc">$</span>threshold, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"&lt;50% GP Shares"</span>, <span class="st">"&gt;50% GP Shares"</span>))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>adopt_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue_growth <span class="sc">~</span> threshold <span class="sc">+</span> <span class="fu">log</span>(employees) <span class="sc">+</span> industry, <span class="at">data =</span> gp_50)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(adopt_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = revenue_growth ~ threshold + log(employees) + industry, 
+    data = gp_50)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-8.8197 -1.9043  0.0000  0.1636  9.8010 
+
+Coefficients:
+                                        Estimate Std. Error t value Pr(&gt;|t|)  
+(Intercept)                              27.5464    32.3199   0.852   0.4161  
+threshold&gt;50% GP Shares                  13.2127     5.0309   2.626   0.0275 *
+log(employees)                           -2.0582     2.7006  -0.762   0.4655  
+industryBanking                         -15.3516    10.8411  -1.416   0.1904  
+industryConglomerates                     0.1185     9.4481   0.013   0.9903  
+industryConsumer Durables                -0.8336     9.2740  -0.090   0.9303  
+industryDiversified Financials           -7.6342     8.2444  -0.926   0.3786  
+industryDrugs &amp; Biotechnology           -17.2067    10.5905  -1.625   0.1387  
+industryFood, Drink &amp; Tobacco            -3.9414    11.2246  -0.351   0.7336  
+industryHousehold &amp; Personal Products   -11.0639    10.4793  -1.056   0.3186  
+industryInsurance                       -19.3058    10.4029  -1.856   0.0965 .
+industryIT Software &amp; Services            4.1037     7.9733   0.515   0.6192  
+industryRetailing                         7.3365     8.5126   0.862   0.4112  
+industryTechnology Hardware &amp; Equipment -17.4560     8.9074  -1.960   0.0817 .
+industryTransportation                    0.6705    11.6902   0.057   0.9555  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 6.545 on 54 degrees of freedom
-  (168 observations deleted due to missingness)
-Multiple R-squared:  0.7698,    Adjusted R-squared:  0.7059 
-F-statistic: 12.04 on 15 and 54 DF,  p-value: 2.899e-12</code></pre>
+Residual standard error: 6.542 on 9 degrees of freedom
+  (6 observations deleted due to missingness)
+Multiple R-squared:  0.7516,    Adjusted R-squared:  0.3652 
+F-statistic: 1.945 on 14 and 9 DF,  p-value: 0.1588</code></pre>
 </div>
 </div>
-<section id="section" class="level3">
-<h3 class="anchored" data-anchor-id="section"></h3>
-<p>The hypothesis is as stated:</p>
-<p>H0: Companies obtaining a 50% renewable energy share has no effect on annual revenue growth. HA: Companies obtaining a 50% renewable energy share with higher annual revenue growth.</p>
-<p>Public companies in the U.S experience a higher growth of revenue when transitioning from</p>
+<p>The estimate was found 13.2127.</p>
+</section>
+<section id="confidence-interval-2" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-interval-2">Confidence interval</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># confidence interval</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(adopt_lm)[<span class="st">"threshold&gt;50% GP Shares"</span>, ]  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   2.5 %   97.5 % 
+ 1.83189 24.59345 </code></pre>
+</div>
+</div>
+<p>Though the range is large, from 1.83189 to 24.59345 .</p>
+<p>To determine if using this adoption model is worth the degrees of freedoms it costed, an ANOVA test was conducted.</p>
+<p>Null hypothesis (H0): Beta_1 = 0. The threshold adds nothing, so the model without it fits equally well. Null hypothesis (HA): Beta_1 ≠ 0. The threshold improves the fit.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Anova test</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>adopt_null <span class="ot">&lt;-</span> <span class="fu">lm</span>(revenue_growth <span class="sc">~</span> <span class="fu">log</span>(employees) <span class="sc">+</span> industry, <span class="at">data =</span> gp_50)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(adopt_null, adopt_lm)                                                 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Model 1: revenue_growth ~ log(employees) + industry
+Model 2: revenue_growth ~ threshold + log(employees) + industry
+  Res.Df    RSS Df Sum of Sq      F  Pr(&gt;F)  
+1     10 680.37                              
+2      9 385.18  1    295.19 6.8974 0.02753 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>The ANOVA returned a 0.027 p-value which is &lt;0.05, which determines that it was worth the extra cost to add the green energy share coefficient as it improved the model explaining revenue growth.</p>
+</section>
+<section id="visualize-companies-revenue-growth-with-a-50-gp-threshold" class="level3">
+<h3 class="anchored" data-anchor-id="visualize-companies-revenue-growth-with-a-50-gp-threshold">Visualize companies’ revenue growth with a 50% GP threshold</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gp_50, <span class="fu">aes</span>(<span class="at">x =</span> threshold, <span class="at">y =</span> revenue_growth, <span class="at">fill =</span> threshold)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Renewable share"</span>, <span class="at">y =</span> <span class="st">"Average annual revenue growth (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="permutation-test" class="level3">
+<h3 class="anchored" data-anchor-id="permutation-test">Permutation test</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>observed <span class="ot">&lt;-</span> <span class="fu">coef</span>(adopt_lm)[<span class="st">"threshold&gt;50% GP Shares"</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>perm_beta <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, {</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  shuffled <span class="ot">&lt;-</span> gp_50</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  shuffled<span class="sc">$</span>threshold <span class="ot">&lt;-</span> <span class="fu">sample</span>(shuffled<span class="sc">$</span>threshold)    <span class="co"># shuffle threshold</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coef</span>(<span class="fu">lm</span>(revenue_growth <span class="sc">~</span> threshold <span class="sc">+</span> <span class="fu">log</span>(employees) <span class="sc">+</span> industry,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">data =</span> shuffled))[<span class="st">"threshold&gt;50% GP Shares"</span>]</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(perm_beta <span class="sc">&gt;=</span> observed)    <span class="co"># one sided p value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.008</code></pre>
+</div>
+</div>
+<section id="summary-of-threshold-model" class="level4">
+<h4 class="anchored" data-anchor-id="summary-of-threshold-model">Summary of threshold model</h4>
+<p>The regression showed that companies with more than 50% renewable electricity share had an average annual revenue growth 13.21 percentage points higher than companies below 50%, holding other variables constant. The p-value was 0.0275 which is &lt;0.05. Therefore, we can reject the null hypothesis stating that companies with higher green energy shares have more revenue growth after accounting for company size and industry. The limitation to this study is that there were only 24 companies with more than 50% above the threshold and the analysis would benefit from a larger sample size.</p>
+</section>
 </section>
 </section>
 </section>
 <section id="future-direction" class="level1">
 <h1>Future Direction</h1>
-<p>A large concern for workers is job loss for any industry. With the rise of renewable energies, many jobs are being cut and leaving thousands without income. A redirection that can minimize this can come from companies investing in retraining employees in the energy sector and transfer their skills from fossil fuel to green energy. This could avoid the estimated job loss that would occur when renewable energy becomes the primary energy source.</p>
-<p>A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry and the company name. Besides the data acquisition being manual, there needs to be further investigations using revenue from companies prior to their use of green energy and account for the company size since over years they could generate more money independent from the energy type used.</p>
+<p>A major concern for workers is job loss in any industry. With the rise of renewable energies, many jobs are being cut, leaving thousands without income. A redirection that can minimize this can come from companies investing in retraining employees in the energy sector and transferring their skills from fossil fuels to green energy. This could avoid the estimated job loss that would occur when renewable energy becomes the primary energy source.</p>
+<p>A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry and the company name. Besides the data acquisition being manual, there needs to be further investigation using revenue before their use of green energy and accounting for company size, since over the years they could generate more money independent of the energy type used.</p>
+<p>As mentioned earlier, tax credits were not included in this analysis but would be important to add for future statistical investigations. There are numerous barriers that could halt green energy adoption, such as limited resources to invest in renewable energy, old facilities, and even policies with an unstable U.S. administration. Overall, further analysis should be conducted to determine whether a company generates more revenue by tracking a company over a long period of time, as well as incorporating the period when it was still using non-renewable energy.</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>

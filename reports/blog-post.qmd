@@ -29,6 +29,8 @@ execute:
 
 <p align="center">
   <img src="../images/mountain_solar.jpeg" alt="solar wind energy field" width="700">
+    
+    <em>machine meets nature.</em>
 </p>
 
 # Background 
@@ -130,7 +132,7 @@ These raw datasets were cleaned and created into csv files. Refer to the [GitHub
 
 # Exploratory data analysis
 
-## Top U.S. public companies
+## Explore top U.S. public companies
 
 Since the revenue dataset includes international countries, a filter was used to narrow it down to U.S. companies. Additional cleaning of the data had to be done to ensure proper joining using company names and to ensure that duplicate columns were removed.
 
@@ -144,7 +146,7 @@ ghg_rev <- left_join(ghg, rev_green, join_by(company, year)) |>
 
 # Filter for US companies
 green_us <- ghg_rev |>
-  filter(country == "United States") |> 
+  filter(country == "United States", gp_pct <= 100) |> 
   group_by(company) |> 
   ungroup() |> 
   mutate(industry = as.factor(industry),
@@ -187,6 +189,11 @@ green_growth <- revenue_growth |>
   mutate(gp_pct = parse_number(gp_pct),
   green_power = green_power / 10000000)|> # Reduce the revenue to billions
   filter(!is.na(revenue_growth), gp_pct <= 100) # Exclude Na and only use 100% for gp percentage
+
+all_us <- all_us |>
+  left_join(select(green_growth, company, year, revenue_growth),
+            by = c("company", "year"))
+
 ```
 ### Revenue growth and green energy 
 
@@ -229,6 +236,8 @@ A way to distinguish a company as a large corporation is by the amount of employ
 
 ```{r}
 #| fig-cap: The Last Twelve Months of Revenue and the Current Employees for U.S. Companies in 2026
+#| fig-width: 8
+#| fig-height: 5
 # Company size vs revenue
 ggplot(all_us, aes(x = employees, y = emp_revenue, color = factor(year))) +
   geom_point() +
@@ -244,17 +253,21 @@ ggplot(all_us, aes(x = employees, y = emp_revenue, color = factor(year))) +
     ) 
 ```
 
-### Green Power above or below 50%
+### Green energy 50% threshold
 
 Lastly, we can also visualize how many U.S. companies use more than 50% green energy for their electricity use using the information from the EPA Green Partnership list. From the datasets used, about 30 companies were on the EPA list. Of those 30, only 11 companies fall below the 50% threshold, and 9 companies reach 100% of total green energy use. This is critical to a statistical model if comparing revenue growth, as companies of larger size may have the financial means to adopt renewable energy or build and operate a green-powered facility. Large companies have the resources to invest in renewable energy, which can influence revenue growth. This is another confirmation that company size should be included in the statistical model, as well as industry, as companies may come from different sectors.
 
 ```{r}
 #| fig-cap: U.S Companies and the 50% Threshold of Green Energy Share (%) 
+#| fig-width: 8
+#| fig-height: 5
 # Create threshold for 50%  GP shares in US companies
 gp_50 <- all_us |>
   filter(!is.na(gp_pct), gp_pct <= 100) |>
-  group_by(company) |>
-  summarise(gp_pct = mean(gp_pct, na.rm = TRUE)) |>
+  group_by(company, employees, industry) |> 
+  summarise(gp_pct = mean(gp_pct, na.rm = TRUE),
+            revenue_growth = mean(revenue_growth, na.rm = TRUE),
+            .groups = "drop") |>
   mutate(threshold = ifelse(gp_pct > 50, ">50% GP Shares", "<50% GP Shares"))
 # Plot it
 ggplot(gp_50, aes(x = gp_pct, y = reorder(company, gp_pct), fill = threshold)) +
@@ -266,48 +279,76 @@ ggplot(gp_50, aes(x = gp_pct, y = reorder(company, gp_pct), fill = threshold)) +
        fill = NULL)
 ```
 
-### Green Energy Share and GHG emissions
 
-The following figure has green energy share compared to GHG emissions on a log scale. At a glance, U.S companies that using higher renewable energy report less emissions.
+
+### Green energy share and GHG emissions
+
+The following figure has green energy share compared to GHG emissions on a log scale (account for large corporations) for both Scope 1 and Scope 2. At a glance, U.S companies that using higher renewable energy report less emissions. As mentioned prior, companies on a larger scale may have the resources to adopt renewable energy, which is re-confirming the relevance of company size and industry. Since this includes Scope 2, indirect ghg emissions from purchased electricity, which can lower the overall ghg emissions that the company reports (EPA, 2026). To clarify, I also plotted scope 1 independently and the trendline is shown to be steeper than the one that includes Scope 2. Overall, the association between renewable energy and lower emissions can be further studied, while considering how company size and industry influence both.
 
 ```{r}
+#| fig-cap: Renewable Electricity Share vs. GHG Emissions
+#| fig-width: 8
+#| fig-height: 5
 # Visualize 
-ggplot(green_us, aes(x = gp_pct, y = scope12)) +
+scope_12 <- ggplot(green_us, aes(x = gp_pct, y = scope12)) +
   geom_point(alpha = 0.7) +
   geom_smooth(method = "lm") +
   scale_y_log10() +
   labs(
-    title = "Renewable Electricity Share vs. GHG Emissions",
-    x = "Green Energy Share (%)",
-    y = "GHG Emissions (log scale)"
+    title = "Scope 1 & Scope 2",
+    x = "GP % of Total Electricity Use",
+    y = "GHG Emissions Scope 1 and Scope 2 (log scale)"
   ) +
   theme_minimal()
 
+scope_1 <- ggplot(green_us, aes(x = gp_pct, y = scope1)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm") +
+  scale_y_log10() +
+  labs(
+    title = "Scope 1",
+    x = "GP % of Total Electricity Use",
+    y = "GHG Emissions Scope 1 (log scale)"
+  ) +
+  theme_minimal()
+
+scope_12 + scope_1 +
+  plot_layout(guides = "collect", axis_titles = "collect") &
+  theme(legend.position = "bottom")
 ```
 
 # Methods
 
-Before adding other variables, the relationship between the green energy share and a company's revenue growth can be investigated with a linear model. 
+## Simple linear regression model
 
-The null and alternative hypothesis are stated:
+Before adding other variables, the relationship between green energy share and a company's revenue growth can be investigated with a simple linear model. 
 
-Ho: beta_1 = 0. There is no relationship between green power % total electricty usage and revenue growth.
-Ha: beta_1 =/= 0. There is a relationship between green power % total electricty usage and revenue growth.
+**Research question: Do companies with a higher renewable share have more revenue growth?**
+
+Null hypothesis (H0): beta_1 = 0. There is no relationship between green power %  of total electricity usage and revenue growth.
+
+Alternative hypothesis (HA): beta_1 ≠ 0. There is a relationship between green power %  of total electricityusage and revenue growth.
+
+### Statistical Model
+
+Here's the model equation.
 
 $$\begin{aligned}
-\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{gppct} + \varepsilon
+\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{gppct} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
 \end{aligned}$$
 
+### Visualize and compute model
 Investigate the relationship using the linear model. Extract the coefficients to visualize it.
 ```{r}
 # lm model
 rev_gp_lm <- lm(revenue_growth ~ gp_pct, data = green_growth)
 summary(rev_gp_lm)
 
-# Plot the linear model
+# Extract coefficients
 beta_0 <- coef(rev_gp_lm)[1] # intercept
 beta_1 <- coef(rev_gp_lm)[2] # slope
 
+# Plot single lm
 ggplot(green_growth, aes(gp_pct, revenue_growth)) +
   geom_point(
     shape = 21,
@@ -324,55 +365,158 @@ ggplot(green_growth, aes(gp_pct, revenue_growth)) +
   labs(x = "Green Power for Total Electricity Use (%)", y = "Revenue Growth (%)")
 ```
 
-### Confidence interval by mathmatical model
+### Confidence Interval
 ```{r}
 # Calculate confidence interval
 confint(rev_gp_lm)["gp_pct", ]
 ```
 
-#### Summary for single variable linear regresion model
+#### Summary for a linear regresion model
 
-The confidence interval was found to be from -0.01 and 0.094, while the real coefficient for the slop was found to be  0.04. The slope for this indicates that for every 1% in green power electricity usage there is a 0.04 percentage points increase for revenue growth. Though, the p-value for this is 0.135, which is >0.05. We fail to reject the null hypothesis as there is not enough evidence to conclude the relationship between green energy (%) and revenue growth. Thus, more statistical models and experiment is needed.
-
+The confidence interval was found to be from -0.01 and 0.094, while the coefficient for the slope was found to be 0.04. The slope for this indicates that for every 1% increase in green power electricity usage, there is a 0.04 percentage point increase in revenue growth. However, the p-value for this is 0.135, which is >0.05. We fail to reject the null hypothesis and need more evidence to conclude the relationship between green energy (%) and revenue growth. Thus, more statistical models and experiments are needed.
 
 
 ## Multiple linear Regression Model
 
+Utilizing the DAG above, the following will be included into a multiple linear regression model to answer the question with accuracy.
 
-After learning generalized linear model, the project would benefit in following this method with a binary response variable indicating whether public companies in the U.S have already adopted renewable energy (at least 50% shares.) or not. Utilizing the DAG above, the following will be included into the model to answer the question with accuracy.
+
+**Research question: Do companies with a higher renewable share have more revenue growth, after accounting for its company size and industry?**
+
+Null hypothesis (H0): beta_1 = 0. After accounting for company size and industry, there is no relationship between green power % of total electricity usage and revenue growth.
+
+Alternative hypothesis (HA): beta_1 ≠ 0. Holding the other variables constant, there is a relationship between green power % of total electricity usage and revenue growth.
+
+### Statistical Model
 
 Here's the model equation.
 
 $$\begin{aligned}
-\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{employee} + \beta_2 \text{industry} + \beta_3 \text{gppct} + \varepsilon
+\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{gppct} + \beta_2 \text{employee} + \beta_3 \text{industry} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
+\end{aligned}$$
+
+### Visualize and compute model
+
+```{r}
+# lm model
+us_revenue_lm <- lm(revenue_growth ~ gp_pct + employees + industry, all_us)
+summary(us_revenue_lm)
+
+# Extract coefficients
+beta_0 <- coef(us_revenue_lm)[1] # intercept
+beta_1 <- coef(us_revenue_lm)[2] # slope
+
+# Plot the multiple linear regression model
+ggplot(all_us, aes(gp_pct, revenue_growth)) +
+  geom_point(
+    shape = 21,
+    fill = "cornflowerblue",
+    color = "navy",
+    alpha = 0.25
+  ) +
+  geom_abline(
+    intercept = beta_0,
+    slope = beta_1,
+    color = "orchid4",
+    linewidth = 1.5
+  ) +
+  labs(
+    x = "Green Power for Total Electricity Use (%)",
+    y = "Revenue Growth (%)"
+  )
+```
+
+### Confidence Interval
+```{r}
+# Calculate confidence interval
+confint(us_revenue_lm)["gp_pct", ]
+```
+
+#### Summary for a multiple linear regresion model
+
+Immediately, an upward trend can be seen. To confirm the value for the coefficient, a confidence interval was calculated and returned a range from -0.043 to 0.178, while the slope coefficient was 0.068. This indicates that for every 1% increase in green power electricity usage, revenue growth is estimated to increase by 0.068 percentage points, holding company size and industry constant. However, the p-value is 0.223, which is greater than 0.05. We fail to reject the null hypothesis. There is not enough evidence to conclude that green power share is associated with revenue growth after accounting for company size and industry. Though, it's important to note a limitation to this study is that there could be a different trend if the model were to be changed to an interactive one.
+
+
+## Comapanies and the 50% GP threshold
+
+Now, to answer if U.S companies who have adopted green 50% of green energy share generate more revenue we will use a linear model, an F-test (ANOVA), and a permutation test.
+
+### Statistical model
+
+Here's the model equation.
+
+$$\begin{aligned}
+\text{Revenue Growth} = \beta_0 &+ \beta_1 \text{adopt} + \beta_2 \text{log(employee)} + \beta_3 \text{industry} + \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, \sigma^2)
 \end{aligned}$$
 
 
+**Research question:** Do U.S. public companies that get at least 50% of their electricity from renewable sources have higher annual revenue growth than companies below 50%?
+
+Null hypothesis (H0): beta_1=0. Holding other variables constant, companies that adopted 50% of green energy have the same revenue growth.
+
+Alternative hypothesis (HA): beta_1 ≠ 0. Holding other variables constant, either companies have a different revenue growth when adopting above or below 50% of green energy.
+
 ```{r}
-us_revenue_lm <- lm(revenue ~ gp_pct + employees + industry, all_us)
-summary(us_revenue_lm)
+#  Create 1 for yes above 50% or 0 for no
+gp_50$threshold <- factor(gp_50$threshold, levels = c("<50% GP Shares", ">50% GP Shares"))
+
+adopt_lm <- lm(revenue_growth ~ threshold + log(employees) + industry, data = gp_50)
+summary(adopt_lm)
 ```
 
+The estimate was found 13.2127.
 
+### Confidence interval
+```{r}
+# confidence interval
+confint(adopt_lm)["threshold>50% GP Shares", ]  
+```
 
+Though the range is large, from 1.83189 to 24.59345 .
 
-### 
+To determine if using this adoption model is worth the degrees of freedoms it costed, an ANOVA test was conducted.
 
+Null hypothesis (H0): Beta_1 = 0. The threshold adds nothing, so the model without it fits equally well.
+Null hypothesis (HA): Beta_1 ≠ 0. The threshold improves the fit.
+```{r}
+# Anova test
+adopt_null <- lm(revenue_growth ~ log(employees) + industry, data = gp_50)
+anova(adopt_null, adopt_lm)                                                 
+```
+The ANOVA returned a 0.027 p-value which is <0.05, which determines that it was worth the extra cost to add the green energy share coefficient as it improved the model explaining revenue growth.
 
-The hypothesis is as stated:
+### Visualize companies' revenue growth with a 50% GP threshold
+```{r}
+ggplot(gp_50, aes(x = threshold, y = revenue_growth, fill = threshold)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(x = "Renewable share", y = "Average annual revenue growth (%)")
+```
 
-H0: Companies obtaining a 50% renewable energy share has no effect on annual revenue growth.
-HA: Companies obtaining a 50% renewable energy share with higher annual revenue growth.
+### Permutation test
+```{r}
+observed <- coef(adopt_lm)["threshold>50% GP Shares"]
 
-Public companies in the U.S experience a higher growth of revenue when transitioning from
+perm_beta <- replicate(5000, {
+  shuffled <- gp_50
+  shuffled$threshold <- sample(shuffled$threshold)    # shuffle threshold
+  coef(lm(revenue_growth ~ threshold + log(employees) + industry,
+          data = shuffled))["threshold>50% GP Shares"]
+})
 
+mean(perm_beta >= observed)    # one sided p value
+```
+
+#### Summary of threshold model
+
+The regression showed that companies with more than 50% renewable electricity share had an average annual revenue growth 13.21 percentage points higher than companies below 50%, holding other variables constant. The p-value was 0.0275 which is <0.05. Therefore, we can reject the null hypothesis stating that companies with higher green energy shares have more revenue growth after accounting for company size and industry. The limitation to this study is that there were only 24 companies with more than 50% above the threshold and the analysis would benefit from a larger sample size.
 
 # Future Direction
 
-A large concern for workers is job loss for any industry. With the rise of renewable energies, many jobs are being cut and leaving thousands without income. A redirection that can minimize this can come from companies investing in retraining employees in the energy sector and transfer their skills from fossil fuel to green energy. This could avoid the estimated job loss that would occur when renewable energy becomes the primary energy source.
+A major concern for workers is job loss in any industry. With the rise of renewable energies, many jobs are being cut, leaving thousands without income. A redirection that can minimize this can come from companies investing in retraining employees in the energy sector and transferring their skills from fossil fuels to green energy. This could avoid the estimated job loss that would occur when renewable energy becomes the primary energy source.
 
-A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry and the company name. Besides the data acquisition being manual, there needs to be further investigations using revenue from companies prior to their use of green energy and account for the company size since over years they could generate more money independent from the energy type used. 
+A huge limitation for this analysis is the data is being handpicked through search engine results and being compiled into multiple sheets categorized by the different variables: green energy, scopes, and company size (employees) combined with industry and the company name. Besides the data acquisition being manual, there needs to be further investigation using revenue before their use of green energy and accounting for company size, since over the years they could generate more money independent of the energy type used. 
 
+As mentioned earlier, tax credits were not included in this analysis but would be important to add for future statistical investigations. There are numerous barriers that could halt green energy adoption, such as limited resources to invest in renewable energy, old facilities, and even policies with an unstable U.S. administration. Overall, further analysis should be conducted to determine whether a company generates more revenue by tracking a company over a long period of time, as well as incorporating the period when it was still using non-renewable energy.
 
 # References
 
@@ -387,3 +531,6 @@ Renewable Energy Institute. (2025, April 2). Corporate sustainability & renewabl
 U.S. Environmental Protection Agency. (2016, February 22). Green Power Partnership national top 100. [available here](https://www.epa.gov/greenpower/green-power-partnership-national-top-100)
 
 U.S. Environmental Protection Agency. (2020). Scope 1 and scope 2 inventory guidance. [available here](https://www.epa.gov/climateleadership/scope-1-and-scope-2-inventory-guidance)
+
+
+
